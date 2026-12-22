@@ -66,12 +66,20 @@ try {
   }
 
   await q('#ref').selectOption('hallmark');
+  assert.ok(await q('#save-pair').isHidden());
   for (const mode of ['mobile','landscape','desktop']) {
     await q('#shot').setInputFiles(fixture('impeccable-'+mode));
     await q('[data-mode="'+mode+'"][aria-pressed=true]').waitFor();
     await q('#right[src^="blob:"]').waitFor();
     await fit();
     assert.ok((await q('#left').getAttribute('src')).endsWith('hallmark-'+mode+'.png'));
+    const [pair] = await Promise.all([page.waitForEvent('download'), q('#save-pair').click()]);
+    assert.equal(pair.suggestedFilename(), 'skill-replay-hallmark-vs-local-'+mode+'.png');
+    const png = await readFile(await pair.path());
+    const [w,h] = await q('#left').evaluate(e=>[e.naturalWidth,e.naturalHeight]);
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[w*2+60,h+120]);
+    assert.ok(!png.includes('impeccable-'));
+    if (screens) await pair.saveAs('out/phase4/'+(live?'live-':'local-')+mode+'-pair.png');
   }
   await q('[data-mode=mobile]').click();
   const before = await q('#right').getAttribute('src');
@@ -82,7 +90,23 @@ try {
     assert.equal(await q('#right').getAttribute('src'),before);
   }
   await q('#reset').click();
+  assert.ok(await q('#save-pair').isHidden());
   assert.ok((await q('#right').getAttribute('src')).endsWith('frontend-design-mobile.png'));
+  for (const [type, scale] of [['image/jpeg', 2], ['image/webp', 3]]) {
+    await q('#drop').evaluate(async (drop, {type, scale}) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 390 * scale;
+      canvas.height = 844 * scale;
+      const blob = await new Promise(done => canvas.toBlob(done, type));
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(new File([blob], 'test.' + type.split('/')[1], {type}));
+      drop.dispatchEvent(new DragEvent('drop', {dataTransfer}));
+    }, {type,scale});
+    await q('#right[src^="blob:"]').waitFor();
+    await fit();
+    assert.equal(await q('#right').evaluate(img=>img.naturalWidth),390 * scale);
+    await q('#reset').click();
+  }
   await q('[data-mode=desktop]').click();
   assert.ok((await q('#right').getAttribute('src')).startsWith('blob:'));
 
@@ -99,10 +123,17 @@ try {
   assert.equal(await readFile(await download.path(),'utf8'),expected);
   assert.ok(!(await page.locator('body').innerText()).includes(secret));
   for(const bad of ['javascript:alert(1)',source.replace('github.com','github.com.example'),source+'?token=secret',
+                   ...['%2e%2e', '%2F', '%0a', '%', 'a%3Fb', 'a%40b', 'a%23b', '%252f'].map(segment=>source.replace('main',segment)),
                    source+'#L1',source.replace('blob','tree'),source.replace('/main/', '/main/../'),source.replace('SKILL.md','README.md')]) {
     await q('#url').fill(bad);
     assert.equal(await q('#issue').getAttribute('href'),null);
     assert.equal(await q('#url').getAttribute('aria-invalid'),'true');
+  }
+  const international = source.replace('skill-replay/SKILL.md','디자인 비교/SKILL.md');
+  for (const candidate of [international,encodeURI(international)]) {
+    await q('#url').fill(candidate);
+    const target = new URL(await q('#issue').getAttribute('href'));
+    assert.ok(target.searchParams.get('body').includes(encodeURI(international)));
   }
   await q('#url').fill(source);
   const link = new URL(await q('#issue').getAttribute('href'));
@@ -118,7 +149,7 @@ try {
   await fit();
   assert.deepEqual(blocked,[]);
   assert.deepEqual(errors,[]);
-  console.log('Submission preview passed on '+(live?'Pages':'localhost')+' with 4 widths, 3 viewports, both languages, private prompt, uploads and public draft validation.');
+  console.log('Submission preview passed on '+(live?'Pages':'localhost')+' with 4 widths, 3 PNG exports, both languages, private prompt, uploads and public draft validation.');
 } finally {
   await browser.close();
   await server?.close();

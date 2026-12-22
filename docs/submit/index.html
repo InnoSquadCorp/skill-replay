@@ -51,7 +51,8 @@
         </div>
         <div class="bar metadata">
           <span id="resolution"></span>
-          <span data-ko="선을 드래그하거나 방향키로 움직이세요.">Drag the divider or use arrow keys.</span>
+          <span id="hint" data-ko="선을 드래그하거나 방향키로 움직이세요.">Drag the divider or use arrow keys.</span>
+          <button hidden id="save-pair" data-ko="A와 B를 PNG로 저장 ↓">Save A and B as PNG ↓</button>
         </div>
       </section>
       <div class="tools">
@@ -67,6 +68,7 @@
           <label class="upload" for="shot"><span aria-hidden="true">＋</span><span id="choose" data-ko="스크린샷 선택 또는 드롭">Choose or drop a screenshot</span></label>
           <p id="size-hint" class="sub">PNG, JPG, WebP · 1280 × 800 / 390 × 844 / 667 × 375</p>
           <p role="status" id="local-status"></p>
+          <p id="privacy" class="sub" hidden data-ko="PNG에 두 화면 전체가 담깁니다. 공유 전 개인정보를 확인하세요.">The PNG includes both full screenshots. Check for private details before sharing.</p>
           <p class="error" role="alert" id="local-error"></p>
           <details>
             <summary data-ko="아직 스크린샷이 없나요?">Need the original brief?</summary>

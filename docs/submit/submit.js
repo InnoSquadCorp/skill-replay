@@ -44,14 +44,90 @@
     stage.classList.toggle('portrait', mode === 'mobile');
     $('#resolution').textContent = sizes[mode].join(' × ') + ' px';
     $('#reset').hidden = !file;
+    $('#save-pair').hidden = $('#privacy').hidden = !file;
+    $('#hint').hidden = Boolean(file);
     $('#local-status').textContent = file ? tr('Showing your local image. No upload.', '내 기기의 이미지를 표시합니다. 외부로 보내지 않습니다.')
       : tr('B is a recorded example at this size.', '이 크기의 B는 기존 실험 예시입니다.');
     all('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     position(50);
   }
 
-  // No network request or arbitrary Markdown. Only a canonical GitHub file URL
-  // and a reference from the recorded set can leave this page.
+  function saveBlob(blob, name) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
+
+  // Render full views at the study's CSS resolution. Never include the local
+  // filename, input metadata, public issue URL or optional skill text.
+  $('#save-pair').onclick = async () => {
+    const button = $('#save-pair');
+    if (!images.has(mode) || button.disabled) return;
+    button.disabled = true;
+    $('#local-error').textContent = '';
+    try {
+      const [w,h] = sizes[mode];
+      const filename = 'skill-replay-' + ref.value + '-vs-local-' + mode + '.png';
+      const frames = [$('#left'), $('#right')].map(el => {
+        const img = new Image();
+        img.src = el.src;
+        return {img, title: el.alt};
+      });
+      await Promise.all(frames.map(({img}) => img.decode()));
+      const canvas = document.createElement('canvas');
+      const gap = 20;
+      canvas.width = w * 2 + gap * 3;
+      canvas.height = h + 120;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 20px Arial, sans-serif';
+      for (const [i, {img,title}] of frames.entries()) {
+        const x = gap + i * (w + gap);
+        ctx.fillStyle = '#10110c';
+        ctx.fillRect(x, 16, 34, 34);
+        ctx.fillText(title, x + 45, 34, w - 45);
+        ctx.fillStyle = '#ccfa36';
+        ctx.fillText(i ? 'B' : 'A', x + 10, 34);
+        ctx.drawImage(img, x, 65, w, h);
+        ctx.strokeStyle = '#ddd';
+        ctx.strokeRect(x - .5, 64.5, w + 1, h + 1);
+      }
+      ctx.fillStyle = '#10110c';
+      ctx.fillText('Skill Replay', gap, h + 93);
+      ctx.textAlign = 'right';
+      ctx.font = '16px Arial, sans-serif';
+      ctx.fillText(w + ' × ' + h + ' px  ·  innosquadcorp.github.io/skill-replay', canvas.width - gap, h + 93);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error();
+      saveBlob(blob, filename);
+    } catch {
+      $('#local-error').textContent = tr('Could not save the image. Try again on the live site.', '이미지를 저장하지 못했습니다. 체험 사이트에서 다시 시도해 주세요.');
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  // Accept literal and browser-encoded Unicode paths. Normalize once before
+  // placing the link inside Markdown. Never copy a query, fragment or credential.
+  function publicFile(input) {
+    const match = /^https:\/\/github\.com\/([A-Za-z0-9-]{1,39})\/([A-Za-z0-9_.-]{1,100})\/blob\/([^?#]+)\/SKILL\.md$/.exec(input);
+    if (!match || ['.', '..'].includes(match[2])) return;
+    let parts;
+    try {
+      parts = match[3].split('/').map(decodeURIComponent);
+    } catch {
+      return;
+    }
+    if (parts.some(p => !/^[\p{L}\p{N}\p{M}_. -]+$/u.test(p) || p !== p.trim() || p === '.' || p === '..')) return;
+    const name = match[1] + '/' + match[2];
+    const link = 'https://github.com/' + name + '/blob/' + parts.map(encodeURIComponent).join('/') + '/SKILL.md';
+    if (link.length <= 520) return {name, link};
+  }
+
   function draft() {
     issue.removeAttribute('href');
     issue.setAttribute('aria-disabled', 'true');
@@ -60,8 +136,8 @@
     error.textContent = '';
     url.removeAttribute('aria-invalid');
     if (!input) return;
-    const match = /^https:\/\/github\.com\/([A-Za-z0-9-]{1,39})\/([A-Za-z0-9_.-]{1,100})\/blob\/([A-Za-z0-9_./-]+)\/SKILL\.md$/.exec(input);
-    if (!match || input.length > 520 || input.split('/').slice(3).some(s => !s || s === '.' || s === '..')) {
+    const skill = publicFile(input);
+    if (!skill) {
       url.setAttribute('aria-invalid', 'true');
       error.textContent = tr('Use a github.com file link ending in /SKILL.md. Remove query strings and fragments.',
         'github.com에서 SKILL.md 파일을 열고 링크를 복사하세요. ? 또는 # 뒤의 내용은 빼 주세요.');
@@ -69,9 +145,9 @@
     }
     const reference = designs.find(d => d.id === ref.value);
     const request = new URL('https://github.com/InnoSquadCorp/skill-replay/issues/new');
-    request.searchParams.set('title', '[Skill request] ' + match[1] + '/' + match[2]);
+    request.searchParams.set('title', '[Skill request] ' + skill.name);
     request.searchParams.set('body', [
-      '## Public SKILL.md', input,
+      '## Public SKILL.md', skill.link,
       '', '## Compare with', reference.label + ' (' + reference.id + ')',
       '', '## What should we check?', 'Does the full watch button fit on the first screen at all three sizes?',
       '', 'Submitted for review using the [design comparison protocol](https://github.com/InnoSquadCorp/skill-replay/tree/v1.0.0/experiments/design-10).'
@@ -161,11 +237,7 @@
       if (!text.trim() || text.includes('\0')) throw new Error();
       const {instructions, facts, task} = globalThis.replayBrief;
       const prompt = instructions + '\nOPTIONAL SKILL.md\n' + text + '\n\nMATERIAL\n' + facts + '\n\nDESIGN BRIEF\n' + task;
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([prompt], {type: 'text/plain;charset=utf-8'}));
-      link.download = 'skill-replay-prompt.txt';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      saveBlob(new Blob([prompt], {type: 'text/plain;charset=utf-8'}), 'skill-replay-prompt.txt');
       $('#md-status').textContent = tr('Prompt prepared with your local skill.', '내 스킬을 포함한 과제를 만들었습니다.');
     } catch {
       $('#md-error').textContent = tr('Choose a non-empty UTF-8 Markdown file up to 256 KB.', '내용이 있는 256KB 이하의 UTF-8 마크다운 파일을 선택하세요.');
