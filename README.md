@@ -6,17 +6,18 @@ We gave ten popular design skills the same launch-page brief, then slipped in a 
 
 [![Two real pages, a blind choice and a landscape check](launch/replay.gif)](launch/skill-replay.mp4)
 
-**[Play the blind test](https://innosquadcorp.github.io/skill-replay/)** · [Play offline](#play-offline) · [Watch the 12-second trailer](launch/skill-replay.mp4) · [See the experiment](experiments/design-10/README.md) · [한국어](README.ko.md)
+**[Play the blind test](https://innosquadcorp.github.io/skill-replay/)** · [Play offline](#play-offline) · [Compare your own pages](#replay-your-own-work) · [Watch the 12-second trailer](launch/skill-replay.mp4) · [See the experiment](experiments/design-10/README.md) · [한국어](README.ko.md)
 
 ## Play offline
 
-Download or clone the repository, then open **[docs/index.html](docs/index.html)** in your browser from the extracted folder. No installation, model account or server required. GitHub's file viewer shows source code.
+Download **[skill-replay.html](https://github.com/InnoSquadCorp/skill-replay/releases/download/v0.1.0/skill-replay.html)** and open it in your browser. The single file includes all 33 captures. No installation, model account or server required.
 
 - Pick A or B ten times. Click a screenshot to enlarge it and switch between desktop and mobile. Use **Undo** to revisit a choice.
 - Choose **Reveal now** to peek at the pair or play to the end. The final page shows the skill, source and browser checks. **All designs** opens all eleven results.
-- Picks stay in memory. The page has no analytics, remote leaderboard or automatic sharing. Copying a result puts text on your clipboard.
+- **Save PNG** downloads a 1600 × 900 card with your pick. **Copy result** copies its name and a link to the same starting order. **Share** opens the system share sheet on browsers that support file sharing.
+- The link encodes only the initial order. Round-by-round choices and later shuffles stay in the tab. There is no analytics, remote leaderboard or automatic posting.
 
-Prefer one file? With Node.js 22.12+ run `node scripts/standalone.mjs` from the checkout. Open `out/skill-replay.html` or share that file.
+You can also open **[docs/index.html](docs/index.html)** from a local checkout. Its card uses the Skill Replay mark in place of screenshots because browsers can restrict exporting images from local files. To build the full offline edition yourself, run `node scripts/standalone.mjs` with Node.js 22.12+ and open `out/skill-replay.html`.
 
 ## All eleven passed. Then we tried landscape.
 
@@ -32,9 +33,11 @@ This is one model output per condition using each skill's entrypoint text. Short
 
 ## Replay your own work
 
-Use Node.js 22.12+ and FFmpeg with the libx264 encoder. From the repository root, run the following commands. The first browser setup and render can require downloads.
+Use Node.js 22.12+ and FFmpeg with the libx264 encoder. The first browser setup and render can require downloads. Start with the included pages, or use the last command with your own HTML.
 
 ```sh
+git clone https://github.com/InnoSquadCorp/skill-replay.git
+cd skill-replay
 npm ci
 npm run setup:browser
 npm run before-after -- \

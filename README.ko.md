@@ -6,13 +6,17 @@
 
 [![두 화면 중 하나를 고르고 가로 화면을 확인하는 장면](launch/replay.gif)](launch/skill-replay.mp4)
 
-**[블라인드 테스트 시작하기](https://innosquadcorp.github.io/skill-replay/)** · [12초 소개 영상](launch/skill-replay.mp4) · [실험 방법과 전체 결과](experiments/design-10/README.md) · [English](README.md)
+**[블라인드 테스트 시작하기](https://innosquadcorp.github.io/skill-replay/)** · [내 작업 비교하기](#내-작업-비교하기) · [12초 소개 영상](launch/skill-replay.mp4) · [실험 방법과 전체 결과](experiments/design-10/README.md) · [English](README.md)
 
 ## 바로 체험하기
 
-[체험 사이트](https://innosquadcorp.github.io/skill-replay/)에서 설치나 로그인 없이 바로 시작하세요. 화면 오른쪽 위에서 언어를 바꿀 수 있습니다. 오프라인에서는 저장소를 내려받아 압축을 풀고 [docs/index.html](docs/index.html)을 브라우저로 여세요.
+[체험 사이트](https://innosquadcorp.github.io/skill-replay/)에서 설치나 로그인 없이 바로 시작하세요. 화면 오른쪽 위에서 언어를 바꿀 수 있습니다. 오프라인에서는 화면 33장이 담긴 [단일 HTML 파일](https://github.com/InnoSquadCorp/skill-replay/releases/download/v0.1.0/skill-replay.html)을 내려받아 브라우저로 여세요.
 
 사진을 누르면 확대됩니다. 마음에 드는 쪽을 A 또는 B로 10번 고르면 마지막에 선택한 스킬과 브라우저 검사 결과가 나타납니다. 중간에 이름을 확인하거나 전체 디자인을 살펴볼 수 있습니다. 선택은 현재 탭에만 남습니다.
+
+- **PNG 저장**으로 선택한 디자인의 데스크톱과 모바일 화면을 담은 1600 × 900 카드를 내려받습니다. 저장소의 `docs/index.html`을 직접 열면 브라우저의 로컬 이미지 제한을 고려해 카드에 로고가 들어갑니다.
+- **결과 복사**로 선택한 이름과 같은 대진으로 시작하는 링크를 복사합니다. 링크에는 최초 순서만 담습니다. 중간에 섞은 순서와 각 라운드의 선택은 공유하지 않습니다.
+- 파일 공유를 지원하는 브라우저에서는 **공유**를 눌러 카드와 링크를 보낼 앱을 직접 선택할 수 있습니다.
 
 ## 모두 통과했던 페이지를 작은 가로 화면으로 바꾸면
 
@@ -22,15 +26,25 @@
 
 ## 내 작업 비교하기
 
-Node.js 22.12 이상과 libx264가 포함된 FFmpeg가 필요합니다. 저장소 최상위에서 실행하세요.
+Node.js 22.12 이상과 libx264가 포함된 FFmpeg가 필요합니다. 먼저 저장소에 포함된 예시 화면 두 개로 실행해 보세요.
 
 ```sh
+git clone https://github.com/InnoSquadCorp/skill-replay.git
+cd skill-replay
 npm ci
 npm run setup:browser
-npm run before-after -- --before ./before --after ./after --out out/review
+npm run before-after -- \
+  --before experiments/design-10/outputs/hallmark.html \
+  --after experiments/design-10/outputs/impeccable.html \
+  --scenario examples/design/before-after.json \
+  --out out/my-first-replay
 ```
 
-두 경로에 정적 HTML 파일 또는 index.html이 있는 폴더를 지정하세요. 매번 새 출력 폴더를 사용합니다. 결과 폴더에서 index.html, before-after.mp4, evidence.json을 확인할 수 있습니다.
+`out/my-first-replay/index.html`에서 두 화면을 비교하세요. 같은 폴더에 영상과 측정 결과도 저장됩니다. 내 작업을 비교할 때는 두 경로에 정적 HTML 파일 또는 `index.html`이 있는 폴더를 지정합니다. 예시 전용 `--scenario`를 빼고 매번 새 출력 폴더를 사용하세요.
+
+```sh
+npm run before-after -- --before ./before --after ./after --out out/review
+```
 
 바로 실행할 예시가 필요하면 `npm run demo`로 [CSV 다운로드 비교](launch/csv-demo.mp4)를 실행하세요. 성공 문구가 같아도 실제 파일의 내용이 다를 수 있습니다. 모델 생성 없이 실행하는 테스트 예제입니다.
 

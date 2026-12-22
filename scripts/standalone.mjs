@@ -19,7 +19,7 @@ let html = (await read('index.html'))
   .replace(/.*property="og:image".*\n/, '')
   .replace('<link rel="stylesheet" href="style.css">', '<style>' + (await read('style.css')) + '</style>')
   .replace(/ *<script defer src="[\w.]+"><\/script>\n/g, '');
-const sources = await Promise.all(['results.js', 'rounds.js', 'app.js'].map(read));
+const sources = await Promise.all(['results.js', 'rounds.js', 'card.js', 'app.js'].map(read));
 const bootstrap =
   'globalThis.shots = ' +
   JSON.stringify(shots) +

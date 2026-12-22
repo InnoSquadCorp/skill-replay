@@ -28,6 +28,17 @@
       restart: 'Play again',
       copy: 'Copy result',
       copied: 'Copied!',
+      cardHeading: 'Share your pick',
+      cardHint: 'Copy your result and a link so friends can try the same lineup.',
+      cardLabel: 'MY AI DESIGN PICK',
+      cardCount: '11 designs. 10 rounds.',
+      cardSave: 'Save PNG',
+      cardShare: 'Share',
+      cardLoading: 'Making your card…',
+      cardFailed: 'Couldn’t create the image. You can still copy your result.',
+      shareFailed: 'Sharing is unavailable. Save the PNG or copy your result.',
+      star: 'Star on GitHub',
+      compare: 'Compare your own pages',
       round: 'Round',
       of: 'of',
       check: 'browser checks',
@@ -66,7 +77,7 @@
       open: 'Inspect',
       pair: 'Both names are visible. You can return to this round.',
       share:
-        'I picked {name} blind in Skill Replay. Ten design skills and one plain prompt. Which would you ship?',
+        'I picked {name} in Skill Replay. Ten design skills and one plain prompt. Which would you ship?',
     },
     ko: {
       question: '어느 쪽을 출시하시겠어요?',
@@ -87,6 +98,17 @@
       restart: '다시 하기',
       copy: '결과 복사',
       copied: '복사했어요',
+      cardHeading: '내 선택 공유하기',
+      cardHint: '결과를 복사하면 친구도 같은 대진으로 시작할 수 있는 링크가 담겨요.',
+      cardLabel: '내가 고른 AI 디자인',
+      cardCount: '11개 디자인, 10번의 선택',
+      cardSave: 'PNG 저장',
+      cardShare: '공유',
+      cardLoading: '카드를 만들고 있어요…',
+      cardFailed: '이미지를 만들지 못했어요. 결과를 복사해 주세요.',
+      shareFailed: '공유할 수 없어요. PNG를 저장하거나 결과를 복사해 주세요.',
+      star: 'GitHub에서 스타 주기',
+      compare: '내 화면 직접 비교하기',
       round: '라운드',
       of: '/',
       check: '브라우저 검사 통과',
@@ -125,7 +147,7 @@
       open: '결과 보기',
       pair: '스킬 이름을 공개했습니다. 돌아가면 같은 라운드에서 이어집니다.',
       share:
-        '스킬 이름을 가리고 골랐더니 제 선택은 {name}이었어요. 같은 과제로 만든 11개 디자인 중 어떤 걸 출시하시겠어요?',
+        'Skill Replay에서 제가 고른 디자인은 {name}입니다. 같은 과제로 만든 11개 디자인 중 어떤 걸 출시하시겠어요?',
     },
   };
   let lang = navigator.language.startsWith('ko') ? 'ko' : 'en';
@@ -162,7 +184,79 @@
   };
   const source = (item) =>
     item.repo ? 'https://github.com/' + item.repo + '/blob/' + item.revision + '/' + item.file : '';
-  const repo = 'https://github.com/InnoSquadCorp/skill-replay';
+  const repo = $('nav .github').href;
+  const site = $('link[rel=canonical]').href;
+  function resultText() {
+    const order = history[0].map((id) => ids.indexOf(id).toString(16)).join('');
+    return t.share.replace('{name}', name(design(selected))) + '\n' + site + '#' + order;
+  }
+  function sharePanel(d) {
+    const guide = lang === 'ko' ? '/blob/main/README.ko.md#내-작업-비교하기' : '#replay-your-own-work';
+    const file = 'skill-replay-' + d.id + '-' + lang + '.png';
+    return `<section class="share-panel" aria-labelledby="share-heading">
+      <div class="poster"><img alt="${t.cardLabel} · ${esc(name(d))}" hidden>
+        <p role="status">${t.cardLoading}</p></div>
+      <div class="share-tools">
+        <h1 id="share-heading">${t.cardHeading}</h1>
+        <p>${t.cardHint}</p>
+        <div class="controls">
+          <a class="btn primary" download="${file}" hidden>${icon('save')}${t.cardSave}</a>
+          ${btn('copy', icon('copy') + t.copy)}
+          <button class="btn" data-action="share" hidden>${icon('share')}${t.cardShare}</button>
+        </div>
+        <div class="project-links">
+          <a href="${repo}" target="_blank" rel="noopener noreferrer">${icon('star')}${t.star}</a>
+          <a href="${repo + guide}" target="_blank" rel="noopener noreferrer">${t.compare}${icon('external')}</a>
+        </div>
+      </div>
+    </section>`;
+  }
+  let card;
+  function clearCard() {
+    if (card) URL.revokeObjectURL(card.url);
+    card = null;
+  }
+  async function prepareCard(d) {
+    const panel = $('.share-panel');
+    const status = panel.querySelector('[role=status]');
+    const save = panel.querySelector('[download]');
+    const preview = panel.querySelector('img');
+    try {
+      if (card?.key !== save.download) {
+        clearCard();
+        const blob = await globalThis.makeReplayCard({
+          title: name(d),
+          caption: t.cardLabel,
+          question: t.question,
+          count: t.cardCount,
+          site: site.replace(/^https:\/\//, '').replace(/\/$/, ''),
+          images: location.protocol === 'file:' && !globalThis.shots
+            ? []
+            : [path(d.id, 'desktop'), path(d.id, 'mobile')],
+        });
+        if (!panel.isConnected) return;
+        card = { key: save.download, blob, url: URL.createObjectURL(blob) };
+      }
+      preview.src = save.href = card.url;
+      status.hidden = true;
+      preview.hidden = save.hidden = false;
+    } catch {
+      status.textContent = t.cardFailed;
+      return;
+    }
+    // Some embedded browsers expose Web Share but block files or restrict the API.
+    try {
+      if (!navigator.share || !navigator.canShare) return;
+      const files = [new File([card.blob], save.download, { type: 'image/png' })];
+      const payload = { files, text: resultText() };
+      if (navigator.canShare(payload)) {
+        card.payload = payload;
+        panel.querySelector('[data-action=share]').hidden = false;
+      }
+    } catch {
+      // Saving the PNG and copying the link are always separate from native sharing.
+    }
+  }
   function shot(id, screen, label) {
     return (
       '<button class="shot" aria-label="' +
@@ -342,14 +436,17 @@
           : 'Watch button ends ' + (lowerEdge - height) + ' px below the screen'
         : t.watch + ' ' + lowerEdge + ' px / ' + t.edge + ' ' + height + ' px');
     main.innerHTML =
-      '<div class="head"><div><h1>' +
+      (winner ? sharePanel(d) : '') +
+      '<div class="head"><div>' +
+      (winner ? '<h2>' : '<h1>') +
       name(d) +
-      '</h1><p>' +
+      (winner ? '</h2>' : '</h1>') +
+      '<p>' +
       (winner ? t.title + ' · ' : '') +
       details +
       '</p></div><div class="controls">' +
       (winner
-        ? btn('restart', t.restart) + btn('copy', t.copy, 'primary')
+        ? btn('restart', t.restart)
         : btn('back', icon('undo') + t.back)) +
       '</div></div><div class="result-row"><div>' +
       shot(d.id, inspectMode, name(d)) +
@@ -378,6 +475,10 @@
           btn('all', t.all + icon('next')) +
           '</div>'
         : '');
+    if (winner) {
+      $('#status').textContent = t.title + ' · ' + name(d);
+      prepareCard(d);
+    }
   }
   function modal(title, content, zoom = false) {
     dialog.classList.toggle('zoom', zoom);
@@ -387,6 +488,7 @@
     dialog.scrollTop = 0;
   }
   function render(focus = false) {
+    if (view !== 'winner') clearCard();
     document.documentElement.lang = lang;
     document.title = t.question + ' · Skill Replay';
     $('#how').textContent = t.how;
@@ -504,21 +606,27 @@
       queue = shuffled(ids);
       go('play');
     }
+    if (action === 'share' && card?.payload) {
+      try {
+        await navigator.share(card.payload);
+      } catch (error) {
+        if (error?.name !== 'AbortError' && el.isConnected) modal(t.cardShare, '<p>' + t.shareFailed + '</p>');
+      }
+    }
     if (action === 'copy') {
-      const publicPage = location.protocol === 'https:' && location.hostname.endsWith('.github.io');
-      const code = history[0].map((id) => ids.indexOf(id).toString(16)).join('');
-      const message =
-        t.share.replace('{name}', name(design(selected))) +
-        '\n' +
-        (publicPage ? location.origin + location.pathname + '#' + code : repo);
+      const message = resultText();
       try {
         await navigator.clipboard.writeText(message);
+        if (!el.isConnected) return;
         el.textContent = t.copied;
+        $('#status').textContent = t.copied;
         setTimeout(() => {
-          el.textContent = t.copy;
+          el.innerHTML = icon('copy') + t.copy;
         }, 2000);
       } catch {
-        modal(t.copy, '<p class="guide">' + esc(message) + '</p>');
+        if (!el.isConnected) return;
+        modal(t.copy, '<textarea class="copy-result" readonly aria-label="' + t.copy + '">' + esc(message) + '</textarea>');
+        $('.copy-result').select();
       }
     }
   };
