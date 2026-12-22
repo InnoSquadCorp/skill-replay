@@ -19,6 +19,8 @@
     "start": "node src/preview.mjs",
     "measure": "node experiments/design-10/measure.mjs",
     "check:browser": "node scripts/check-browser.mjs",
+    "comparisons": "node scripts/comparisons.mjs",
+    "check:comparisons": "node scripts/comparisons.mjs --check && node scripts/check-comparisons.mjs",
     "standalone": "node scripts/standalone.mjs",
     "trailer": "node launch/render.mjs"
   },

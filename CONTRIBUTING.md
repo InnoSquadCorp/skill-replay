@@ -10,6 +10,7 @@ Use Node.js 22.12 or later. Install FFmpeg with libx264 for CLI rendering.
     npm test
     npx playwright install --only-shell chromium
     npm run check:browser
+    npm run check:comparisons
     npm run standalone
 
 The static page can also be opened directly from docs/index.html. Run **npm start** for a temporary loopback address. The CLI uses a separate browser installation. Run **npm run setup:browser** before testing a recording.
@@ -17,6 +18,8 @@ The static page can also be opened directly from docs/index.html. Run **npm star
 When changing the recorder, run both examples in the README with fresh output directories. Play the resulting MP4s, verify the action and inspect evidence.json. Capture failures are distinct from an observed failure in the supplied page.
 
 ## New comparisons
+
+The static English and Korean study pages under `docs/compare/` and `docs/ko/compare/`, plus `docs/sitemap.xml`, come from `scripts/comparisons.mjs` and the recorded evidence. Edit the generator and run `npm run comparisons`. Use `npm run check:comparisons` to catch drift and test both languages without client-side JavaScript.
 
 Keep each experiment in its own folder. Record the actual model, effort, CLI, date, prompt, source commits and file digests. Keep a no-skill control, the original outputs and every failure. Separate subjective feedback from assertions that a browser or file parser can repeat. Publish neither proprietary inputs nor private logs.
 

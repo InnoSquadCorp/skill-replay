@@ -8,6 +8,8 @@ We gave ten popular design skills the same launch-page brief, then slipped in a 
 
 **[Play the blind test](https://innosquadcorp.github.io/skill-replay/)** · [Play offline](#play-offline) · [Compare your own pages](#replay-your-own-work) · [Watch the 12-second trailer](launch/skill-replay.mp4) · [See the experiment](experiments/design-10/README.md) · [한국어](README.ko.md)
 
+**[Compare each skill with the plain prompt](https://innosquadcorp.github.io/skill-replay/compare/)** at three viewport sizes. Open an individual comparison, inspect the watch button coordinates, then start the blind test with that pair.
+
 ## Play offline
 
 Download **[skill-replay.html](https://github.com/InnoSquadCorp/skill-replay/releases/download/v0.1.0/skill-replay.html)** and open it in your browser. The single file includes all 33 captures. No installation, model account or server required.
