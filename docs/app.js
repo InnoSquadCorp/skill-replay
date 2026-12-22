@@ -505,6 +505,9 @@
     $('#compare span').textContent = t.compareSkills;
     $('#compare').ariaLabel = t.compareSkills;
     $('#compare').title = t.compareSkills;
+    $('#agent-nav').href = $('#agent-test').href = (location.protocol === 'file:' ? site : '') + 'agents/?lang=' + lang;
+    $('#agent-nav').textContent = lang === 'ko' ? '모델 대결' : 'Agent match';
+    $('#agent-test').textContent = lang === 'ko' ? '세 모델 블라인드 대결 →' : 'Compare three agents →';
     $('#submit-skill').href = (location.protocol === 'file:' ? site : '') + 'submit/?lang=' + lang;
     $('#submit-skill span:last-child').textContent = lang === 'ko' ? '내 스킬 비교·제안하기' : 'Compare your skill';
     $('#pr-demo').href = (location.protocol === 'file:' ? site : '') + 'pr/?lang=' + lang;

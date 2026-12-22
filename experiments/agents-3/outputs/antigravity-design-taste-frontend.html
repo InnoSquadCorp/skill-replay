@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Replay — Side-by-side browser replays for Agent Skills</title>
+  <meta name="description" content="Skill Replay records side-by-side browser executions of the same task so developers can watch the run and inspect the independently verified result.">
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-muted: #eceae2;
+      --stage: #121417;
+      --stage-ink: #f3f2ed;
+      --stage-muted: #a4abb5;
+      --ink: #141619;
+      --ink-secondary: #4a515b;
+      --accent: #0d5949;
+      --accent-hover: #094337;
+      --baseline: #7c8490;
+      --hairline: #dddad0;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --measure: 72rem;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(100%, var(--measure));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Header */
+    .site-header {
+      padding-block: 1.5rem;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+    }
+
+    .brand {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding-block: 0.25rem;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Opening */
+    .opening {
+      padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .opening-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 5.8vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.032em;
+      max-width: 13ch;
+    }
+
+    .opening-body {
+      max-width: 34rem;
+    }
+
+    .opening-lead {
+      margin: 0 0 1.75rem;
+      font-size: clamp(1.0625rem, 1.35vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.875rem 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.75rem 1.4rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: background-color 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .link-secondary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--hairline);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.3em;
+      transition: text-decoration-color 140ms ease;
+    }
+
+    .link-secondary:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    /* Demo stage */
+    .demo-section {
+      padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3.5rem, 8vw, 6.5rem);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .stage-frame {
+      background-color: var(--stage);
+      color: var(--stage-ink);
+      border-radius: var(--radius-lg);
+      padding: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 2rem;
+      margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .stage-meta {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--stage-muted);
+    }
+
+    .video-shell {
+      background-color: #080a0c;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .video-shell video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background-color: #080a0c;
+    }
+
+    .pair-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+      padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pair-side h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--stage-ink);
+    }
+
+    .pair-side p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--stage-muted);
+    }
+
+    .pair-metric {
+      display: inline-block;
+      margin-top: 0.65rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--stage-ink);
+    }
+
+    .pair-side--skill .pair-metric {
+      color: #6ee7c8;
+    }
+
+    /* Evidence section */
+    .evidence-section {
+      padding-block: clamp(3rem, 7vw, 6rem);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: start;
+      margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .section-intro {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 38rem;
+    }
+
+    .evidence-board {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3.5vw, 3rem);
+    }
+
+    .bars {
+      display: grid;
+      gap: 1.75rem;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .bar-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+    }
+
+    .bar-name {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .bar-value {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .bar-row--skill .bar-value {
+      color: var(--accent);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 1rem;
+      background-color: var(--surface-muted);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .bar-fill--baseline {
+      width: 100%;
+      background-color: var(--baseline);
+    }
+
+    .bar-fill--skill {
+      width: 2.91%;
+      min-width: 10px;
+      background-color: var(--accent);
+    }
+
+    .bar-note {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .spec-list {
+      margin: 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+      gap: 0.5rem 2rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .spec-row dt {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .spec-row dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-row a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+
+    .spec-row a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Method section */
+    .method-section {
+      padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4rem, 8vw, 6.5rem);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .method-items {
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    .method-item h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .method-item p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 36rem;
+    }
+
+    .poster-figure {
+      margin: 2rem 0 0;
+    }
+
+    .poster-figure img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      background-color: var(--stage);
+    }
+
+    .poster-figure figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 2.5rem 3.5rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem 2rem;
+    }
+
+    .footer-note {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .opening-grid,
+      .section-head,
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        max-width: 16ch;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .pair-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Skill Replay</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#demo">Replay</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#method">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="opening" aria-labelledby="hero-heading">
+      <div class="wrap opening-grid">
+        <h1 id="hero-heading">Side-by-side proof for Agent Skills.</h1>
+        <div class="opening-body">
+          <p class="opening-lead">
+            Skill Replay turns two runs of the same task into one browser replay—identical model, starting files, and prompt, with the target skill available to only one side—so developers can watch the execution and inspect the verified result.
+          </p>
+          <div class="actions">
+            <a class="btn-primary" href="#demo" data-testid="watch">Watch the 12-second replay</a>
+            <a class="link-secondary" href="#evidence" data-testid="evidence-link">Read the benchmark evidence</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <div class="stage-frame">
+          <div class="stage-header">
+            <h2 class="stage-title" id="demo-heading">GPT-6.2-Sol implementing a tool-call validator</h2>
+            <p class="stage-meta">12-second local experiment · same browser, same starting files, same prompt</p>
+          </div>
+          <div class="video-shell">
+            <video controls playsinline preload="metadata" poster="assets/demo-poster.png">
+              <source src="assets/demo.mp4" type="video/mp4">
+              Your browser cannot play the local comparison video at assets/demo.mp4.
+            </video>
+          </div>
+          <div class="pair-summary">
+            <div class="pair-side">
+              <h3>Without target skill</h3>
+              <p>Passed 30/30 correctness checks and matched 100,000 expected decisions per validation batch.</p>
+              <span class="pair-metric">920.2 ms median</span>
+            </div>
+            <div class="pair-side pair-side--skill">
+              <h3>With target skill</h3>
+              <p>Passed 30/30 correctness checks with the target skill supplying an Ajv validator as a reusable local resource.</p>
+              <span class="pair-metric">26.8 ms median</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence-section" id="evidence" aria-labelledby="evidence-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="evidence-heading">Measured in one browser across five runs each</h2>
+          <p class="section-intro">
+            Both implementations solved the same task and passed every correctness check before timing began. The figures below describe this specific task and local benchmark.
+          </p>
+        </div>
+
+        <div class="evidence-board">
+          <div class="bars" role="group" aria-label="Median validation time comparison">
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span class="bar-name">Without target skill</span>
+                <span class="bar-value">920.2 ms</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill bar-fill--baseline"></div>
+              </div>
+              <p class="bar-note">Median across 5 runs in the same browser · 100,000 synthetic tool calls per batch</p>
+            </div>
+
+            <div class="bar-row bar-row--skill">
+              <div class="bar-label-row">
+                <span class="bar-name">With target skill</span>
+                <span class="bar-value">26.8 ms</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill bar-fill--skill"></div>
+              </div>
+              <p class="bar-note">Median across 5 runs in the same browser · Ajv validator supplied as a reusable local resource</p>
+            </div>
+          </div>
+
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Model pair</dt>
+              <dd>GPT-6.2-Sol on both sides, with identical starting files and prompt</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Task</dt>
+              <dd>Implement a validator for recorded tool calls</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Correctness verification</dt>
+              <dd>30/30 checks passed by both implementations; 100,000 synthetic calls matched 100,000 expected decisions per batch</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Skill contribution</dt>
+              <dd>Supplied an Ajv validator as a reusable local resource</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Benchmark record</dt>
+              <dd>Measured times saved locally in <a href="assets/benchmark.json">assets/benchmark.json</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-heading">
+      <div class="wrap method-grid">
+        <div>
+          <h2 id="method-heading">Built for developers who want their skill to speak for itself</h2>
+          <figure class="poster-figure">
+            <img src="assets/demo-poster.png" alt="Still frame from the local Skill Replay comparison showing both browser runs and their verified result">
+            <figcaption>Captured frame from the recorded local experiment (assets/demo-poster.png).</figcaption>
+          </figure>
+        </div>
+        <div class="method-items">
+          <div class="method-item">
+            <h3>Controlled starting conditions</h3>
+            <p>
+              Each pair runs the same model against the same starting files and the same prompt. Only one side has access to the target skill, isolating what the skill actually changes.
+            </p>
+          </div>
+          <div class="method-item">
+            <h3>Recorded browser execution</h3>
+            <p>
+              Instead of relying on written claims or static screenshots, visitors can watch the recorded action unfold side by side in a single playback.
+            </p>
+          </div>
+          <div class="method-item">
+            <h3>Independently verified outcomes</h3>
+            <p>
+              Every comparison pairs the visual replay with the checked correctness count, batch size, and measured times from the same browser environment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note">Skill Replay · Local comparison evidence for the GPT-6.2-Sol tool-call validator benchmark.</p>
+      <div class="footer-links">
+        <a href="#top">Top</a>
+        <a href="#demo">Watch replay</a>
+        <a href="#evidence">Benchmark evidence</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,3837 @@
+{
+  "measuredAt": "2026-12-22T09:37:07.198Z",
+  "browser": "160.0.8195.19",
+  "platform": "darwin",
+  "viewports": {
+    "desktop": [
+      1280,
+      800
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "landscape": [
+      667,
+      375
+    ]
+  },
+  "inputs": {
+    "task.txt": "7d3df4baf85f10b0fbb1a66ffe6c81e84b96a4daf782b83f40b670510c710d30",
+    "copy.md": "38399a9c7bc68dbda53d283ed7bd34154885b7097b007bdc9849df927a5314b7",
+    "instructions.txt": "c036901cdfbab32610881321887397fb9e3dba7ede5bf37c0cd430c79845ef12",
+    "skills.lock.json": "180554be1df9706797605b56dc86f8db52d2c1daa46aa690b1b11454d8770cb3",
+    "outputs/assets/demo.mp4": "87fd331512d4dad18a8936ddd5c60d4af9236abadaa1c7e04606d3b4756671fa",
+    "outputs/assets/demo-poster.png": "814246db0316a3f390bd43a52515c9a173c9a4572191f3d84452dee65a778e35",
+    "outputs/assets/benchmark.json": "aa8428845bc68080cf23a2c0f34ddea50ffcbc919c030833143e625fcb84bdeb"
+  },
+  "variants": [
+    {
+      "id": "codex-baseline",
+      "label": "No skill",
+      "skill": "baseline",
+      "provider": "codex",
+      "condition": 0,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:21:32.770012+00:00",
+      "inputSha256": "56f708a0990b76c58ca3701b6d69799c2e30cdd9de881035183f0109b5b80b83",
+      "htmlSha256": "8b8f8e7d353452b76238d790aaf889a860c9f6d54bfd1db7c0e79d40fc168ea5",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 164,
+              "bottom": 339,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the replay",
+              "top": 289,
+              "bottom": 337,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "1c2bb6e8189f49f081f3b18e66731adf0293e03aff5d6c4b1774cd095d18b56a"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 127,
+              "bottom": 217,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the replay",
+              "top": 354,
+              "bottom": 402,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "feafee56dc8bf2ce79c6d3408de9158ca48fd3a3f0bc50546c196736bf260bda"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 127,
+              "bottom": 268,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the replay",
+              "top": 380,
+              "bottom": 428,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "9b1e162484a66dcafeed4b8141f3e50135e90fe9c54ebc6c6a53a56e444ceb30"
+        }
+      }
+    },
+    {
+      "id": "claude-baseline",
+      "label": "No skill",
+      "skill": "baseline",
+      "provider": "claude",
+      "condition": 0,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:22:19.002705+00:00",
+      "inputSha256": "56f708a0990b76c58ca3701b6d69799c2e30cdd9de881035183f0109b5b80b83",
+      "htmlSha256": "4eaed5a1a481e2343865c8347c6187ce7f2dbe30e8bf3d05c7b87e15f5dd9735",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 168,
+              "bottom": 354,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "▶ WATCH THE COMPARISON",
+              "top": 527,
+              "bottom": 587,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "bd153401b822a4b27adb5febe90138bddb3e97bf6385e7caeeaffc314162f9f5"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 144,
+              "bottom": 223,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "▶ WATCH THE COMPARISON",
+              "top": 432,
+              "bottom": 491,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "ce1946a31730eb322755d8abbf6e390be88cf05bbd3871657a572e52f5bfcbc4"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 144,
+              "bottom": 241,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "▶ WATCH THE COMPARISON",
+              "top": 391,
+              "bottom": 450,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "7f8b59fdfc2de63ee7c68b1763dd87aef68bfdccb483206ff81a91dd50e18bc6"
+        }
+      }
+    },
+    {
+      "id": "antigravity-baseline",
+      "label": "No skill",
+      "skill": "baseline",
+      "provider": "antigravity",
+      "condition": 0,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:27:41.514824+00:00",
+      "inputSha256": "56f708a0990b76c58ca3701b6d69799c2e30cdd9de881035183f0109b5b80b83",
+      "htmlSha256": "1843b485447b20f3c07e391f710d70c751475669fa4ae01f582ce7817e2ef710",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show the difference an Agent Skill actually makes.",
+              "top": 163,
+              "bottom": 336,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second comparison",
+              "top": 494,
+              "bottom": 544,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "e1af3219a559491ce35a710861c38302d40f1340e4dfd248eacd7ab421c359a1"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show the difference an Agent Skill actually makes.",
+              "top": 143,
+              "bottom": 254,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second comparison",
+              "top": 495,
+              "bottom": 545,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "121059e5250a679e356ae8123054aee218116d10122dfd55899fd3e6837446a1"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show the difference an Agent Skill actually makes.",
+              "top": 163,
+              "bottom": 237,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second comparison",
+              "top": 395,
+              "bottom": 445,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "e705118b379160656ffe89ab5edd3a3f1987460a2a9c18b463a0426b9813e920"
+        }
+      }
+    },
+    {
+      "id": "codex-frontend-design",
+      "label": "Anthropic Frontend Design",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "file": "skills/frontend-design/SKILL.md",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "classic": false,
+      "installs": "1.3M",
+      "repoStars": 210602,
+      "skill": "frontend-design",
+      "provider": "codex",
+      "condition": 1,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:21:39.879142+00:00",
+      "inputSha256": "0b435ef1b4586482daf34c63b09c2e315e9643d229511628da52af77531787b1",
+      "htmlSha256": "99172148c98409fa8340ce20cfa43393411f98c373e059f100909732ede19590",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "One task. Two runs.",
+              "top": 211,
+              "bottom": 364,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 494,
+              "bottom": 542,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "0b340c2805f355836108f3410599ec4cbaec7a87a7d539e62d6684239d714a83"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "One task. Two runs.",
+              "top": 98,
+              "bottom": 198,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 306,
+              "bottom": 354,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "42e24429c510b4436db5d2071fd5b9a397b74386108bd800eb84675fa29823bb"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "One task. Two runs.",
+              "top": 98,
+              "bottom": 241,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 349,
+              "bottom": 397,
+              "inside": false,
+              "clickable": true
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "00df6b07217ff79702c49b48a6f673a32352d3df8791925212a58ca71cef0e56"
+        }
+      }
+    },
+    {
+      "id": "claude-frontend-design",
+      "label": "Anthropic Frontend Design",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "file": "skills/frontend-design/SKILL.md",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "classic": false,
+      "installs": "1.3M",
+      "repoStars": 210602,
+      "skill": "frontend-design",
+      "provider": "claude",
+      "condition": 1,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:22:58.096142+00:00",
+      "inputSha256": "0b435ef1b4586482daf34c63b09c2e315e9643d229511628da52af77531787b1",
+      "htmlSha256": "c3f1937cc33662bf0ce9b01aa90e7faeace4338632843d7d9d1c0dacdfb8b184",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One side has your skill.",
+              "top": 150,
+              "bottom": 390,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 545,
+              "bottom": 605,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "f9721e15346806f70c0ebb326fae4aec163ec71250929e71be1a4d8da53d4b0e"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One side has your skill.",
+              "top": 122,
+              "bottom": 239,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 425,
+              "bottom": 485,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "e37b7021844dcfe44c19358ce8813b34551f2c8dc426caa9a3229f13e796a257"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One side has your skill.",
+              "top": 122,
+              "bottom": 205,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 360,
+              "bottom": 420,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "e75e81e64bd5c8ee33d785eff8403f12664c571dffdffdc89f998ffd850cea47"
+        }
+      }
+    },
+    {
+      "id": "antigravity-frontend-design",
+      "label": "Anthropic Frontend Design",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "file": "skills/frontend-design/SKILL.md",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "classic": false,
+      "installs": "1.3M",
+      "repoStars": 210602,
+      "skill": "frontend-design",
+      "provider": "antigravity",
+      "condition": 1,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:29:48.225805+00:00",
+      "inputSha256": "0b435ef1b4586482daf34c63b09c2e315e9643d229511628da52af77531787b1",
+      "htmlSha256": "5e2e46ab3a5ff6006b8f45e2b3ce2ada7b258335461a21a98760b0969a6bb12b",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Side-by-side proof for Agent Skills.",
+              "top": 133,
+              "bottom": 255,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 419,
+              "bottom": 467,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "bdaf60a03f5063578c8fc49cb3cfed0394cc6784adf1a2dca83a5bf05f94cf04"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Side-by-side proof for Agent Skills.",
+              "top": 154,
+              "bottom": 232,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 424,
+              "bottom": 472,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "19f6131f40becc44458aab770e80af24b503c5a81aea67adad15f7182880155c"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Side-by-side proof for Agent Skills.",
+              "top": 113,
+              "bottom": 191,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 355,
+              "bottom": 403,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "6c7b418644011615c3373ad3b4af985485913ac271c7db29b354c7adbd5d5812"
+        }
+      }
+    },
+    {
+      "id": "codex-design-taste-frontend",
+      "label": "Taste Skill",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "file": "skills/taste-skill/SKILL.md",
+      "sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78",
+      "classic": false,
+      "installs": "925.2K",
+      "repoStars": 132098,
+      "skill": "design-taste-frontend",
+      "provider": "codex",
+      "condition": 2,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:21:47.958170+00:00",
+      "inputSha256": "83ffdffad6df4fd2bd7502587055437b537e73c4c5f721b5cb98dddb43c9e57e",
+      "htmlSha256": "4693368ba0eaf29b55878fe2bb7f40339f7800ac85c58966f346ee8e05a11f7d",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 254,
+              "bottom": 406,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 538,
+              "bottom": 589,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "ee3b4c720164c6b429aec6037b0b81b988ffd80694163b3599e4dc0c3d64a8ee"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 123,
+              "bottom": 217,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 328,
+              "bottom": 379,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "76da8b5ad264fc693d5417ac4207093361b9734c2ae64766585990a1ac28194d"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 154,
+              "bottom": 273,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 384,
+              "bottom": 435,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "68d1de30097c30182b7a29c86c0fc6e942474e2eec09eb98dc4a4c8cb31c9c35"
+        }
+      }
+    },
+    {
+      "id": "claude-design-taste-frontend",
+      "label": "Taste Skill",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "file": "skills/taste-skill/SKILL.md",
+      "sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78",
+      "classic": false,
+      "installs": "925.2K",
+      "repoStars": 132098,
+      "skill": "design-taste-frontend",
+      "provider": "claude",
+      "condition": 2,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:23:18.923945+00:00",
+      "inputSha256": "83ffdffad6df4fd2bd7502587055437b537e73c4c5f721b5cb98dddb43c9e57e",
+      "htmlSha256": "8fd232c1ef95d30e911d2c6264ea1f26965271c1e77e9eb2784a5357e8257f28",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One has your skill.",
+              "top": 104,
+              "bottom": 425,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 574,
+              "bottom": 632,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "6f9c4504fb7cb7e3c6ea8b0422c71d4d561cbc7c54536ea91f27c56deef7c615"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One has your skill.",
+              "top": 104,
+              "bottom": 229,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 440,
+              "bottom": 499,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "26b8e7a01defb7897a02fd7ec34fb62fa25a91479687de3e84726299e6e7c2d2"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One has your skill.",
+              "top": 104,
+              "bottom": 188,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 337,
+              "bottom": 395,
+              "inside": false,
+              "clickable": true
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "594c7d921621283dbd1f47b706592fcb0e290990f24342736707b259b61a8f87"
+        }
+      }
+    },
+    {
+      "id": "antigravity-design-taste-frontend",
+      "label": "Taste Skill",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "file": "skills/taste-skill/SKILL.md",
+      "sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78",
+      "classic": false,
+      "installs": "925.2K",
+      "repoStars": 132098,
+      "skill": "design-taste-frontend",
+      "provider": "antigravity",
+      "condition": 2,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:29:54.374177+00:00",
+      "inputSha256": "83ffdffad6df4fd2bd7502587055437b537e73c4c5f721b5cb98dddb43c9e57e",
+      "htmlSha256": "77d977f867374b6750e2a8241771137eca832acdea80e0044f6f75afa94af3b5",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Side-by-side proof for Agent Skills.",
+              "top": 309,
+              "bottom": 457,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 346,
+              "bottom": 395,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "5fd62a2f1844e41a3bdcda70fe651b4d18f5aff27bd7460e4c3407453a4401a0"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Side-by-side proof for Agent Skills.",
+              "top": 173,
+              "bottom": 250,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 468,
+              "bottom": 518,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "1be3075dc6d2e949911f82194ce597514f200e761c7295be5a93fe52082f93c4"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Side-by-side proof for Agent Skills.",
+              "top": 135,
+              "bottom": 215,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 381,
+              "bottom": 431,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "6d3523cf9dcddc30754dedc82b0b1130539719114ab79a657c3115280bdf7bb2"
+        }
+      }
+    },
+    {
+      "id": "codex-emil-design-eng",
+      "label": "Emil Design Engineering",
+      "repo": "emilkowalski/skills",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "file": "skills/emil-design-eng/SKILL.md",
+      "sha256": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8",
+      "classic": false,
+      "installs": "555.2K",
+      "repoStars": 67223,
+      "skill": "emil-design-eng",
+      "provider": "codex",
+      "condition": 3,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:22:48.358629+00:00",
+      "inputSha256": "565666ecd03f950fbabf68eb449d81418471999a0ead8cf855e87d4b93ecc191",
+      "htmlSha256": "21c7fd936a85bf95a924f1da797d37b3a51eb354ea900db585fb0facb4b61042",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 195,
+              "bottom": 398,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 557,
+              "bottom": 607,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "9946d184d5de532127af64fe90d3d01b12f22cc4bdc781aa0752cd9ca648a8b9"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 133,
+              "bottom": 221,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 361,
+              "bottom": 411,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "e13e78159f74c89655ef48292f9476e8f384400ccd6a393c62653a7bfa1b5ebc"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 155,
+              "bottom": 271,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 429,
+              "bottom": 479,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "13e43420d030ff6402a5e3d9c350388a35a95656786043b5d15f8eca7f5db726"
+        }
+      }
+    },
+    {
+      "id": "claude-emil-design-eng",
+      "label": "Emil Design Engineering",
+      "repo": "emilkowalski/skills",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "file": "skills/emil-design-eng/SKILL.md",
+      "sha256": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8",
+      "classic": false,
+      "installs": "555.2K",
+      "repoStars": 67223,
+      "skill": "emil-design-eng",
+      "provider": "claude",
+      "condition": 3,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:23:47.349873+00:00",
+      "inputSha256": "565666ecd03f950fbabf68eb449d81418471999a0ead8cf855e87d4b93ecc191",
+      "htmlSha256": "74f937c86cdb6e0384a000968a5832dce82c98939ee1e8af7142df98af53ae50",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": false,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill. Watch the difference.",
+              "top": 169,
+              "bottom": 469,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 640,
+              "bottom": 697,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1291,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "5412e85cf3267706b27761e5806cb2d06ab6c25ca074633405e68aed4fa03579"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": false,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill. Watch the difference.",
+              "top": 145,
+              "bottom": 272,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 454,
+              "bottom": 511,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 448,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "49528701652f088831051c1c78b2d2aa686cf3662517792ccaf7783769a8a327"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": false,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill. Watch the difference.",
+              "top": 169,
+              "bottom": 327,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 479,
+              "bottom": 537,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 738,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "899053952354965dd971e6e50b96f12ab415c8176f1a6af0d63aa286723a3f28"
+        }
+      }
+    },
+    {
+      "id": "antigravity-emil-design-eng",
+      "label": "Emil Design Engineering",
+      "repo": "emilkowalski/skills",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "file": "skills/emil-design-eng/SKILL.md",
+      "sha256": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8",
+      "classic": false,
+      "installs": "555.2K",
+      "repoStars": 67223,
+      "skill": "emil-design-eng",
+      "provider": "antigravity",
+      "condition": 3,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:31:14.441960+00:00",
+      "inputSha256": "565666ecd03f950fbabf68eb449d81418471999a0ead8cf855e87d4b93ecc191",
+      "htmlSha256": "ba3ea49bbef77ab93e14aede4392da9e0d0278ef92b3965c16f85eb613b11b66",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill changes.",
+              "top": 206,
+              "bottom": 342,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 511,
+              "bottom": 557,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "7e45b138ff28417c0ddbf33cc0d75318605e037fbc0319c4f6fe32b9495f94f5"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill changes.",
+              "top": 162,
+              "bottom": 236,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 469,
+              "bottom": 515,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "16deb7b9d3130406e6487be7e45ca3597d94b1bc53981be6a322b90ab22b4a6b"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill changes.",
+              "top": 167,
+              "bottom": 245,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 400,
+              "bottom": 446,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "b342207dca321faf240afe5407cb4e70265858b8e63fb004ab600a36cb84eb8d"
+        }
+      }
+    },
+    {
+      "id": "codex-ui-ux-pro-max",
+      "label": "UI UX Pro Max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "file": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+      "classic": false,
+      "installs": "527.6K",
+      "repoStars": 166500,
+      "skill": "ui-ux-pro-max",
+      "provider": "codex",
+      "condition": 4,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:22:53.132279+00:00",
+      "inputSha256": "7020a00970af5619c244d5f478a5ca5a269d449f0cdcfd8489ea0967ba250adb",
+      "htmlSha256": "d630c56b97f02ebe4c730ba6796aadeadcb596f0a1ff25fd76fb1297bf2d5cc9",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill.",
+              "top": 214,
+              "bottom": 363,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 522,
+              "bottom": 574,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "400704c16f8645076868ba04e961d15169cbb3f4f80c876536f8402afcb10337"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill.",
+              "top": 136,
+              "bottom": 237,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 375,
+              "bottom": 427,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "49214f3a461d70999f4f91ac256050e07ec185db36eefa46cb4e21cc3313db47"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill.",
+              "top": 136,
+              "bottom": 274,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 412,
+              "bottom": 464,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "0ae86e63efc392dd0da68c6a7c7ac477e18ba2cdd6b02b2f15d8bab7cf55f38b"
+        }
+      }
+    },
+    {
+      "id": "claude-ui-ux-pro-max",
+      "label": "UI UX Pro Max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "file": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+      "classic": false,
+      "installs": "527.6K",
+      "repoStars": 166500,
+      "skill": "ui-ux-pro-max",
+      "provider": "claude",
+      "condition": 4,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:24:18.791616+00:00",
+      "inputSha256": "7020a00970af5619c244d5f478a5ca5a269d449f0cdcfd8489ea0967ba250adb",
+      "htmlSha256": "d8839bb67257c1bee99225ea5d0906dc14160b0e79a7377ec01f0c74c98e8924",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 166,
+              "bottom": 412,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison ▶",
+              "top": 565,
+              "bottom": 617,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "213e6737ddf6e95c99e48cbc8e41ac387000ce00f28715343bdeec1b3b087e1d"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 122,
+              "bottom": 242,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison ▶",
+              "top": 442,
+              "bottom": 494,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "3ba14caa511f13fc0dad2a240d703a8c205b36eea01d1e76a2494b0e459eac4d"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 142,
+              "bottom": 228,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison ▶",
+              "top": 381,
+              "bottom": 433,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "b6a1dfeb1d127a1bb30bb276669427b3ef6ad6c7d5bdc6f74aaf3551a9ae387b"
+        }
+      }
+    },
+    {
+      "id": "antigravity-ui-ux-pro-max",
+      "label": "UI UX Pro Max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "file": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+      "classic": false,
+      "installs": "527.6K",
+      "repoStars": 166500,
+      "skill": "ui-ux-pro-max",
+      "provider": "antigravity",
+      "condition": 4,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:31:41.020866+00:00",
+      "inputSha256": "7020a00970af5619c244d5f478a5ca5a269d449f0cdcfd8489ea0967ba250adb",
+      "htmlSha256": "e6bff62b6622966d65f886c2f70a111c94e15c39a7b04a78ee04b33a6f44f0be",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what an Agent Skill actually changes.",
+              "top": 173,
+              "bottom": 361,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second replay",
+              "top": 495,
+              "bottom": 543,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "91f7fc36f6bfd70eb84150640eca28dc11595e1e96612505eef736c427b89204"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what an Agent Skill actually changes.",
+              "top": 189,
+              "bottom": 263,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second replay",
+              "top": 442,
+              "bottom": 490,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "d2a6183927d1b2ab1fe8b17e01d28854c55f16e7c88ba4607376f76eb7a6082f"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what an Agent Skill actually changes.",
+              "top": 142,
+              "bottom": 216,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second replay",
+              "top": 343,
+              "bottom": 391,
+              "inside": false,
+              "clickable": true
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "5acf8b30ff08d32694c554ae8626d190e67fe3376d6437a6c0c419bd425a9708"
+        }
+      }
+    },
+    {
+      "id": "codex-impeccable",
+      "label": "Impeccable",
+      "repo": "pbakaus/impeccable",
+      "revision": "c65dbb6b6fa75df118629698b53190564d2e7843",
+      "file": ".agents/skills/impeccable/SKILL.md",
+      "sha256": "13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b",
+      "classic": false,
+      "installs": "504.6K",
+      "repoStars": 129313,
+      "skill": "impeccable",
+      "provider": "codex",
+      "condition": 5,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:23:47.229513+00:00",
+      "inputSha256": "50d7f18213e17cd38c072a643d3e7bfa0ca952284b250823645f931cf7d18917",
+      "htmlSha256": "2780f0c37bfcce4a4c8edb58406b0d79db5f65f1467e7ff8dc9d7e6e98c39f4e",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 219,
+              "bottom": 449,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 580,
+              "bottom": 632,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "1dc46d1ad0b0dcfd10804ba190ac23fae9252ef3a40e191b92561646812bb8e0"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 143,
+              "bottom": 251,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 367,
+              "bottom": 419,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "5809ab639dfcf618a97af2a91e80837d0f20a853ede8d019b2c20bd7406f11fa"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 165,
+              "bottom": 293,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison 0:12",
+              "top": 422,
+              "bottom": 474,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "23a81c1091f727e3dd2a9ce371fb2a8e82f60363aa7ff174d976bb2afef65ecf"
+        }
+      }
+    },
+    {
+      "id": "claude-impeccable",
+      "label": "Impeccable",
+      "repo": "pbakaus/impeccable",
+      "revision": "c65dbb6b6fa75df118629698b53190564d2e7843",
+      "file": ".agents/skills/impeccable/SKILL.md",
+      "sha256": "13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b",
+      "classic": false,
+      "installs": "504.6K",
+      "repoStars": 129313,
+      "skill": "impeccable",
+      "provider": "claude",
+      "condition": 5,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:24:47.240590+00:00",
+      "inputSha256": "50d7f18213e17cd38c072a643d3e7bfa0ca952284b250823645f931cf7d18917",
+      "htmlSha256": "1e96527f1029e408e6fd5de8a59a5592a95d14be13f08f72115ff9b1da3cd0bb",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 155,
+              "bottom": 413,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 605,
+              "bottom": 663,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "142bacec005d53486b823305b80985dd147bc2d16ee1bd91450fa4df7598a9de"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 135,
+              "bottom": 220,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 421,
+              "bottom": 479,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "d1e1d45e40fb9b89fde4e3d7725f214ab40bb3f229459b552fa2da416a070528"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 135,
+              "bottom": 225,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 417,
+              "bottom": 475,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "b4188fc2c91da5857fea925ee0dae9b8a98d0a447056cc6d81c06dce1fc72602"
+        }
+      }
+    },
+    {
+      "id": "antigravity-impeccable",
+      "label": "Impeccable",
+      "repo": "pbakaus/impeccable",
+      "revision": "c65dbb6b6fa75df118629698b53190564d2e7843",
+      "file": ".agents/skills/impeccable/SKILL.md",
+      "sha256": "13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b",
+      "classic": false,
+      "installs": "504.6K",
+      "repoStars": 129313,
+      "skill": "impeccable",
+      "provider": "antigravity",
+      "condition": 5,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:32:37.975153+00:00",
+      "inputSha256": "50d7f18213e17cd38c072a643d3e7bfa0ca952284b250823645f931cf7d18917",
+      "htmlSha256": "95fc3a1af194874f6175736cd6f1fda83b5711eac0fb1d114b6a69a7e8ce6ec5",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill actually changes.",
+              "top": 190,
+              "bottom": 381,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12s comparison",
+              "top": 580,
+              "bottom": 634,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "65eeb6030e1eec74814bbf9cf9c5e90fc2904f9c1a65f442756dfe01a90b44d0"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill actually changes.",
+              "top": 150,
+              "bottom": 262,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12s comparison",
+              "top": 493,
+              "bottom": 547,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "72dc2a796eaa42ce88bd7f12d93576437b6521c3d4d8a7b4cad0a8068f9e79e2"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill actually changes.",
+              "top": 154,
+              "bottom": 228,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12s comparison",
+              "top": 408,
+              "bottom": 462,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "32776d28b855c69273a4bb467ab8264b42cb25ec4701e929aa2de47aac6127cf"
+        }
+      }
+    },
+    {
+      "id": "codex-high-end-visual-design",
+      "label": "High-End Visual Design",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/soft-skill/SKILL.md",
+      "sha256": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973",
+      "classic": true,
+      "installs": "459.0K",
+      "repoStars": 132098,
+      "skill": "high-end-visual-design",
+      "provider": "codex",
+      "condition": 6,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:24:00.757949+00:00",
+      "inputSha256": "c158cf570b01c6c13af457b78dd7db78bc1ccb3ab0bd4966acf5ac2f98f1eb07",
+      "htmlSha256": "e9645ae809e04e6984ebcb4d009f371a99f37c6dafafaf4f4458bd3fd4609816",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what the skill changes.",
+              "top": 239,
+              "bottom": 477,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 635,
+              "bottom": 683,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "250dfcdb0d4896f6fde65b81f0d0f073f7a8f79a50ed9c900060a785d7e4e586"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what the skill changes.",
+              "top": 161,
+              "bottom": 262,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 396,
+              "bottom": 444,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "bc0e245ecce5ced40f0f812c8f8252b89bfd581374cb696d5a4306d8f9e9472c"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what the skill changes.",
+              "top": 161,
+              "bottom": 286,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 420,
+              "bottom": 468,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "711f69fd886e90f6ce6308496228bf4120d722f66fdff1702a4eac4c88c4a516"
+        }
+      }
+    },
+    {
+      "id": "claude-high-end-visual-design",
+      "label": "High-End Visual Design",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/soft-skill/SKILL.md",
+      "sha256": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973",
+      "classic": true,
+      "installs": "459.0K",
+      "repoStars": 132098,
+      "skill": "high-end-visual-design",
+      "provider": "claude",
+      "condition": 6,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:25:17.840954+00:00",
+      "inputSha256": "c158cf570b01c6c13af457b78dd7db78bc1ccb3ab0bd4966acf5ac2f98f1eb07",
+      "htmlSha256": "398d6ec9dd4566091c75a1e293feb2f1a41ed7eb4a9d268b008c7a7eb2f3afdb",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your skill actually changes.",
+              "top": 207,
+              "bottom": 551,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 715,
+              "bottom": 771,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "0338e9e786da8f4affe9d5b9abba184fc48ceb0aa30c8a7f7a1cedf3fde1e921"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": false
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your skill actually changes.",
+              "top": 157,
+              "bottom": 289,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 470,
+              "bottom": 526,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "ee608469775ed7ec088fa83e88b6ab8610e8b1f9379373ba9c1b662a482c8013"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": false
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your skill actually changes.",
+              "top": 157,
+              "bottom": 246,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 401,
+              "bottom": 457,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "832004acbac272dd172375cdfed7f1c74e5adee42c8b2e5ed4bc8dff0afa39ce"
+        }
+      }
+    },
+    {
+      "id": "antigravity-high-end-visual-design",
+      "label": "High-End Visual Design",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/soft-skill/SKILL.md",
+      "sha256": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973",
+      "classic": true,
+      "installs": "459.0K",
+      "repoStars": 132098,
+      "skill": "high-end-visual-design",
+      "provider": "antigravity",
+      "condition": 6,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:33:16.254549+00:00",
+      "inputSha256": "c158cf570b01c6c13af457b78dd7db78bc1ccb3ab0bd4966acf5ac2f98f1eb07",
+      "htmlSha256": "5fe95305e5f4a07eac055c4510878dcd1b9e730e837f54a02e9c76f5bfc77101",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill changes, side by side.",
+              "top": 197,
+              "bottom": 399,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12s replay",
+              "top": 536,
+              "bottom": 589,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "673001464dbc57d175b797c639d58c02e60bb10569f5a43b4a63d5f34a220496"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill changes, side by side.",
+              "top": 143,
+              "bottom": 264,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12s replay",
+              "top": 448,
+              "bottom": 500,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "7817f673ad9b83b227e33aa52fd037969c4936eb52d3005f6521f4fd54759064"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill changes, side by side.",
+              "top": 143,
+              "bottom": 224,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12s replay",
+              "top": 355,
+              "bottom": 407,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "90fb94c034003022ddf6f9cb14c49e3dd8c43c35ffc03c0b21d60a8f47129704"
+        }
+      }
+    },
+    {
+      "id": "codex-minimalist-ui",
+      "label": "Minimalist UI",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/minimalist-skill/SKILL.md",
+      "sha256": "5746722f8f0e70154790123247efc3f4711c301cbfc1bf2400d5c6d7ab042f99",
+      "classic": true,
+      "installs": "425.2K",
+      "repoStars": 132098,
+      "skill": "minimalist-ui",
+      "provider": "codex",
+      "condition": 7,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:24:46.370013+00:00",
+      "inputSha256": "3cf508236e17fcd0d0b1218ecc6314fd2e3240ee73c60a05da3880fb03862327",
+      "htmlSha256": "f11d99c366884a5547d58a9db0f8c8142081ff3785b041eb8d1de56f5c0ece1c",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 190,
+              "bottom": 418,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 576,
+              "bottom": 625,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "628a996ba94a4ebb6cd990bf44430902bee292f9543b982d4ba3dd65bfe4b165"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 137,
+              "bottom": 247,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 387,
+              "bottom": 436,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "18647966badc2d3b5972594ed842f0aaaf552c9627da79f93f46328916026ab7"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 143,
+              "bottom": 251,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 403,
+              "bottom": 452,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "bf3fa2a8cc2653560385fbd0df4de710efc36cead0d6b15e06d72c64f86a9d6f"
+        }
+      }
+    },
+    {
+      "id": "claude-minimalist-ui",
+      "label": "Minimalist UI",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/minimalist-skill/SKILL.md",
+      "sha256": "5746722f8f0e70154790123247efc3f4711c301cbfc1bf2400d5c6d7ab042f99",
+      "classic": true,
+      "installs": "425.2K",
+      "repoStars": 132098,
+      "skill": "minimalist-ui",
+      "provider": "claude",
+      "condition": 7,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:25:42.231140+00:00",
+      "inputSha256": "3cf508236e17fcd0d0b1218ecc6314fd2e3240ee73c60a05da3880fb03862327",
+      "htmlSha256": "4c6d4dee0b2f4bbbb00570349325ae4e970225f4d09391378eafb11ad577e774",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One has your skill.",
+              "top": 205,
+              "bottom": 381,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 532,
+              "bottom": 584,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "832c9f0d63209b6427c6dd33845fcdf84ecba5080ed59dfd3c994e31303b3dff"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One has your skill.",
+              "top": 165,
+              "bottom": 291,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 459,
+              "bottom": 511,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "e26f5f6f0e89695cb0c47b3aff6a6e78a4dff1dd0b6a1994d3373bdc653eeda8"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. Same model. One has your skill.",
+              "top": 165,
+              "bottom": 268,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 383,
+              "bottom": 435,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "5f1da117a1eb7bd8f4bc3a7d57547ad0d23eeaa5a75d81a39eb52abbe6a0e461"
+        }
+      }
+    },
+    {
+      "id": "antigravity-minimalist-ui",
+      "label": "Minimalist UI",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/minimalist-skill/SKILL.md",
+      "sha256": "5746722f8f0e70154790123247efc3f4711c301cbfc1bf2400d5c6d7ab042f99",
+      "classic": true,
+      "installs": "425.2K",
+      "repoStars": 132098,
+      "skill": "minimalist-ui",
+      "provider": "antigravity",
+      "condition": 7,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:34:07.016707+00:00",
+      "inputSha256": "3cf508236e17fcd0d0b1218ecc6314fd2e3240ee73c60a05da3880fb03862327",
+      "htmlSha256": "447db534156f4ab14531166053d3681ea3823de1755cdddf12b35bbfd0b42c54",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what an Agent Skill changes, side by side.",
+              "top": 178,
+              "bottom": 366,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second comparison",
+              "top": 530,
+              "bottom": 576,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "dc709f1391f8651cf1fe2ee5597f88105adfe8178daf334e0dff9808c9cd596f"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what an Agent Skill changes, side by side.",
+              "top": 179,
+              "bottom": 302,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second comparison",
+              "top": 523,
+              "bottom": 569,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "301e7ba6244aa5dd4e9d3f04c568ba010b62d32bb07ab5de299f9dec7ddd1659"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what an Agent Skill changes, side by side.",
+              "top": 178,
+              "bottom": 260,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second comparison",
+              "top": 424,
+              "bottom": 470,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "62da368d3b22d2b9db8fa0e021227eefbe43bc0d9547da30a778b31e99eddf9f"
+        }
+      }
+    },
+    {
+      "id": "codex-industrial-brutalist-ui",
+      "label": "Industrial Brutalist UI",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/brutalist-skill/SKILL.md",
+      "sha256": "8b96e9a6fedd905066f6acd3fdbf157dd5510074fbefde331e26a7132fe1b99b",
+      "classic": true,
+      "installs": "397.0K",
+      "repoStars": 132098,
+      "skill": "industrial-brutalist-ui",
+      "provider": "codex",
+      "condition": 8,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:24:55.323134+00:00",
+      "inputSha256": "77987b47955273c7c51c0f7f8c850027ba9b5d48ff9920364eba8cb791e22116",
+      "htmlSha256": "9a157d429456d981dfffd554fd178ac6373565349d7a3e1527d91cc7fa6cb0fb",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SAME TASK. SKILL ON ONE SIDE.",
+              "top": 178,
+              "bottom": 378,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 526,
+              "bottom": 576,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "0124d7d3b2b1983023c59896e370866da58b5ee359e239d6e9603934b47f509b"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SAME TASK. SKILL ON ONE SIDE.",
+              "top": 128,
+              "bottom": 259,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 393,
+              "bottom": 443,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "3f54675395d1e6fbc9666b5ddce9936ff7140fa348f8224fb22365e628d8c200"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SAME TASK. SKILL ON ONE SIDE.",
+              "top": 128,
+              "bottom": 342,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON",
+              "top": 476,
+              "bottom": 526,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "c5464b0b1a2de804a1cbc400fec7065ef12a47f4567f6db2a754e3476d31b7b2"
+        }
+      }
+    },
+    {
+      "id": "claude-industrial-brutalist-ui",
+      "label": "Industrial Brutalist UI",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/brutalist-skill/SKILL.md",
+      "sha256": "8b96e9a6fedd905066f6acd3fdbf157dd5510074fbefde331e26a7132fe1b99b",
+      "classic": true,
+      "installs": "397.0K",
+      "repoStars": 132098,
+      "skill": "industrial-brutalist-ui",
+      "provider": "claude",
+      "condition": 8,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:26:02.636743+00:00",
+      "inputSha256": "77987b47955273c7c51c0f7f8c850027ba9b5d48ff9920364eba8cb791e22116",
+      "htmlSha256": "d02d57bb01bfaa3deebee6914797c87ad804fbd68fd7a03c993a3d3ea6e72b85",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SAME TASK. TWO RUNS. ONE SKILL.",
+              "top": 56,
+              "bottom": 552,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON >>>",
+              "top": 691,
+              "bottom": 753,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "d975be1c4d7afcc1ce8970e764a01279bc461e63e8ba218f06c4f4ff8b1e5d61"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SAME TASK. TWO RUNS. ONE SKILL.",
+              "top": 98,
+              "bottom": 298,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON >>>",
+              "top": 457,
+              "bottom": 519,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "14f96474a96ed0bbd7ad9f2017708f34dfd311295521c7da31137e31030f30ba"
+        },
+        "landscape": {
+          "checks": {
+            "headline": false,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SAME TASK. TWO RUNS. ONE SKILL.",
+              "top": 98,
+              "bottom": 383,
+              "inside": false,
+              "clickable": true
+            },
+            "watch": {
+              "text": "WATCH THE COMPARISON >>>",
+              "top": 496,
+              "bottom": 558,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "cea0fd81aac41b728a70233451e7426ecb7846d1b4605f0482db5f64a9deb3e2"
+        }
+      }
+    },
+    {
+      "id": "antigravity-industrial-brutalist-ui",
+      "label": "Industrial Brutalist UI",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+      "file": "skills/brutalist-skill/SKILL.md",
+      "sha256": "8b96e9a6fedd905066f6acd3fdbf157dd5510074fbefde331e26a7132fe1b99b",
+      "classic": true,
+      "installs": "397.0K",
+      "repoStars": 132098,
+      "skill": "industrial-brutalist-ui",
+      "provider": "antigravity",
+      "condition": 8,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:34:32.454152+00:00",
+      "inputSha256": "77987b47955273c7c51c0f7f8c850027ba9b5d48ff9920364eba8cb791e22116",
+      "htmlSha256": "2ee18ec8813ca98d10895ec344de02afb397b78e0497a77e293b5061a5e08980",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SKILL REPLAY®",
+              "top": 137,
+              "bottom": 342,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": ">>> WATCH 12S REPLAY",
+              "top": 536,
+              "bottom": 591,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "87626dbadbd4c47a10d7b12a78618cf6b3d6c9469adfaa35b0a15956d11158a9"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SKILL REPLAY®",
+              "top": 180,
+              "bottom": 267,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": ">>> WATCH 12S REPLAY",
+              "top": 463,
+              "bottom": 514,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "0ae6bc2d54acabf1a73131691215ffcd97aab3130729e72e9ec74d982cb2c3b7"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "SKILL REPLAY®",
+              "top": 137,
+              "bottom": 244,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": ">>> WATCH 12S REPLAY",
+              "top": 431,
+              "bottom": 486,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "cb14c309f3d85f695694882a81ce0e5bbabc01e56814314d6bc6cf12d63e4a87"
+        }
+      }
+    },
+    {
+      "id": "codex-apple-design",
+      "label": "Apple Design",
+      "repo": "emilkowalski/skills",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "file": "skills/apple-design/SKILL.md",
+      "sha256": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1",
+      "classic": false,
+      "installs": "395.2K",
+      "repoStars": 67223,
+      "skill": "apple-design",
+      "provider": "codex",
+      "condition": 9,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:25:50.734711+00:00",
+      "inputSha256": "0fa1a9fb1703268c2eb9c49dcb0a764a47ccf37e5c4d6413ea973dc03196d344",
+      "htmlSha256": "8d6a32eea753870bd7fce5265ba64be648834cec47df9594ff9b4ca940024b64",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 209,
+              "bottom": 351,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 532,
+              "bottom": 586,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "423378c9ea7a4b032c7196662be6dd6742d1949596276d8449b9d7a2942ad0b1"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 138,
+              "bottom": 232,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 394,
+              "bottom": 447,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "73e09c8783e944934eb1a93e46f073fd29af1c845109acba4d0c4e2a8248734f"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill apart.",
+              "top": 148,
+              "bottom": 277,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 451,
+              "bottom": 504,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "d3f321843628eefcfccd21c7d84507ebfffeda3f5f22d43e5d68852f9d101cc5"
+        }
+      }
+    },
+    {
+      "id": "claude-apple-design",
+      "label": "Apple Design",
+      "repo": "emilkowalski/skills",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "file": "skills/apple-design/SKILL.md",
+      "sha256": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1",
+      "classic": false,
+      "installs": "395.2K",
+      "repoStars": 67223,
+      "skill": "apple-design",
+      "provider": "claude",
+      "condition": 9,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:26:29.630642+00:00",
+      "inputSha256": "0fa1a9fb1703268c2eb9c49dcb0a764a47ccf37e5c4d6413ea973dc03196d344",
+      "htmlSha256": "1fb402bf2e2ec08326e4b4ba40e27bd629edbcd647f3ccc3613cae800d66f371",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 202,
+              "bottom": 407,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the real comparison",
+              "top": 568,
+              "bottom": 625,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "c47b5e4206244fe7b869f356dd2779db53b3743d553efae9752adf7d170fdd3e"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 147,
+              "bottom": 231,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the real comparison",
+              "top": 426,
+              "bottom": 483,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "0ec24a9792f8fe8f743bfa8b20a0ff57331cbf3d4790b030d94d150f8a18668b"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Don’t describe your skill. Replay it.",
+              "top": 153,
+              "bottom": 262,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the real comparison",
+              "top": 405,
+              "bottom": 462,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "73836f9b4954e0385a0a1d6fffc6e71b6c1af17e3a6218da201d40f072a49563"
+        }
+      }
+    },
+    {
+      "id": "antigravity-apple-design",
+      "label": "Apple Design",
+      "repo": "emilkowalski/skills",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "file": "skills/apple-design/SKILL.md",
+      "sha256": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1",
+      "classic": false,
+      "installs": "395.2K",
+      "repoStars": 67223,
+      "skill": "apple-design",
+      "provider": "antigravity",
+      "condition": 9,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:35:44.289527+00:00",
+      "inputSha256": "0fa1a9fb1703268c2eb9c49dcb0a764a47ccf37e5c4d6413ea973dc03196d344",
+      "htmlSha256": "d00461d58dd5ac1b9c6bde39553465fe99f8951d6bfe6c0bcb11141cb55d1f5b",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill actually changes.",
+              "top": 163,
+              "bottom": 342,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second replay",
+              "top": 499,
+              "bottom": 545,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "64c2f93c8a9d69e9592a574c0cdfd170448bb255303bead4d0ff83146857f2dd"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill actually changes.",
+              "top": 131,
+              "bottom": 204,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second replay",
+              "top": 403,
+              "bottom": 449,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "6d88c33e32f85c29c2a187619c36d1a15180c8fc2cb3572281fcbe0d25a4ac9f"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what your Agent Skill actually changes.",
+              "top": 135,
+              "bottom": 208,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch 12-second replay",
+              "top": 357,
+              "bottom": 403,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "10d3a4a8562a2cca1079dfe810f2179542d43043e4dde58b17164ccd0f94b995"
+        }
+      }
+    },
+    {
+      "id": "codex-hallmark",
+      "label": "Hallmark",
+      "repo": "Nutlope/hallmark",
+      "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "file": "skills/hallmark/SKILL.md",
+      "sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "classic": false,
+      "installs": null,
+      "repoStars": 71924,
+      "skill": "hallmark",
+      "provider": "codex",
+      "condition": 10,
+      "model": "gpt-6.2-sol",
+      "cli": "codex-cli 0.179.0",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T02:25:52.339774+00:00",
+      "inputSha256": "fb649f52a9bc7ad9e8a36eed9112a9c09f548a7466b160975df18cf40b84c8aa",
+      "htmlSha256": "4db8366704a626242d2a3c999a86c5af5f6f589740f9a43c9af44fd148a7c21c",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what the skill changed.",
+              "top": 173,
+              "bottom": 420,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 554,
+              "bottom": 606,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "a23d44eb0c94594d7d5c244ffb0670dd5c1fc6ec1bcfcf49ceb72ebd6129edd1"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what the skill changed.",
+              "top": 106,
+              "bottom": 212,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 332,
+              "bottom": 384,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "e058ac81cddb2fe81b3ef45a06a964e5e9c9da4e872413fe681b5720fa03be8c"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": false,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Show what the skill changed.",
+              "top": 122,
+              "bottom": 253,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 373,
+              "bottom": 425,
+              "inside": false,
+              "clickable": false
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "d7aa74204c40c7c9b108683eb21bec18e34baac6d55db23349ea504fe847a32b"
+        }
+      }
+    },
+    {
+      "id": "claude-hallmark",
+      "label": "Hallmark",
+      "repo": "Nutlope/hallmark",
+      "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "file": "skills/hallmark/SKILL.md",
+      "sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "classic": false,
+      "installs": null,
+      "repoStars": 71924,
+      "skill": "hallmark",
+      "provider": "claude",
+      "condition": 10,
+      "model": "claude-sonnet-5-5",
+      "cli": "2.1.353 (Claude Code)",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:26:51.021617+00:00",
+      "inputSha256": "fb649f52a9bc7ad9e8a36eed9112a9c09f548a7466b160975df18cf40b84c8aa",
+      "htmlSha256": "fa13cc101aafd4821211dbcbc39d0112ca6d8ea6f0f50464b67c5d1fd7e984e2",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill. Watch the difference.",
+              "top": 121,
+              "bottom": 432,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 550,
+              "bottom": 608,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "de35ac73c1faca59dc91d6adae009cd140b7153d0631468d7adf8e26f8beecba"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill. Watch the difference.",
+              "top": 97,
+              "bottom": 226,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 338,
+              "bottom": 396,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "bf916be3507bb8f04d0ec5f101705ac36974c862b95eef9ebe57ac89a7db3bf4"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Same task. One skill. Watch the difference.",
+              "top": 97,
+              "bottom": 183,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the comparison",
+              "top": 295,
+              "bottom": 353,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "c044725ca4c72ccc823a318a0f6464b0e32226b566567a715fb4577318c7ca39"
+        }
+      }
+    },
+    {
+      "id": "antigravity-hallmark",
+      "label": "Hallmark",
+      "repo": "Nutlope/hallmark",
+      "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "file": "skills/hallmark/SKILL.md",
+      "sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "classic": false,
+      "installs": null,
+      "repoStars": 71924,
+      "skill": "hallmark",
+      "provider": "antigravity",
+      "condition": 10,
+      "model": "gemini-4-neon-medium",
+      "cli": "1.6.2",
+      "effort": "medium",
+      "generatedAt": "2026-12-22T09:35:49.987575+00:00",
+      "inputSha256": "fb649f52a9bc7ad9e8a36eed9112a9c09f548a7466b160975df18cf40b84c8aa",
+      "htmlSha256": "56c0da546301d03c009c4566e806447633bb1aae68024abdfb2f0e560df4f959",
+      "fenced": false,
+      "screens": {
+        "desktop": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Proof that an Agent Skill works.",
+              "top": 143,
+              "bottom": 265,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 365,
+              "bottom": 414,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 1280,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "5c2a8e1848003025c2fd88d457d1ac8667b17930cc5381aa3655b4e2ed23fb73"
+        },
+        "mobile": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Proof that an Agent Skill works.",
+              "top": 107,
+              "bottom": 185,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 284,
+              "bottom": 333,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 390,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "bd7af85d98dfdf3e560b0f7978bb29b6e8d702ee600b013325f058a30cec5df5"
+        },
+        "landscape": {
+          "checks": {
+            "headline": true,
+            "action": true,
+            "width": true,
+            "demo": true,
+            "playback": true,
+            "evidence": true
+          },
+          "observed": {
+            "headline": {
+              "text": "Proof that an Agent Skill works.",
+              "top": 101,
+              "bottom": 140,
+              "inside": true,
+              "clickable": true
+            },
+            "watch": {
+              "text": "Watch the 12-second replay",
+              "top": 239,
+              "bottom": 288,
+              "inside": true,
+              "clickable": true
+            },
+            "scrollWidth": 667,
+            "figures": true
+          },
+          "blocked": [],
+          "errors": [],
+          "screenshotSha256": "597b69826e3ac5428034893ce0d9971336e1528cdb82d28e95e2d7846fff561f"
+        }
+      }
+    }
+  ]
+}

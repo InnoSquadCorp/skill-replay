@@ -15,7 +15,7 @@ const pad = i => String(i).padStart(2, '0');
 const score = s => Object.values(s.checks).filter(Boolean).length + '/' + Object.keys(s.checks).length;
 const route = (lang, d) => (lang === 'ko' ? 'ko/' : '') + 'compare/' + (d ? d.id + '/' : '');
 const files = new Map();
-const sitemap = [home, home + 'pr/', home + 'submit/'];
+const sitemap = [home, home + 'pr/', home + 'submit/', home + 'agents/'];
 
 // Describe this retained sample, not a skill's typical behavior.
 const notes = {
@@ -150,6 +150,7 @@ ${d ? detail() : `<div class="grid">${skills.map(itemLink).join('\n')}</div>`}
 <p>${t('One Codex session per condition. We used the same brief and GPT-6.2-Sol with medium effort. Each skill supplied its SKILL.md text only. Six checks cover headline and button visibility, overflow, playback and two links. These checks do not rank visual quality.',
 '같은 과제와 GPT-6.2-Sol 중간 추론 설정으로 조건마다 새 Codex 세션을 한 번씩 실행했습니다. 각 스킬은 SKILL.md 본문만 넣었습니다. 제목·버튼 노출, 가로 넘침, 영상 재생, 링크 두 개를 검사했습니다. 검사 수치는 디자인 선호도와 별개입니다.')}</p>
 <div class="refs"><a href="${root}submit/?lang=${lang}">${t('Compare or submit your skill','내 스킬 비교·제안하기')} ↗</a>
+<a href="${root}agents/?lang=${lang}${d ? '&amp;skill='+d.id : ''}">${t('Compare three agents','세 모델 대결')} ↗</a>
 <a href="${experiment}">${t('Study and sources','실험 및 출처')} ↗</a>
 <a href="${root}evidence.json">${t('Measurements','측정 원본')} ↗</a><a href="${repo}">GitHub ↗</a></div>
 </footer>

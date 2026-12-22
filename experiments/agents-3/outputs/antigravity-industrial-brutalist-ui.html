@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Replay — Side-by-Side Agent Skill Verification</title>
+  <style>
+    :root {
+      --paper: #F4F4F0;
+      --paper-alt: #EAE8E3;
+      --ink: #0A0A0A;
+      --ink-muted: #454540;
+      --red: #E61919;
+      --font-display: "Helvetica Neue", "Inter", "Arial Black", Helvetica, Arial, sans-serif;
+      --font-sans: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Structural page frame */
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      border-left: 1px solid var(--ink);
+      border-right: 1px solid var(--ink);
+      background-color: var(--ink);
+      display: grid;
+      gap: 1px;
+    }
+
+    /* Deterministic 1px grid helper */
+    .grid-frame {
+      display: grid;
+      gap: 1px;
+      background-color: var(--ink);
+    }
+
+    .cell {
+      background-color: var(--paper);
+      padding: 20px;
+      position: relative;
+      min-width: 0;
+    }
+
+    .cell--alt {
+      background-color: var(--paper-alt);
+    }
+
+    .cell--ink {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Micro-typography */
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.35;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mono-sm {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      line-height: 1.35;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .tag-red {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .crosshair {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    /* Hazard rule & technical barcode */
+    .hazard-rule {
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--ink) 0px,
+        var(--ink) 6px,
+        var(--paper) 6px,
+        var(--paper) 12px
+      );
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .red-rule {
+      height: 4px;
+      background-color: var(--red);
+      width: 100%;
+    }
+
+    .barcode {
+      height: 22px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--ink) 0px,
+        var(--ink) 2px,
+        transparent 2px,
+        transparent 5px,
+        var(--ink) 5px,
+        var(--ink) 6px,
+        transparent 6px,
+        transparent 8px,
+        var(--ink) 8px,
+        var(--ink) 12px,
+        transparent 12px,
+        transparent 15px
+      );
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+    }
+
+    .brand-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: var(--red);
+      flex-shrink: 0;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .nav-cell {
+      padding: 0;
+      display: grid;
+      grid-auto-flow: column;
+      gap: 1px;
+      background-color: var(--ink);
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      background-color: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background-color: var(--ink);
+      color: var(--paper);
+      outline: none;
+    }
+
+    /* Hero section */
+    .hero {
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+    }
+
+    .hero-main {
+      padding: 36px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(3.15rem, 9.2vw, 7.75rem);
+      line-height: 0.87;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-title .reg {
+      font-size: 0.24em;
+      vertical-align: top;
+      letter-spacing: 0;
+      margin-left: 4px;
+      color: var(--red);
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-width: 54ch;
+      font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: stretch;
+      padding-top: 8px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 24px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+    }
+
+    .btn-primary {
+      background-color: var(--red);
+      color: var(--paper);
+      border-color: var(--red);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: var(--ink);
+      color: var(--paper);
+      outline: none;
+    }
+
+    /* Hero right telemetry column */
+    .hero-telemetry {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 1px;
+      background-color: var(--ink);
+      padding: 0;
+    }
+
+    .telemetry-head {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .telemetry-list {
+      margin: 0;
+      display: grid;
+      gap: 1px;
+      background-color: var(--ink);
+    }
+
+    .telemetry-row {
+      background-color: var(--paper);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .telemetry-row--highlight {
+      background-color: var(--paper-alt);
+    }
+
+    .telemetry-row dt {
+      color: var(--ink-muted);
+    }
+
+    .telemetry-row dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    .telemetry-row dd.is-accent {
+      color: var(--red);
+      font-size: 1.25rem;
+    }
+
+    .telemetry-foot {
+      padding: 16px 20px;
+      background-color: var(--paper);
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Section Header Bar */
+    .section-bar {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .section-bar .cell {
+      padding: 14px 20px;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    /* Demo Section */
+    .demo-wrap {
+      padding: 28px;
+      background-color: var(--paper-alt);
+    }
+
+    .demo-figure {
+      margin: 0;
+      border: 2px solid var(--ink);
+      background-color: var(--ink);
+      display: grid;
+      gap: 1px;
+    }
+
+    .demo-chrome {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background-color: var(--ink);
+    }
+
+    .demo-chrome-cell {
+      background-color: var(--paper);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-video-stage {
+      background-color: var(--ink);
+      line-height: 0;
+    }
+
+    .demo-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 74vh;
+      background-color: var(--ink);
+    }
+
+    .demo-caption {
+      background-color: var(--paper);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .demo-caption p {
+      margin: 0;
+      font-size: 0.9375rem;
+      max-width: 72ch;
+    }
+
+    /* Evidence Section */
+    .evidence-metrics {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .metric-card {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 10px;
+    }
+
+    .metric-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .metric-number {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(3rem, 7.5vw, 6.25rem);
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+    }
+
+    .metric-number--red {
+      color: var(--red);
+    }
+
+    .metric-unit {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      border: 1px solid var(--ink);
+      background-color: var(--paper-alt);
+      padding: 2px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--ink);
+    }
+
+    .bar-fill--red {
+      background-color: var(--red);
+      width: 2.91%;
+      min-width: 6px;
+    }
+
+    .metric-note {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    /* Evidence Context Grid */
+    .context-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .context-item {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .context-item dt {
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .context-item dd {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .context-item dd samp {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background-color: var(--paper-alt);
+      padding: 1px 5px;
+      border: 1px solid var(--ink);
+    }
+
+    .scope-band {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Protocol Strip */
+    .protocol-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .protocol-step {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .protocol-step h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .protocol-step p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+    }
+
+    .site-footer .cell {
+      padding: 14px 20px;
+    }
+
+    .footer-top-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-top-link:hover,
+    .footer-top-link:focus-visible {
+      color: var(--red);
+      outline: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .masthead {
+        grid-template-columns: 1fr auto;
+      }
+
+      .status-strip {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .evidence-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .context-grid,
+      .protocol-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-caption {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        border-left: 0;
+        border-right: 0;
+      }
+
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-cell {
+        padding: 12px 16px;
+      }
+
+      .nav-cell {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-link {
+        padding: 12px 10px;
+        font-size: 0.6875rem;
+      }
+
+      .hero-main {
+        padding: 24px 16px;
+        gap: 20px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        padding: 14px 16px;
+      }
+
+      .telemetry-row {
+        padding: 12px 16px;
+      }
+
+      .section-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .section-bar .cell {
+        padding: 12px 16px;
+      }
+
+      .demo-wrap {
+        padding: 16px;
+      }
+
+      .demo-chrome {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-caption {
+        padding: 14px 16px;
+      }
+
+      .metric-card {
+        padding: 24px 16px;
+      }
+
+      .context-item,
+      .protocol-step {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="shell">
+    <header class="grid-frame masthead">
+      <div class="cell brand-cell mono">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>[ SKILL REPLAY ]</span>
+      </div>
+      <div class="cell status-strip mono-sm">
+        SAME MODEL /// SAME PROMPT /// SAME STARTING FILES
+      </div>
+      <nav class="nav-cell" aria-label="Primary">
+        <a class="nav-link mono" href="#demo">01 / REPLAY</a>
+        <a class="nav-link mono" href="#evidence" data-testid="evidence-link">02 / EVIDENCE</a>
+      </nav>
+    </header>
+
+    <main class="grid-frame">
+      <section class="grid-frame hero" aria-labelledby="hero-heading">
+        <div class="cell hero-main">
+          <div class="hero-top-meta">
+            <span class="mono-sm">[ SIDE-BY-SIDE EXECUTION ARCHIVE ]</span>
+            <span class="mono-sm tag-red">/// 12-SECOND LOCAL EXPERIMENT</span>
+          </div>
+
+          <div>
+            <h1 id="hero-heading" class="hero-title">
+              SKILL<br>REPLAY<span class="reg" aria-hidden="true">®</span>
+            </h1>
+          </div>
+
+          <p class="hero-lead">
+            Skill Replay builds a side-by-side browser replay from two executions of the same task. Both runs use the same model, starting files, and prompt—only one side gets the target skill. Watch the recorded action and inspect the independently verified result.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#demo" data-testid="watch">
+              <span>&gt;&gt;&gt; WATCH 12S REPLAY</span>
+            </a>
+            <a class="btn-secondary" href="#evidence">
+              <span>[ INSPECT BENCHMARK ]</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry" aria-label="Recorded experiment summary">
+          <div class="telemetry-head mono-sm">
+            <span>[ RECORDED PAIR // GPT-6.2-SOL ]</span>
+            <span aria-hidden="true">+</span>
+          </div>
+
+          <dl class="telemetry-list">
+            <div class="telemetry-row">
+              <dt class="mono-sm">TASK</dt>
+              <dd>TOOL-CALL VALIDATOR</dd>
+            </div>
+            <div class="telemetry-row">
+              <dt class="mono-sm">CORRECTNESS</dt>
+              <dd><data value="30">30 / 30 CHECKS</data></dd>
+            </div>
+            <div class="telemetry-row">
+              <dt class="mono-sm">BATCH VOLUME</dt>
+              <dd><data value="100000">100,000 CALLS</data></dd>
+            </div>
+            <div class="telemetry-row">
+              <dt class="mono-sm">WITHOUT SKILL</dt>
+              <dd><data value="920.2">920.2 MS</data></dd>
+            </div>
+            <div class="telemetry-row telemetry-row--highlight">
+              <dt class="mono-sm">WITH TARGET SKILL</dt>
+              <dd class="is-accent"><data value="26.8">26.8 MS</data></dd>
+            </div>
+          </dl>
+
+          <div class="telemetry-foot">
+            <div class="mono-sm">MEDIAN ACROSS 5 RUNS PER IMPLEMENTATION // SAME BROWSER</div>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="hazard-rule" aria-hidden="true"></div>
+
+      <section id="demo" class="grid-frame" aria-labelledby="demo-heading">
+        <div class="grid-frame section-bar">
+          <div class="cell section-kicker">
+            <span class="crosshair" aria-hidden="true">+</span>
+            <h2 id="demo-heading" class="mono" style="margin: 0;">[ 01 // SIDE-BY-SIDE BROWSER REPLAY ]</h2>
+          </div>
+          <div class="cell mono-sm">
+            DURATION: <data value="12">12 S</data> /// SOURCE: <samp>assets/demo.mp4</samp>
+          </div>
+        </div>
+
+        <div class="cell demo-wrap">
+          <figure class="demo-figure">
+            <div class="demo-chrome">
+              <div class="demo-chrome-cell mono-sm">
+                <span>[ BASELINE // NO TARGET SKILL ]</span>
+                <span><data value="920.2">920.2 MS</data></span>
+              </div>
+              <div class="demo-chrome-cell mono-sm">
+                <span class="tag-red">[ TARGET SKILL // AJV RESOURCE ]</span>
+                <span class="tag-red"><data value="26.8">26.8 MS</data></span>
+              </div>
+            </div>
+
+            <div class="demo-video-stage">
+              <video
+                class="demo-video"
+                controls
+                preload="metadata"
+                playsinline
+                poster="assets/demo-poster.png"
+                src="assets/demo.mp4"
+              >
+                <source src="assets/demo.mp4" type="video/mp4">
+                Your browser cannot play the local comparison video at assets/demo.mp4.
+              </video>
+            </div>
+
+            <figcaption class="demo-caption">
+              <p>
+                Recorded local experiment on a single <strong>GPT-6.2-Sol</strong> pair tasked with implementing a validator for recorded tool calls. Both implementations passed all 30/30 correctness checks before browser batch timing.
+              </p>
+              <span class="mono-sm">POSTER: <samp>assets/demo-poster.png</samp></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="red-rule" aria-hidden="true"></div>
+
+      <section id="evidence" class="grid-frame" aria-labelledby="evidence-heading">
+        <div class="grid-frame section-bar">
+          <div class="cell section-kicker">
+            <span class="crosshair" aria-hidden="true">+</span>
+            <h2 id="evidence-heading" class="mono" style="margin: 0;">[ 02 // MEASURED EVIDENCE &amp; CONTEXT ]</h2>
+          </div>
+          <div class="cell mono-sm">
+            BENCHMARK LOG: <samp>assets/benchmark.json</samp>
+          </div>
+        </div>
+
+        <div class="grid-frame evidence-metrics">
+          <article class="cell metric-card" aria-label="Without target skill median">
+            <div class="metric-header mono-sm">
+              <span>[ RUN A // WITHOUT TARGET SKILL ]</span>
+              <span>BASELINE</span>
+            </div>
+            <div class="metric-readout">
+              <output class="metric-number">920.2</output>
+              <span class="metric-unit">MS</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill" style="width: 100%;"></div>
+            </div>
+            <p class="metric-note">
+              Median browser batch duration across 5 runs processing 100,000 synthetic tool calls with 100,000 matched decisions.
+            </p>
+          </article>
+
+          <article class="cell cell--alt metric-card" aria-label="With target skill median">
+            <div class="metric-header mono-sm">
+              <span class="tag-red">[ RUN B // WITH TARGET SKILL ]</span>
+              <span class="tag-red">AJV LOCAL RESOURCE</span>
+            </div>
+            <div class="metric-readout">
+              <output class="metric-number metric-number--red">26.8</output>
+              <span class="metric-unit tag-red">MS</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill bar-fill--red"></div>
+            </div>
+            <p class="metric-note">
+              Median browser batch duration across 5 runs in the same browser using the Ajv validator supplied by the applied skill.
+            </p>
+          </article>
+        </div>
+
+        <dl class="grid-frame context-grid" style="margin: 0;">
+          <div class="cell context-item">
+            <dt class="mono-sm">01 / CONTROLLED PAIR</dt>
+            <dd>
+              One <samp>GPT-6.2-Sol</samp> pair executing the identical prompt from identical starting files. Only one execution had access to the target skill.
+            </dd>
+          </div>
+          <div class="cell context-item">
+            <dt class="mono-sm">02 / CORRECTNESS PARITY</dt>
+            <dd>
+              Both implementations passed <strong>30/30</strong> correctness checks. Each validation batch processed <strong>100,000</strong> synthetic calls and matched <strong>100,000</strong> expected decisions.
+            </dd>
+          </div>
+          <div class="cell context-item">
+            <dt class="mono-sm">03 / APPLIED SKILL RESOURCE</dt>
+            <dd>
+              The target skill supplied an <samp>Ajv</samp> validator as a reusable local resource for the recorded tool-call validator task.
+            </dd>
+          </div>
+        </dl>
+
+        <div class="cell cell--ink scope-band">
+          <span class="mono-sm">[ SCOPE NOTICE ]</span>
+          <span class="mono-sm">FIGURES DESCRIBE THIS SPECIFIC TASK AND LOCAL BENCHMARK (5 RUNS PER IMPLEMENTATION IN THE SAME BROWSER).</span>
+        </div>
+      </section>
+
+      <section class="grid-frame" aria-labelledby="protocol-heading">
+        <div class="grid-frame section-bar">
+          <div class="cell section-kicker">
+            <span class="crosshair" aria-hidden="true">+</span>
+            <h2 id="protocol-heading" class="mono" style="margin: 0;">[ 03 // COMPARISON PROTOCOL ]</h2>
+          </div>
+          <div class="cell mono-sm">BUILT FOR AGENT SKILL AUTHORS</div>
+        </div>
+
+        <div class="grid-frame protocol-grid">
+          <div class="cell protocol-step">
+            <span class="mono-sm tag-red">STEP 01 /// ISOLATE</span>
+            <h3>One Variable Only</h3>
+            <p>Hold the model, prompt, and starting files constant across both runs. Expose the target skill to a single side.</p>
+          </div>
+          <div class="cell protocol-step">
+            <span class="mono-sm tag-red">STEP 02 /// RECORD</span>
+            <h3>Side-by-Side Replay</h3>
+            <p>Present both browser executions in one synchronized recording so viewers can watch the behavior directly.</p>
+          </div>
+          <div class="cell protocol-step">
+            <span class="mono-sm tag-red">STEP 03 /// VERIFY</span>
+            <h3>Auditable Output</h3>
+            <p>Attach independently verified correctness counts and local timing measurements to the recorded replay.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="grid-frame site-footer">
+      <div class="cell mono-sm">
+        <strong>SKILL REPLAY</strong>
+      </div>
+      <div class="cell mono-sm">
+        LOCAL MEDIA: <samp>assets/demo.mp4</samp> · <samp>assets/demo-poster.png</samp> · <samp>assets/benchmark.json</samp>
+      </div>
+      <div class="cell mono-sm">
+        <a class="footer-top-link" href="#top">[ ^ TOP ]</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

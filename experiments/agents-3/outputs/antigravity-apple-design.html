@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Replay — Side-by-Side Browser Replays for Agent Skills</title>
+  <meta name="description" content="Skill Replay creates side-by-side browser replays from two executions of the same task so developers can show what an Agent Skill changes.">
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --bg-subtle: #eceef2;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.72);
+      --surface-glass-strong: rgba(255, 255, 255, 0.88);
+      --stage: #0e1015;
+      --stage-bar: #161922;
+      --stage-border: rgba(255, 255, 255, 0.12);
+      --ink: #111318;
+      --ink-secondary: #4a5160;
+      --ink-muted: #666e80;
+      --ink-on-dark: #f4f6fa;
+      --ink-on-dark-muted: #a4acb9;
+      --accent: #0058d8;
+      --accent-hover: #0046ad;
+      --accent-soft: rgba(0, 88, 216, 0.09);
+      --baseline: #7d8597;
+      --border: rgba(17, 19, 24, 0.09);
+      --border-strong: rgba(17, 19, 24, 0.16);
+      --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.05);
+      --shadow-md: 0 2px 6px rgba(17, 19, 24, 0.04), 0 14px 34px rgba(17, 19, 24, 0.07);
+      --shadow-stage: 0 4px 12px rgba(14, 16, 21, 0.16), 0 28px 64px rgba(14, 16, 21, 0.22);
+      --radius-sm: 0.625rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.375rem;
+      --radius-pill: 999px;
+      --font-sans: system-ui, ui-sans-serif, sans-serif;
+      --font-mono: ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 70rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font: 100%/1.55 var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(64rem 34rem at 14% -6%, rgba(0, 88, 216, 0.07), transparent 65%),
+        radial-gradient(52rem 28rem at 88% 4%, rgba(17, 19, 24, 0.045), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    img, video, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Sticky translucent header with scroll-edge fade */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface-glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(17, 19, 24, 0.07);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 0.975rem;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 1.625rem;
+      height: 1.625rem;
+      border-radius: 0.45rem;
+      background: var(--ink);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 1px 2px rgba(17, 19, 24, 0.22);
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 550;
+      color: var(--ink-secondary);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-pill);
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 100ms ease-out;
+    }
+
+    .site-nav a:hover {
+      background: rgba(17, 19, 24, 0.055);
+      color: var(--ink);
+    }
+
+    .site-nav a:active {
+      transform: scale(0.97);
+    }
+
+    /* Typography scale with optical tracking & inverse leading */
+    .eyebrow {
+      margin: 0 0 0.875rem;
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 4.4vw, 3.55rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.032em;
+      font-optical-sizing: auto;
+      text-wrap: balance;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-optical-sizing: auto;
+      text-wrap: balance;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      line-height: 1.3;
+      letter-spacing: -0.012em;
+    }
+
+    .lead {
+      margin: 1.25rem 0 0;
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      max-width: 38rem;
+    }
+
+    /* Buttons with immediate press response */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.875rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.008em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition:
+        transform 100ms ease-out,
+        background-color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out),
+        box-shadow 160ms var(--ease-out);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 88, 216, 0.28), 0 8px 20px rgba(0, 88, 216, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 2px 4px rgba(0, 88, 216, 0.3), 0 12px 24px rgba(0, 88, 216, 0.26);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: #fbfbfc;
+      border-color: rgba(17, 19, 24, 0.26);
+    }
+
+    /* Hero section */
+    .hero {
+      padding: clamp(2.25rem, 5vw, 4.25rem) 0 clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(1.75rem, 4vw, 3.25rem);
+      align-items: center;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin: 1.5rem 0 0;
+      padding: 1.125rem 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-facts li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-facts strong {
+      color: var(--ink);
+      font-weight: 620;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-card {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      background: var(--stage);
+      border-radius: var(--radius-lg);
+      padding: 0.625rem;
+      border: 1px solid rgba(17, 19, 24, 0.14);
+      box-shadow: var(--shadow-stage);
+      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+
+    .preview-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .preview-card:active {
+      transform: scale(0.985);
+    }
+
+    .preview-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0.5rem 0.6rem;
+      font-size: 0.75rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .preview-dots {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .preview-dots span {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .preview-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(244, 246, 250, 0.78);
+    }
+
+    .preview-media {
+      position: relative;
+      border-radius: calc(var(--radius-lg) - 0.45rem);
+      overflow: hidden;
+      background: #08090d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .preview-media img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      inset: auto 0.75rem 0.75rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.625rem 0.875rem;
+      border-radius: var(--radius-sm);
+      background: rgba(14, 16, 21, 0.74);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink-on-dark);
+    }
+
+    .preview-overlay-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .preview-overlay-title {
+      font-size: 0.8125rem;
+      font-weight: 620;
+      letter-spacing: -0.005em;
+    }
+
+    .preview-overlay-sub {
+      font-size: 0.75rem;
+      color: var(--ink-on-dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-play-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 650;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Section spacing & anchor offset */
+    section[id] {
+      scroll-margin-top: 4.75rem;
+    }
+
+    .section-block {
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+    }
+
+    .section-head {
+      max-width: 44rem;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .section-head p {
+      margin: 0.85rem 0 0;
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Demo stage */
+    .stage-shell {
+      background: var(--stage);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(17, 19, 24, 0.2);
+      box-shadow: var(--shadow-stage);
+      overflow: hidden;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.9rem 1.25rem;
+      background: var(--stage-bar);
+      border-bottom: 1px solid var(--stage-border);
+      font-size: 0.8125rem;
+    }
+
+    .stage-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      color: var(--ink-on-dark);
+    }
+
+    .stage-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      color: var(--ink-on-dark-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .stage-video-wrap {
+      background: #050608;
+      padding: clamp(0.5rem, 1.5vw, 1rem);
+    }
+
+    .stage-video-wrap video {
+      width: 100%;
+      height: auto;
+      border-radius: calc(var(--radius-sm) + 2px);
+      background: #000000;
+    }
+
+    .stage-footer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--stage-border);
+      border-top: 1px solid var(--stage-border);
+    }
+
+    .stage-side {
+      background: var(--stage-bar);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stage-side-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-on-dark);
+    }
+
+    .stage-side-note {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .stage-side-metric {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-on-dark);
+      white-space: nowrap;
+    }
+
+    .stage-side-metric.is-skill {
+      color: #7ab3ff;
+    }
+
+    /* Method cards */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-index {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .card p {
+      margin: 0.55rem 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    /* Evidence section */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .evidence-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 1.85rem);
+      box-shadow: var(--shadow-md);
+    }
+
+    .metric-stack {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .metric-row {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .metric-name {
+      font-size: 0.9375rem;
+      font-weight: 620;
+      color: var(--ink);
+    }
+
+    .metric-sub {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .metric-value.is-skill {
+      color: var(--accent);
+    }
+
+    .bar-track {
+      height: 0.875rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+    }
+
+    .bar-fill.is-baseline {
+      width: 100%;
+      background: var(--baseline);
+    }
+
+    .bar-fill.is-skill {
+      width: 2.91%;
+      min-width: 0.625rem;
+      background: var(--accent);
+    }
+
+    .scope-note {
+      margin: 1.5rem 0 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .spec-list {
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: minmax(7.5rem, 9.5rem) minmax(0, 1fr);
+      gap: 0.75rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      align-items: baseline;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-row dt {
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.01em;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.48;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .file-link {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .file-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .artifact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.85rem;
+    }
+
+    .mono-chip {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 1.5rem;
+      padding: 2rem 0 2.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-weight: 550;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Responsive layout including 390px mobile */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .evidence-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .method-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 1.75rem, var(--container));
+      }
+
+      .header-inner {
+        min-height: 3.5rem;
+      }
+
+      .site-nav a {
+        padding: 0.4rem 0.55rem;
+        font-size: 0.825rem;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .stage-footer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .spec-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.2rem;
+      }
+
+      .preview-overlay {
+        inset: auto 0.5rem 0.5rem 0.5rem;
+        padding: 0.55rem 0.7rem;
+      }
+    }
+
+    /* Accessibility: reduced motion, reduced transparency, higher contrast */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn,
+      .site-nav a,
+      .preview-card {
+        transition: opacity 160ms ease, background-color 160ms ease;
+      }
+
+      .btn:active,
+      .site-nav a:active,
+      .preview-card:hover,
+      .preview-card:active {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header {
+        background: #ffffff;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .preview-overlay {
+        background: #0e1015;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --border: rgba(17, 19, 24, 0.34);
+        --border-strong: rgba(17, 19, 24, 0.6);
+        --ink-secondary: #232730;
+        --ink-muted: #383e4c;
+      }
+
+      .site-header {
+        background: #ffffff;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .btn-secondary {
+        border-width: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="1.25" y="2.25" width="4.5" height="9.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="8.25" y="2.25" width="4.5" height="9.5" rx="1.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Skill Replay</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#demo">Replay</a>
+        <a href="#method">Method</a>
+        <a href="#evidence">Evidence</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Side-by-side execution proof</p>
+          <h1 id="hero-title">Show what your Agent Skill actually changes.</h1>
+          <p class="lead">
+            Skill Replay builds a side-by-side browser replay from two executions of the same task—same model, same starting files, same prompt—with the target skill available to only one side. Visitors watch the recorded action and inspect the independently verified result.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#demo" data-testid="watch">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.5 2.4L11.4 7L3.5 11.6V2.4Z" fill="currentColor"/>
+              </svg>
+              <span>Watch 12-second replay</span>
+            </a>
+            <a class="btn btn-secondary" href="#evidence" data-testid="evidence-link">
+              Inspect benchmark evidence
+            </a>
+          </div>
+          <ul class="hero-facts" aria-label="Local benchmark summary">
+            <li>Model pair: <strong>GPT-6.2-Sol</strong></li>
+            <li>Correctness: <strong>30/30 both sides</strong></li>
+            <li>Median: <strong>920.2 ms vs 26.8 ms</strong></li>
+          </ul>
+        </div>
+
+        <a class="preview-card" href="#demo" aria-label="Jump to the 12-second comparison video">
+          <div class="preview-chrome" aria-hidden="true">
+            <span class="preview-dots"><span></span><span></span><span></span></span>
+            <span class="preview-tag">assets/demo-poster.png</span>
+          </div>
+          <div class="preview-media">
+            <img
+              src="assets/demo-poster.png"
+              alt="Real frame from the Skill Replay side-by-side browser comparison showing both implementations of the tool-call validator."
+            >
+            <div class="preview-overlay">
+              <div class="preview-overlay-text">
+                <span class="preview-overlay-title">Local GPT-6.2-Sol comparison</span>
+                <span class="preview-overlay-sub">100,000 synthetic calls · 920.2 ms vs 26.8 ms</span>
+              </div>
+              <span class="preview-play-pill">
+                <svg width="10" height="10" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3.5 2.4L11.4 7L3.5 11.6V2.4Z" fill="currentColor"/>
+                </svg>
+                12s video
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="demo" class="section-block" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Recorded comparison</p>
+          <h2 id="demo-title">Watch both runs finish side by side.</h2>
+          <p>
+            This 12-second recording captures a real local experiment. Both sides used GPT-6.2-Sol with identical starting files and the same prompt to implement a validator for recorded tool calls. Only one side had the target skill, which supplied an Ajv validator as a reusable local resource.
+          </p>
+        </div>
+
+        <div class="stage-shell">
+          <div class="stage-header">
+            <span class="stage-title">Tool-Call Validator · Side-by-Side Browser Replay</span>
+            <span class="stage-meta">
+              <span>12s capture</span>
+              <span>assets/demo.mp4</span>
+            </span>
+          </div>
+          <div class="stage-video-wrap">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/demo-poster.png"
+              src="assets/demo.mp4"
+            >
+              Your browser cannot play the local comparison video at assets/demo.mp4.
+            </video>
+          </div>
+          <div class="stage-footer">
+            <div class="stage-side">
+              <div>
+                <span class="stage-side-label">Without target skill</span>
+                <span class="stage-side-note">30/30 checks · 100,000 matched decisions</span>
+              </div>
+              <span class="stage-side-metric">920.2 ms</span>
+            </div>
+            <div class="stage-side">
+              <div>
+                <span class="stage-side-label">With target skill</span>
+                <span class="stage-side-note">Ajv local resource · 30/30 checks</span>
+              </div>
+              <span class="stage-side-metric is-skill">26.8 ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section-block" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Controlled pair</p>
+          <h2 id="method-title">One variable changes. Everything else holds steady.</h2>
+        </div>
+
+        <div class="method-grid">
+          <article class="card">
+            <span class="card-index">01</span>
+            <h3>Matched starting conditions</h3>
+            <p>
+              Both executions start from the same model, the same starting files, and the same prompt so differences come from the skill rather than setup drift.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-index">02</span>
+            <h3>Isolated skill availability</h3>
+            <p>
+              The target skill is exposed to only one side. In this experiment, it provided an Ajv validator as a reusable local resource.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-index">03</span>
+            <h3>Independent verification</h3>
+            <p>
+              Each finished implementation is verified on the same correctness checks and timed across five runs in the same browser.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="section-block" aria-labelledby="evidence-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Verified evidence</p>
+          <h2 id="evidence-title">Measured times and full benchmark context.</h2>
+          <p>
+            Both implementations passed 30/30 correctness checks and matched all 100,000 expected decisions in each browser validation batch. Across five runs per implementation in the same browser, the median runtime was 920.2 ms without the target skill and 26.8 ms with it.
+          </p>
+        </div>
+
+        <div class="evidence-grid">
+          <div class="evidence-card">
+            <h3>Median batch validation time</h3>
+            <div class="metric-stack">
+              <div class="metric-row">
+                <div class="metric-top">
+                  <div>
+                    <div class="metric-name">Without target skill</div>
+                    <div class="metric-sub">Median across 5 runs · 100,000 synthetic calls</div>
+                  </div>
+                  <div class="metric-value">920.2 ms</div>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill is-baseline"></div>
+                </div>
+              </div>
+
+              <div class="metric-row">
+                <div class="metric-top">
+                  <div>
+                    <div class="metric-name">With target skill</div>
+                    <div class="metric-sub">Median across 5 runs · Ajv validator local resource</div>
+                  </div>
+                  <div class="metric-value is-skill">26.8 ms</div>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill is-skill"></div>
+                </div>
+              </div>
+            </div>
+            <p class="scope-note">
+              Scope: These figures describe this tool-call validator task and local browser benchmark. Both implementations achieved 30/30 correctness checks and 100,000/100,000 matched decisions per batch.
+            </p>
+          </div>
+
+          <div class="evidence-card">
+            <h3>Experiment specification</h3>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Model pair</dt>
+                <dd>GPT-6.2-Sol (same model, starting files, and prompt on both sides)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Task</dt>
+                <dd>Implement a validator for recorded tool calls</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Skill resource</dt>
+                <dd>Ajv validator supplied as a reusable local resource</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Correctness</dt>
+                <dd>30/30 correctness checks passed by both implementations</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Validation batch</dt>
+                <dd>100,000 synthetic calls · 100,000 matched expected decisions</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Timing method</dt>
+                <dd>Median of 5 runs per implementation in the same browser</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Local artifacts</dt>
+                <dd class="artifact-list">
+                  <a class="file-link" href="assets/benchmark.json">assets/benchmark.json</a>
+                  <span class="mono-chip">assets/demo.mp4</span>
+                  <span class="mono-chip">assets/demo-poster.png</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Skill Replay</strong> — Side-by-side browser replays for Agent Skills.</div>
+      <div class="footer-links">
+        <a href="#demo">Comparison video</a>
+        <a href="#evidence">Benchmark evidence</a>
+        <a href="assets/benchmark.json">benchmark.json</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

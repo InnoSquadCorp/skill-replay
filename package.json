@@ -25,6 +25,7 @@
     "trailer": "node launch/render.mjs",
     "check:demo": "node scripts/check-demo.mjs",
     "check:submit": "node scripts/check-submit.mjs",
+    "check:agents": "node experiments/agents-3/study.mjs check && node scripts/check-agents.mjs",
     "sample": "node src/bin.mjs sample"
   },
   "dependencies": {

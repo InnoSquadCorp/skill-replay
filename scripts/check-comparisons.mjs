@@ -7,7 +7,8 @@ const canonical = 'https://innosquadcorp.github.io/skill-replay/';
 const report = JSON.parse(await readFile('docs/evidence.json', 'utf8'));
 const sitemap = await readFile('docs/sitemap.xml', 'utf8');
 const links = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-assert.equal(new Set(links).size, 25);
+assert.equal(new Set(links).size, 26);
+assert.ok(links.includes(canonical + 'agents/'));
 assert.ok(links.includes(canonical + 'submit/'));
 assert.ok(links.includes(canonical + 'pr/'));
 assert.ok(links.includes(canonical));
@@ -54,6 +55,8 @@ try {
         assert.ok(links.includes(canonical + path) || /^shots\/.*\.png$|^evidence\.json$/.test(path), href);
       }
       assert.equal(await page.locator('a[href*="submit/"]').evaluate(a => a.href), base + 'submit/?lang=' + lang);
+      assert.equal(await page.locator('a[href*="/agents/?lang="]').evaluate(a => a.href),
+        base + 'agents/?lang=' + lang + (i ? '&skill=' + d.id : ''));
       if (!i) {
         assert.equal(await page.locator('.sample').count(), 10);
       } else {

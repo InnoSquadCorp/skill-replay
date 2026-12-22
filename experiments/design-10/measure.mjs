@@ -3,15 +3,12 @@ import { chromium } from 'playwright';
 import { createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { serveApps } from '../../src/capture.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const target = resolve(process.argv[2] || 'out/design-10');
-const pages = join(root, 'outputs');
 const skills = JSON.parse(await readFile(join(root, 'skills.lock.json')));
-const runs = JSON.parse(await readFile(join(root, 'runs.json')));
-const arms = [{ id: 'baseline', label: 'No skill' }, ...skills];
+export const conditions = [{ id: 'baseline', label: 'No skill' }, ...skills];
 const sizes = { desktop: [1280, 800], mobile: [390, 844], landscape: [667, 375] };
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const inputs = [
@@ -24,22 +21,33 @@ const inputs = [
   'outputs/assets/benchmark.json',
 ];
 
-async function follow(page, selector, hash) {
+export async function follow(page, selector, hash) {
   try {
     const link = page.locator(selector);
     await link.click({ timeout: 2200 });
     await page.waitForFunction((h) => location.hash === h, hash, { timeout: 1500 });
     await page.locator(hash).waitFor({ state: 'visible', timeout: 1200 });
-    return await page.evaluate((h) => {
-      const box = document.querySelector(h).getBoundingClientRect();
-      return box.bottom > 0 && box.top < innerHeight;
+    // Smooth scrolling updates the fragment before the destination enters the
+    // viewport. Check the settled position, including when scrolling is blocked.
+    return await page.evaluate(async (h) => {
+      const until = performance.now() + 2500;
+      let last, frames = 0;
+      while (performance.now() < until) {
+        await new Promise(requestAnimationFrame);
+        const box = document.querySelector(h)?.getBoundingClientRect();
+        if (!box || location.hash !== h) return false;
+        frames = box.top === last && box.bottom > 0 && box.top < innerHeight ? frames + 1 : 0;
+        if (frames >= 4) return true;
+        last = box.top;
+      }
+      return false;
     }, hash);
   } catch {
     return false;
   }
 }
 
-async function measure(browser, origin, id, mode) {
+async function measure(browser, origin, id, mode, target) {
   const [width, height] = sizes[mode];
   const context = await browser.newContext({
     viewport: { width, height },
@@ -157,44 +165,55 @@ async function measure(browser, origin, id, mode) {
   }
 }
 
-await mkdir(target, { recursive: true });
-await mkdir(join(target, 'shots')); // Refuse a reused capture directory.
-const browser = await chromium.launch();
-const server = await serveApps([{ id: 'pages', root: pages }]);
-const report = {
-  measuredAt: new Date().toISOString(),
-  browser: browser.version(),
-  platform: process.platform,
-  viewports: sizes,
-  inputs: {},
-  variants: [],
-};
-try {
-  for (const f of inputs) report.inputs[f] = hash(await readFile(join(root, f)));
-  for (const arm of arms) {
-    const run = runs.find((r) => r.id === arm.id);
-    if (!run || run.htmlSha256 !== hash(await readFile(join(pages, arm.id + '.html')))) {
-      throw new Error('Missing or changed original for ' + arm.id);
+export async function measureSet({target, pages, arms, runs}) {
+  await mkdir(target, { recursive: true });
+  await mkdir(join(target, 'shots')); // Refuse a reused capture directory.
+  const browser = await chromium.launch();
+  const server = await serveApps([{ id: 'pages', root: pages }]);
+  const report = {
+    measuredAt: new Date().toISOString(),
+    browser: browser.version(),
+    platform: process.platform,
+    viewports: sizes,
+    inputs: {},
+    variants: [],
+  };
+  try {
+    for (const f of inputs) report.inputs[f] = hash(await readFile(join(root, f)));
+    for (const arm of arms) {
+      const run = runs.find((r) => r.id === arm.id);
+      if (!run || run.htmlSha256 !== hash(await readFile(join(pages, arm.id + '.html')))) {
+        throw new Error('Missing or changed original for ' + arm.id);
+      }
+      const screens = {};
+      for (const mode of Object.keys(sizes))
+        screens[mode] = await measure(browser, server.origin, arm.id, mode, target);
+      report.variants.push({ ...arm, ...run, screens });
+      console.log(
+        arm.id,
+        ...Object.entries(screens).map(
+          ([mode, s]) =>
+            mode +
+            '=' +
+            (Object.keys(s.checks)
+              .filter((c) => !s.checks[c])
+              .join(',') || 'ok') +
+            (s.blocked.length || s.errors.length ? ' [review requests]' : ''),
+        ),
+      );
     }
-    const screens = {};
-    for (const mode of Object.keys(sizes))
-      screens[mode] = await measure(browser, server.origin, arm.id, mode);
-    report.variants.push({ ...arm, ...run, screens });
-    console.log(
-      arm.id,
-      ...Object.entries(screens).map(
-        ([mode, s]) =>
-          mode +
-          '=' +
-          (Object.keys(s.checks)
-            .filter((c) => !s.checks[c])
-            .join(',') || 'ok') +
-          (s.blocked.length || s.errors.length ? ' [review requests]' : ''),
-      ),
-    );
+    await writeFile(join(target, 'evidence.json'), JSON.stringify(report, null, 2) + '\n');
+  } finally {
+    await browser.close();
+    await server.close();
   }
-  await writeFile(join(target, 'evidence.json'), JSON.stringify(report, null, 2) + '\n');
-} finally {
-  await browser.close();
-  await server.close();
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await measureSet({
+    target: resolve(process.argv[2] || 'out/design-10'),
+    pages: join(root, 'outputs'),
+    arms: conditions,
+    runs: JSON.parse(await readFile(join(root, 'runs.json'))),
+  });
 }

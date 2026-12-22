@@ -1,5 +1,7 @@
 # Sources and credits
 
+The [three-agent study](experiments/agents-3/README.md) reuses the Codex pages and adds text-only Claude Code and Gemini samples. Gemini ran in Antigravity CLI. Each result uses the same pinned references and synthetic local media as the original design study. Product names identify the tools used. No upstream authors or model providers sponsored or endorsed the comparison.
+
 The public PR demo uses four unmodified screenshots, the original MP4 and measurements from [the comparison of Skill Replay PR #1](https://github.com/InnoSquadCorp/skill-replay/actions/runs/50987893785). The base is `e7203bc` and the head is `a2e78be`. Both captures use the same initial draw. The close-ups show the navigation region of those screenshots. The WebM fallback is a VP9 transcode of the original MP4.
 
 Skill Replay uses [Agent Browser](https://github.com/vercel-labs/agent-browser) for CLI recording, [HyperFrames](https://github.com/heygen-com/hyperframes) for compositions, [CSV Parse](https://csv.js.org/parse/) to compare files, [Playwright](https://playwright.dev/) for browser checks and FFmpeg for video encoding. Dependency versions and package license fields are recorded in package-lock.json. The checkout does not include their installed runtimes.

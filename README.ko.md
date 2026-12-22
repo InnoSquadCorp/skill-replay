@@ -1,5 +1,11 @@
 # Skill Replay
 
+**[세 화면 중 어느 쪽을 출시하시겠어요?](https://innosquadcorp.github.io/skill-replay/agents/?lang=ko)** Codex, Claude Code, Antigravity CLI의 Gemini에 같은 과제를 줬습니다. 디자인 스킬 10개와 스킬 없는 대조군을 하나씩 비교합니다. A·B·C 중 하나를 선택하면 모델과 스킬이 공개됩니다.
+
+[![같은 과제로 완성한 세 화면을 비교하는 블라인드 대결](docs/agents/preview.png)](https://innosquadcorp.github.io/skill-replay/agents/?match=a210&lang=ko)
+
+667×375 가로 화면에서 33개 페이지 모두 클릭하면 영상 위치로 이동했습니다. 스크롤 전에 재생 버튼이 온전히 보이고 중앙을 클릭할 수 있었던 건 **33개 중 2개**였습니다. [99개 화면의 측정 결과](https://innosquadcorp.github.io/skill-replay/agents/?lang=ko#results) · [실험 조건과 한계](experiments/agents-3/README.md)
+
 **[실제 PR 변경 전후 비교하기](https://innosquadcorp.github.io/skill-replay/pr/?lang=ko)** · [GitHub Action 적용하기](PR-REPLAY.md) · [English](README.md)
 
 PR #1에서 생성한 변경 전후 화면을 직접 비교하세요. 상단 메뉴를 가로질러 구분선을 움직이면 새 링크가 데스크톱과 모바일에 어떻게 들어갔는지 보입니다. 12초짜리 영상과 원본 측정값도 함께 볼 수 있습니다.

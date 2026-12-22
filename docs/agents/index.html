@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Pick a layout before the names appear. Compare Codex, Claude Code and Gemini in Antigravity CLI on 10 design skills and a plain prompt, across 99 recorded screens.">
+  <link rel="canonical" href="https://innosquadcorp.github.io/skill-replay/agents/">
+  <meta property="og:title" content="Three agents. One brief. Which design would you ship?">
+  <meta property="og:description" content="Pick A, B or C. See who made each page and which controls worked on a short screen.">
+  <meta property="og:image" content="https://innosquadcorp.github.io/skill-replay/agents/preview.png">
+  <meta property="og:url" content="https://innosquadcorp.github.io/skill-replay/agents/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Three agents, one brief · Skill Replay</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="agents.css">
+  <script defer src="../rounds.js"></script>
+  <script defer src="study.js"></script>
+  <script defer src="agents.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../mark.svg" width="34" height="23" alt="">Skill Replay</a>
+    <nav>
+      <a id="classic" href="../" data-ko="스킬 대결">Skill test</a>
+      <a href="#results" data-ko="실험 결과">Study results</a>
+      <button id="lang" lang="ko">KO</button>
+    </nav>
+  </header>
+  <main>
+    <section id="play" aria-labelledby="title" tabindex="-1">
+      <div class="headline">
+        <h1 id="title" data-ko="같은 과제, 세 가지 디자인">Three agents. One brief.</h1>
+        <button class="share" id="share" data-ko="대결 링크 복사 ↗">Copy match link ↗</button>
+      </div>
+      <p class="lede" data-ko="같은 조건으로 만든 화면입니다. 출시하고 싶은 디자인을 고르면 모델과 스킬이 공개됩니다.">Which page would you ship? Pick a design to reveal the models and the skill they shared.</p>
+      <p class="lede" id="finding" hidden></p>
+      <div class="bar">
+        <div class="progress"><strong id="round"></strong><span id="track" aria-hidden="true"></span></div>
+        <div class="modes" role="group" aria-label="Viewport">
+          <button data-size="desktop" data-ko="데스크톱">Desktop</button>
+          <button data-size="mobile" data-ko="모바일">Mobile</button>
+          <button data-size="landscape" data-ko="가로">Landscape</button>
+        </div>
+        <span id="dimensions"></span>
+      </div>
+      <div id="cards"></div>
+      <div id="controls">
+        <div id="choice" role="status"></div>
+        <button id="reveal" data-ko="바로 공개">Reveal now</button>
+        <button id="next" class="primary" hidden></button>
+      </div>
+      <section id="finish" hidden></section>
+      <p id="note" data-ko="스킬 10개와 스킬 없는 대조군을 한 번씩 비교합니다. 선택은 이 탭에만 남습니다.">Ten skills and a plain prompt, one match each. Your picks stay in this tab.</p>
+      <p id="message" role="status"></p>
+      <input id="manual" readonly aria-label="Match URL" hidden>
+    </section>
+    <section id="results" aria-labelledby="evidence-title" tabindex="-1">
+      <div class="headline">
+        <h2 id="evidence-title" data-ko="클릭하기 전, 버튼이 보였을까?">Was the button in view?</h2>
+        <a href="#play" data-ko="대결로 돌아가기 ↑">Back to match ↑</a>
+      </div>
+      <p class="lede" data-ko="각 열은 11개 화면 중 해당 검사를 통과한 수입니다. 클릭하기 전에 버튼 전체가 화면에 들어오고 중앙을 누를 수 있는지 확인했습니다.">Each count is out of 11 pages. We checked whether the entire watch button fit and its center could receive a click before any scrolling.</p>
+      <div id="scores"></div>
+      <h3 data-ko="스킬별 화면과 측정값">Inspect a skill</h3>
+      <div id="samples"></div>
+      <details>
+        <summary data-ko="실험 방법과 한계">Method and limits</summary>
+        <p data-ko="도구마다 동일한 과제, 자료와 SKILL.md 원문을 사용했습니다. 스킬이 없는 조건에는 스킬 본문을 비웠습니다. 각 조합의 첫 완성 화면 한 장을 수정 없이 보존했습니다.">Each tool received the same brief, facts and SKILL.md text. The control had an empty skill field. We kept the first complete HTML for each combination without visual edits.</p>
+        <p data-ko="Codex와 Claude Code에는 공통 지시문을 시스템 지시로 넣었습니다. Antigravity CLI는 같은 지시문을 사용자 입력 앞에 붙였습니다. 모델과 도구의 효과를 분리할 수 없으며 조건별 1회 실행으로 우열을 정할 수 없습니다.">Codex and Claude Code received the shared rules as system instructions. Antigravity CLI received them before the task in the user message. The model and client vary together. One run per condition cannot establish a ranking.</p>
+        <p data-ko="Playwright Chromium에서 각 페이지의 첫 화면을 세 크기로 캡처했습니다. 실제 휴대폰 테스트는 아닙니다. 생성된 디자인과 영상 속 별도 벤치마크 수치는 관계가 없습니다.">Playwright captured each first screen at three Chromium viewport sizes. The phone sizes simulate layouts. The timings inside the pages belong to a separate benchmark shown in the demo video.</p>
+      </details>
+      <div class="links">
+        <a href="evidence.json" data-ko="측정 JSON ↗">Evidence JSON ↗</a>
+        <a href="https://github.com/InnoSquadCorp/skill-replay/tree/main/experiments/agents-3" data-ko="실험 원본 ↗">Study files ↗</a>
+        <a id="submit" href="../submit/" data-ko="내 스킬 비교·제안하기 ↗">Compare your skill ↗</a>
+        <a href="https://github.com/InnoSquadCorp/skill-replay">GitHub ↗</a>
+      </div>
+    </section>
+    <noscript>Enable JavaScript for blind matches. <a href="evidence.json">Download all recorded observations</a>.</noscript>
+  </main>
+  <dialog id="zoom" aria-labelledby="caption">
+    <div><strong id="caption"></strong><button id="close" data-ko="닫기 ×">Close ×</button></div>
+    <img id="large" alt="">
+  </dialog>
+</body>
+</html>

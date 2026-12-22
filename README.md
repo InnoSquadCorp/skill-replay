@@ -1,5 +1,11 @@
 # Skill Replay
 
+**[Which of these three designs would you ship?](https://innosquadcorp.github.io/skill-replay/agents/)** Pick A, B or C before the names appear. Codex, Claude Code and Gemini in Antigravity CLI each got the same 10 design skills and a plain prompt, one condition at a time.
+
+[![Three blind choices from the same brief](docs/agents/preview.png)](https://innosquadcorp.github.io/skill-replay/agents/?match=a210)
+
+At 667 × 375, all 33 watch links reached the video. Only **2 of 33** buttons fit completely and passed the center hit test before scrolling. [Inspect the 99 screens](https://innosquadcorp.github.io/skill-replay/agents/#results) · [Read the protocol and limits](experiments/agents-3/README.md)
+
 **[Try the real PR replay](https://innosquadcorp.github.io/skill-replay/pr/)** · [Use the GitHub Action](https://github.com/InnoSquadCorp/skill-replay/blob/main/PR-REPLAY.md) · [CLI quick start](#cli-quick-start) · [한국어](https://github.com/InnoSquadCorp/skill-replay/blob/main/README.ko.md)
 
 Review two static builds with a draggable slider, a 12-second video and browser checks at desktop and mobile sizes. The [live demo](https://innosquadcorp.github.io/skill-replay/pr/) uses the actual before and after screenshots from [PR #1](https://github.com/InnoSquadCorp/skill-replay/pull/1). Drag across the navigation bar to see how the new comparison link fits.

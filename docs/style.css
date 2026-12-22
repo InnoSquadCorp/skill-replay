@@ -80,6 +80,13 @@ main:focus {
 }
 .replay-link small { white-space: nowrap; }
 .replay-link:hover { background: var(--lime); }
+#agent-test { display: none; }
+#agent-nav, #agent-test { background: var(--lime); padding: .55em .9em; border-radius: 8px; font-weight: 700; }
+#agent-nav:hover, #agent-test:hover { color: white; background: var(--ink); }
+@media (max-width: 1040px) {
+  #agent-nav { display: none; }
+  #agent-test { display: flex; }
+}
 svg {
   width: 1.25em;
   height: 1.25em;

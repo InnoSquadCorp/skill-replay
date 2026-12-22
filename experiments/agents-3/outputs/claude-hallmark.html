@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Replay: watch the same task run with and without your skill</title>
+<meta name="description" content="Skill Replay makes a side-by-side browser replay from two executions of the same task.">
+<style>
+/* Hallmark v2.0.0 · custom direction: "Split Reel" · genre editorial · signature: the real comparison video at full width, 920.2 vs 26.8 ms set huge · mood: confident, precise, editorial */
+/* critique: no invented proof; the only numbers are the supplied benchmark; labels in body face, sentence case. */
+:root{
+  --paper:#f3efe6;
+  --ink:#16140f;
+  --ink-soft:#4b463b;
+  --rule:#cfc7b4;
+  --signal:#d8401a;
+  --signal-ink:#ffffff;
+  --night:#14120e;
+  --night-text:#efe9da;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.mark{font-family:var(--font-display);font-size:22px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.top a.nl{font-size:15px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.hero{padding:56px 0 48px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;overflow-wrap:break-word;min-width:0;color:var(--ink)}
+h1{font-size:clamp(44px,6.2vw,84px);line-height:.98;letter-spacing:-.03em}
+.hero p.lede{font-size:20px;max-width:30em;margin:24px 0 32px;color:var(--ink-soft)}
+.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--signal);color:var(--signal-ink);padding:16px 28px;font-weight:600;font-size:17px;text-decoration:none;border-radius:2px;transition:background-color .15s ease,transform .15s ease}
+.btn:hover{background:var(--ink);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.link{font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.link:hover{color:var(--signal)}
+.poster{position:relative;display:block;margin:0}
+.poster img{width:100%;height:auto;display:block;border:1px solid var(--ink)}
+.poster figcaption{font-size:14px;color:var(--ink-soft);margin-top:10px}
+section{padding:88px 0}
+.demo{background:var(--night);color:var(--night-text)}
+.demo h2{color:var(--night-text);font-size:clamp(34px,4.6vw,60px);letter-spacing:-.025em;line-height:1.02;max-width:14em}
+.demo p{color:var(--night-text);opacity:.8;max-width:36em;margin:18px 0 36px}
+.demo video{width:100%;height:auto;display:block;background:#000;border:1px solid var(--ink-soft)}
+.evidence h2{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.025em;line-height:1.02;max-width:14em}
+.times{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.t{padding:32px 32px 32px 0}
+.t+.t{padding:32px 0 32px 32px;border-left:1px solid var(--rule)}
+.t .lab{font-size:15px;color:var(--ink-soft)}
+.t .num{font-family:var(--font-display);font-size:clamp(56px,9vw,128px);line-height:1;letter-spacing:-.04em;font-weight:700;margin:8px 0 0;overflow-wrap:break-word}
+.t .num span{font-size:.3em;letter-spacing:0;margin-left:.15em}
+.t.win .num{color:var(--signal)}
+.ctx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;margin-top:24px;border-top:1px solid var(--rule);padding-top:32px}
+.ctx h3{font-size:26px;letter-spacing:-.01em}
+.ctx ul{margin:0;padding:0;list-style:none}
+.ctx li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.ctx li:first-child{padding-top:0}
+.note{font-size:15px;color:var(--ink-soft);margin-top:28px;max-width:46em}
+footer{border-top:1px solid var(--rule);padding:32px 0;font-size:15px;color:var(--ink-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:820px){
+  .wrap{padding:0 20px}
+  .hero{padding:32px 0}
+  .hero .grid,.ctx{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero p.lede{font-size:18px}
+  section{padding:56px 0}
+  .times{grid-template-columns:minmax(0,1fr)}
+  .t,.t+.t{padding:24px 0;border-left:0}
+  .t+.t{border-top:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Skill Replay</a>
+    <a class="nl" href="#evidence" data-testid="evidence-link">See the evidence</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <h1>Same task. One skill. Watch the difference.</h1>
+        <p class="lede">Skill Replay turns two runs of one task into a side-by-side replay you can verify.</p>
+        <div class="actions">
+          <a class="btn" href="#demo" data-testid="watch">Watch the comparison</a>
+          <a class="link" href="#evidence">Read the numbers</a>
+        </div>
+      </div>
+      <figure class="poster">
+        <img src="assets/demo-poster.png" alt="A frame from the side-by-side replay showing both validator runs and their results" width="1280" height="720">
+        <figcaption>A real frame from the recorded result.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <h2>The recorded comparison, 12 seconds.</h2>
+      <p>One task: implement a validator for recorded tool calls. Same model, same files, same prompt. Only one side had the skill.</p>
+      <video controls preload="metadata" poster="assets/demo-poster.png" playsinline>
+        <source src="assets/demo.mp4" type="video/mp4">
+        Your browser does not support embedded video. The file is at assets/demo.mp4.
+      </video>
+    </div>
+  </section>
+
+  <section class="evidence" id="evidence">
+    <div class="wrap">
+      <h2>Both passed. One was far faster.</h2>
+      <div class="times">
+        <div class="t">
+          <div class="lab">Without the target skill, median of five runs</div>
+          <p class="num" style="margin-bottom:0">920.2<span>ms</span></p>
+        </div>
+        <div class="t win">
+          <div class="lab">With the target skill, median of five runs</div>
+          <p class="num" style="margin-bottom:0">26.8<span>ms</span></p>
+        </div>
+      </div>
+      <div class="ctx">
+        <h3>What the numbers cover</h3>
+        <ul>
+          <li>Both implementations passed 30/30 correctness checks.</li>
+          <li>Each browser validation batch processed 100,000 synthetic calls and matched 100,000 expected decisions.</li>
+          <li>Five runs per implementation, in the same browser, from one GPT-6.2-Sol pair.</li>
+          <li>The applied skill supplied an Ajv validator as a reusable local resource.</li>
+        </ul>
+      </div>
+      <p class="note">These figures describe this task and this local benchmark. The raw times are in assets/benchmark.json.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Skill Replay</span>
+    <a href="#demo">Back to the video</a>
+  </div>
+</footer>
+</body>
+</html>

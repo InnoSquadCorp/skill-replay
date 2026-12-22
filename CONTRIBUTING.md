@@ -13,11 +13,16 @@ Use Node.js 22.12 or later. Install FFmpeg with libx264 for CLI rendering.
     npm run check:comparisons
     npm run check:demo
     npm run check:submit
+    npm run check:agents
     npm run standalone
 
 The static page can also be opened directly from docs/index.html. Run **npm start** for a temporary loopback address. The CLI uses a separate browser installation. Run **npm run setup:browser** before testing a recording.
 
 When changing the recorder, run both examples in the README with fresh output directories. Play the resulting MP4s, verify the action and inspect evidence.json. Capture failures are distinct from an observed failure in the supplied page.
+
+## Three-agent study
+
+See [Three agents, one brief](experiments/agents-3/README.md) for the input ledger, client settings, local remeasurement and publication commands. Keep the generation logs private. The public `docs/agents/study.js` is derived from the recording by `experiments/agents-3/study.mjs`. The checks verify all 33 outputs and 99 captures against their digests, then exercise every blind match.
 
 ## Skill requests
 

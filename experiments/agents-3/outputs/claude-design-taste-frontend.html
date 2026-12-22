@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Replay — Show what your Agent Skill changed</title>
+<meta name="description" content="Side-by-side replays of the same task, with and without your Agent Skill, and an independently verified result.">
+<style>
+:root{--ink:#14110f;--paper:#f1ece2;--panel:#e7e0d2;--rule:#cfc6b4;--sig:#d9480f;--mute:#5d564b;--night:#17130f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:16px}
+header.top b{font-size:18px;letter-spacing:-.01em}
+header.top a{text-decoration:none;border-bottom:1px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:36px 0 72px}
+h1{font:800 clamp(44px,6.6vw,92px)/.95 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:0 0 24px}
+h1 span{color:var(--sig)}
+.lede{max-width:30em;font-size:20px;color:var(--mute);margin:0 0 32px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:16px 26px;font-weight:700;text-decoration:none;border-radius:2px;font-size:17px}
+.btn:hover{background:var(--sig)}
+.sub{margin-left:20px;font-size:16px}
+.poster{position:relative;margin:0}
+.poster img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+.poster figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+section{padding:80px 0}
+h2{font:800 clamp(32px,4.4vw,56px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;margin:0 0 20px;max-width:14em}
+#demo{background:var(--night);color:var(--paper)}
+#demo p{color:#c9bfae;max-width:36em;margin:0 0 32px}
+#demo video{display:block;width:100%;height:auto;background:#000;border:1px solid #4a4235}
+#evidence .big{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-top:40px}
+.big>div{padding:32px 32px 32px 0}
+.big>div+div{padding-left:32px;border-left:1px solid var(--rule)}
+.num{font:800 clamp(56px,9vw,128px)/.9 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em}
+.num small{font-size:.3em;letter-spacing:0;margin-left:6px}
+.with .num{color:var(--sig)}
+.lab{font-weight:700;margin-top:12px}
+.note{color:var(--mute);font-size:16px;margin:4px 0 0}
+.bars{margin:8px 0 0;padding:28px 0;border-top:1px solid var(--rule)}
+.bar{height:22px;margin:10px 0 4px;background:var(--ink)}
+.bar.s{background:var(--sig);width:2.9%;min-width:6px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule)}
+.facts div{padding:24px 24px 24px 0}
+.facts dt{font-weight:700}
+.facts dd{margin:4px 0 0;color:var(--mute);font-size:16px}
+dl.facts{margin:0}
+.caveat{background:var(--panel);padding:20px 24px;margin-top:24px;font-size:16px}
+#how{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.steps h3{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}
+.steps p{margin:0;color:var(--mute)}
+footer{padding:36px 0;font-size:15px;color:var(--mute)}
+@media(max-width:820px){
+body{font-size:17px}
+.wrap{padding:0 20px}
+.hero{grid-template-columns:1fr;gap:32px;padding-bottom:48px}
+.sub{display:block;margin:18px 0 0}
+section{padding:56px 0}
+#evidence .big{grid-template-columns:1fr}
+.big>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+.big>div{padding:24px 0}
+.facts,.steps{grid-template-columns:1fr;gap:0}
+.steps{gap:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><b>Skill Replay</b><a href="#evidence" data-testid="evidence-link">See the evidence</a></header>
+<div class="hero">
+<div>
+<h1>Same task. Same model. <span>One has your skill.</span></h1>
+<p class="lede">Skill Replay turns two runs of the same task into a side-by-side replay, so people can watch what your Agent Skill changed and check the verified result.</p>
+<a class="btn" href="#demo" data-testid="watch">Watch the comparison</a>
+</div>
+<figure class="poster">
+<img src="assets/demo-poster.png" alt="Frame from the Skill Replay comparison showing both runs side by side" width="1280" height="720">
+<figcaption>A real frame from the recorded result.</figcaption>
+</figure>
+</div>
+</div>
+
+<section id="demo">
+<div class="wrap">
+<h2>Watch both runs, 12 seconds.</h2>
+<p>A local experiment: the task was to implement a validator for recorded tool calls. One side had the target skill, the other did not.</p>
+<video controls preload="metadata" poster="assets/demo-poster.png" playsinline>
+<source src="assets/demo.mp4" type="video/mp4">
+Your browser can’t play this video. The file is at assets/demo.mp4.
+</video>
+</div>
+</section>
+
+<section id="evidence">
+<div class="wrap">
+<h2>Both passed. One was 34 times faster.</h2>
+<p class="lede" style="margin:0">Median browser time to validate one batch, across five runs per implementation.</p>
+<div class="big">
+<div class="without"><div class="num">920.2<small>ms</small></div><div class="lab">Without the skill</div><p class="note">Median of five runs</p></div>
+<div class="with"><div class="num">26.8<small>ms</small></div><div class="lab">With the skill</div><p class="note">Median of five runs</p></div>
+</div>
+<div class="bars" aria-hidden="true">
+<div class="bar" style="width:100%"></div>
+<div class="bar s"></div>
+</div>
+<dl class="facts">
+<div><dt>30 / 30</dt><dd>Correctness checks passed by both implementations.</dd></div>
+<div><dt>100,000</dt><dd>Synthetic calls per batch, matched to 100,000 expected decisions.</dd></div>
+<div><dt>Ajv</dt><dd>The applied skill supplied an Ajv validator as a reusable local resource.</dd></div>
+</dl>
+<p class="caveat">These figures describe this one task and local benchmark, from a single GPT-6.2-Sol pair, run in the same browser. They are not a general speed claim. Raw times are in assets/benchmark.json.</p>
+</div>
+</section>
+
+<section id="how">
+<div class="wrap">
+<h2>What a replay gives your reader.</h2>
+<div class="steps">
+<div><h3>Matched starts</h3><p>Same model, starting files and prompt on both sides. Only the skill differs.</p></div>
+<div><h3>Recorded action</h3><p>Visitors watch each run happen instead of reading a summary.</p></div>
+<div><h3>Verified result</h3><p>The outcome is checked independently, so the comparison rests on more than the story.</p></div>
+</div>
+</div>
+</section>
+
+<footer><div class="wrap">Skill Replay. Figures from one local experiment; see the evidence section for context.</div></footer>
+</body>
+</html>
