@@ -53,3 +53,7 @@ npm run before-after -- --before ./before --after ./after --out out/review
 바로 실행할 예시가 필요하면 `npm run demo`로 [CSV 다운로드 비교](launch/csv-demo.mp4)를 실행하세요. 성공 문구가 같아도 실제 파일의 내용이 다를 수 있습니다. 모델 생성 없이 실행하는 테스트 예제입니다.
 
 [명령과 예시](README.md#replay-your-own-work) · [사용 시 주의 사항](SECURITY.md) · [기여 방법](CONTRIBUTING.md) · [MIT 라이선스](LICENSE)
+
+## 반응 확인하기
+
+[GitHub 활동 보고서](https://github.com/InnoSquadCorp/skill-replay/actions/workflows/monitor.yml)에서 스타, 포크, 댓글 수의 변화를 확인하세요. 저장소 유입 통계를 읽을 수 있는 계정으로 `npm run monitor`를 실행하면 최근 14일 방문·복제·유입 출처가 로컬 `out/monitor/latest.md`에 저장됩니다. 체험 사이트의 방문 기록은 수집하지 않습니다. [집계 기준](MONITORING.md)

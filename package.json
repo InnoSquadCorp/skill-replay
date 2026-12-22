@@ -17,6 +17,7 @@
     "before-after": "node src/before-after.mjs",
     "test": "node --test",
     "start": "node src/preview.mjs",
+    "monitor": "node scripts/monitor.mjs",
     "measure": "node experiments/design-10/measure.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "comparisons": "node scripts/comparisons.mjs",
