@@ -1,0 +1,1 @@
+Work only in this workspace. Use the supplied flow.json and write the requested local browser app. If .agents/skills/workflow-diagram/SKILL.md is present here, read it and apply its guidance. Use the same task and available project tools for either workspace.

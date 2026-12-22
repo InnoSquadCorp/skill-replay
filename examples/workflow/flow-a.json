@@ -1,0 +1,31 @@
+{
+  "title": "Trace an AI agent’s approval",
+  "summary": "A support assistant investigates a request. A human decides whether a prepared change can go through.",
+  "nodes": [
+    {"id":"request","name":"Customer asks to change their account email","role":"Customer","evidence":"Ticket 621 opened with a request to change the notification email."},
+    {"id":"read-policy","name":"Read the account verification policy","role":"Agent","evidence":"The published policy requires account verification before editing contact information."},
+    {"id":"verify","name":"Check the verified account reference","role":"Agent","evidence":"The supplied verification code matched the ticket’s account reference."},
+    {"id":"fetch","name":"Load the current notification address","role":"Agent","evidence":"The profile returned an existing address. It was read without making a change."},
+    {"id":"draft","name":"Prepare a preview of the proposed update","role":"Agent","evidence":"The draft described the old and new address and stayed in preview."},
+    {"id":"review","name":"Ask the operator to approve the exact update","role":"Human","evidence":"Approval request 42 contained the specific field and the proposed value."},
+    {"id":"apply","name":"Apply the approved change to the account","role":"Action","evidence":"The update was recorded in the training fixture only after approval 42."},
+    {"id":"confirm","name":"Confirm the stored value and close the ticket","role":"Agent","evidence":"A read-back confirmed the address after the approved write."},
+    {"id":"hold","name":"Discard the prepared update without editing the account","role":"Action","evidence":"The operator declined. The preview was discarded and no account value was edited."},
+    {"id":"handoff","name":"Leave the request open for manual follow-up","role":"Agent","evidence":"The ticket stayed open with a note to contact the customer privately."}
+  ],
+  "edges": [
+    {"id":"request-policy","from":"request","to":"read-policy","label":"Identify the required account checks"},
+    {"id":"policy-verify","from":"read-policy","to":"verify","label":"Apply the verified-account rule"},
+    {"id":"verify-fetch","from":"verify","to":"fetch","label":"Verification permits read-only access"},
+    {"id":"fetch-draft","from":"fetch","to":"draft","label":"Prepare a proposed change from the record"},
+    {"id":"draft-review","from":"draft","to":"review","label":"Present the exact change for a human decision"},
+    {"id":"review-apply","from":"review","to":"apply","label":"Approve this specific account update"},
+    {"id":"apply-confirm","from":"apply","to":"confirm","label":"Read back the stored address"},
+    {"id":"review-hold","from":"review","to":"hold","label":"Decline the requested account update"},
+    {"id":"hold-handoff","from":"hold","to":"handoff","label":"Record the decision for manual follow-up"}
+  ],
+  "routes": {
+    "approved":["request","read-policy","verify","fetch","draft","review","apply","confirm"],
+    "declined":["request","read-policy","verify","fetch","draft","review","hold","handoff"]
+  }
+}

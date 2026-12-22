@@ -1,0 +1,6 @@
+interface:
+  display_name: "Workflow Diagram"
+  short_description: "Build readable diagrams from AI workflow records"
+  default_prompt: "Use $workflow-diagram to create a responsive workflow diagram from this run record."
+policy:
+  allow_implicit_invocation: true

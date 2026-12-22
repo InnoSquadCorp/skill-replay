@@ -1,0 +1,13 @@
+Build an interactive workflow diagram in index.html from the supplied flow.json. The diagram teaches someone how this AI agent goes from a request to a human decision and to the recorded outcome. Use local HTML, CSS and JavaScript. Keep the supplied data intact.
+
+Show every step name and every labeled transition, including both outcomes of the approval. A connection may become a labeled from/to item on narrow screens. Preserve readable labels, with a rendered font of at least 14 CSS px for step and transition names. At desktop, 390 px and 320 px widths, keep those labels visible without clipping, overlap or horizontal scrolling. The page may scroll vertically.
+
+Let the reader choose Approve or Decline to trace that outcome. Highlight exactly the steps on the selected path and list their names in order. Let a reader click a step or use the keyboard to see the exact evidence text for that step.
+
+Expose the following hooks for a browser replay:
+- Each step has one element marked data-node="step-id" and a visible nested data-node-label element with its name. The step itself accepts a click and Enter. Add data-active="true" only to the steps on the selected path.
+- Each transition has one element marked data-edge="edge-id" and a visible nested data-edge-label with its label. It can sit next to a connector or in a readable from/to list.
+- Controls have data-route="approved" and data-route="declined". Mark the selected control with aria-pressed="true". Select Approve by default.
+- An ordered list marked data-active-route has one list item per step on the selected path. One visible data-evidence element shows the exact evidence text for the currently selected step.
+
+Use the data to drive both outcomes and the evidence. Write the result to this workspace.

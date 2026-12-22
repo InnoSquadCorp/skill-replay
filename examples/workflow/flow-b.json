@@ -1,0 +1,35 @@
+{
+  "title": "Follow a status update through an approval gate",
+  "summary": "An incident assistant reads evidence, drafts an update, and waits for the on-call lead to decide whether it can be published.",
+  "nodes": [
+    {"id":"alert","name":"Receive a report of intermittent uploads","role":"Request","evidence":"An issue reported intermittent upload failures in one region."},
+    {"id":"service","name":"Identify the affected service and region","role":"Agent","evidence":"The incident ticket named the upload service in the Dublin region."},
+    {"id":"metrics","name":"Read the recent failure-rate measurements","role":"Agent","evidence":"The simulation supplied a five-minute service measurement window."},
+    {"id":"review-logs","name":"Review only the approved diagnostic log excerpt","role":"Agent","evidence":"The run used the named excerpt and no customer records."},
+    {"id":"classify","name":"Separate confirmed facts from an open hypothesis","role":"Agent","evidence":"Upload failures were confirmed. The cause had not been established."},
+    {"id":"wording","name":"Draft plain-language wording for the public page","role":"Agent","evidence":"The draft described what customers might see and deferred a cause claim."},
+    {"id":"check","name":"Check the draft against the approved measurements","role":"Agent","evidence":"Every stated measurement appeared in the incident evidence."},
+    {"id":"decision","name":"Show the exact draft to the on-call lead","role":"Human","evidence":"The on-call lead saw the proposed public text before any publication."},
+    {"id":"publish","name":"Record publication of the accepted status update","role":"Action","evidence":"The training record committed the draft only after the lead approved it."},
+    {"id":"confirm","name":"Confirm the published revision and its timestamp","role":"Agent","evidence":"The recorded status page showed the approved revision number."},
+    {"id":"keep","name":"Keep the draft private and preserve the draft revision","role":"Action","evidence":"The lead declined the draft. The public status page stayed unchanged."},
+    {"id":"notify","name":"Return the draft to the incident owner for review","role":"Agent","evidence":"The incident owner received an internal review request in the simulation."}
+  ],
+  "edges": [
+    {"id":"alert-service","from":"alert","to":"service","label":"Identify the exact service before investigating"},
+    {"id":"service-metrics","from":"service","to":"metrics","label":"Read metrics for the affected region only"},
+    {"id":"metrics-logs","from":"metrics","to":"review-logs","label":"Compare the measurement window with the log"},
+    {"id":"logs-classify","from":"review-logs","to":"classify","label":"Classify observations by confidence"},
+    {"id":"classify-wording","from":"classify","to":"wording","label":"Use confirmed facts in the public wording"},
+    {"id":"wording-check","from":"wording","to":"check","label":"Check the wording against the available evidence"},
+    {"id":"check-decision","from":"check","to":"decision","label":"Send the proposed wording to the human reviewer"},
+    {"id":"decision-publish","from":"decision","to":"publish","label":"Approve this revision for publication"},
+    {"id":"publish-confirm","from":"publish","to":"confirm","label":"Read the revision from the recorded status page"},
+    {"id":"decision-keep","from":"decision","to":"keep","label":"Decline publication of the displayed draft"},
+    {"id":"keep-notify","from":"keep","to":"notify","label":"Send the private draft back for revision"}
+  ],
+  "routes": {
+    "approved":["alert","service","metrics","review-logs","classify","wording","check","decision","publish","confirm"],
+    "declined":["alert","service","metrics","review-logs","classify","wording","check","decision","keep","notify"]
+  }
+}

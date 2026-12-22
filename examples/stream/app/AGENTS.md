@@ -1,0 +1,1 @@
+Use the supplied files in this workspace. If .agents/skills/agent-stream-replay/SKILL.md is present, read it before implementing the decoder. Work only in this workspace. Leave the shared UI and input fixture intact.

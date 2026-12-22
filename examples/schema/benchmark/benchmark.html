@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit 100,000 tool calls</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf0e6; color: #1b3025; font: 17px/1.4 system-ui, sans-serif; }
+main { padding: 25px 34px; max-width: 860px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; color: #486555; font-size: 14px; border-bottom: 1px solid #b7cbbc; padding-bottom: 12px; }
+header strong { color: #20513a; text-transform: uppercase; letter-spacing: .12em; }
+h1 { font-size: 48px; letter-spacing: -.06em; line-height: 1.04; margin: 17px 0 8px; }
+p { margin: 0 0 12px; color: #466353; }
+button { border: 0; border-radius: 7px; background: #23533b; color: white; font: inherit; font-weight: 740; padding: 10px 16px; cursor: pointer; }
+button:disabled { background: #5f7d69; cursor: wait; }
+.result { margin: 15px 0 0; padding: 17px 20px; background: #172e23; border-radius: 9px; color: #eef5e8; min-height: 156px; }
+.result-title { color: #bdd8c1; font-size: 15px; }
+output { display: block; font-weight: 790; font-size: clamp(38px, 7.3vw, 66px); line-height: 1.12; margin: 5px 0 10px; color: #daf99a; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+#counts { color: #e0eedf; font-size: 15px; margin: 0; }
+#quality { font-weight: 700; color: #234e35; margin: 11px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <header><strong>Tool Call Inspector</strong><span>Local browser benchmark</span></header>
+  <h1>Audit 100,000 tool calls</h1>
+  <p>One synthetic batch of nested approval plans.</p>
+  <button type="button" data-testid="audit">Validate batch</button>
+  <section class="result" aria-label="Validation result">
+    <div class="result-title">Browser workload time</div>
+    <output id="elapsed">Ready</output>
+    <p id="counts">Awaiting batch validation</p>
+  </section>
+  <p id="quality" role="status"></p>
+</main>
+<script type="module" src="benchmark.mjs"></script>
+</body>
+</html>

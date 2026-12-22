@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+  --paper: #f1f0e8; --ink: #12292d; --muted: #49626a;
+  --line: #aac1bc; --surface: #ffffff; --active: #c8f1d4; --focus: #11665d;
+  font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { color: inherit; font: inherit; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.workflow-shell { width: min(100% - 2rem, 70rem); margin-inline: auto; padding: 2rem 0; }
+.workflow-header { display: grid; gap: .7rem; margin-bottom: 1.2rem; }
+.workflow-header h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.03; letter-spacing: -.05em; margin: 0; }
+.workflow-header p { margin: 0; max-width: 57ch; color: var(--muted); }
+.workflow-controls { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 1rem; }
+.workflow-controls button { border: 1px solid var(--focus); border-radius: .45rem; padding: .6rem .95rem; background: white; cursor: pointer; }
+.workflow-controls button[aria-pressed=true] { background: var(--ink); color: white; }
+.workflow-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.workflow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .7rem; }
+.workflow-step, .workflow-connection, .workflow-evidence { min-width: 0; overflow-wrap: anywhere; }
+.workflow-step { display: grid; gap: .3rem; width: 100%; text-align: left; padding: .75rem .85rem; background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; cursor: pointer; }
+.workflow-step[data-active=true] { border-color: var(--focus); background: var(--active); }
+.workflow-step [data-node-label], .workflow-connection [data-edge-label] { font-size: 1rem; line-height: 1.45; }
+.workflow-step small, .workflow-connection small { color: var(--muted); }
+.workflow-connection { border-inline-start: 2px solid var(--line); padding: .28rem .65rem; margin-block: .45rem; }
+.workflow-evidence { background: var(--ink); color: white; border-radius: .55rem; padding: 1rem 1.2rem; }
+@media (max-width: 560px) {
+  .workflow-shell { width: calc(100% - 1.3rem); }
+  .workflow-outcomes, .workflow-steps { grid-template-columns: minmax(0, 1fr); }
+}

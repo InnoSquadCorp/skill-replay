@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One click, two recordings</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101e1b; color: #eef6ee; font: 20px/1.4 system-ui, sans-serif; }
+  #film { width: 1280px; height: 720px; position: relative; background: linear-gradient(125deg, #213a32, #111e1b 68%); overflow: hidden; }
+  header { position: absolute; top: 44px; left: 56px; }
+  .prefix { font-size: 16px; font-weight: 750; color: #b5e4c0; letter-spacing: .15em; text-transform: uppercase; }
+  h1 { font-size: 52px; line-height: 1.05; margin: 12px 0; letter-spacing: -.065em; }
+  .intro { margin: 0; color: #d1e1d5; }
+  .screen-label { position: absolute; top: 184px; font-weight: 650; }
+  .screen-label.left { left: 56px; }
+  .screen-label.right { left: 680px; }
+  .screen { position: absolute; top: 224px; width: 544px; height: 340px; background: #334840; border-radius: 8px; }
+  .screen.left { left: 56px; }
+  .screen.right { left: 680px; }
+  #proof { position: absolute; top: 595px; left: 56px; width: 1168px; height: 58px; border-radius: 8px; background: #c7f376; color: #243519; display: flex; align-items: center; padding-inline: 20px; font-weight: 760; }
+  footer { position: absolute; left: 56px; bottom: 18px; font-size: 15px; color: #b9cfc1; }
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="sync" data-width="1280" data-height="720" data-duration="6" data-fps="30" data-no-timeline>
+  <header><div class="prefix">Browser replay</div><h1>One click, two recordings</h1><p class="intro">Align the visible export confirmation on both sides.</p></header>
+  <div class="screen-label left">Capture A</div>
+  <div class="screen-label right">Capture B</div>
+  <video id="left" class="clip screen left" src="media/left.mp4" data-start="0.4" data-duration="5.6" data-track-index="1" muted playsinline></video>
+  <video id="right" class="clip screen right" src="media/right.mp4" data-start="0.4" data-duration="5.6" data-track-index="2" muted playsinline></video>
+  <div id="proof" class="clip" data-start="4.0" data-duration="2.0" data-track-index="3">Export confirmations aligned · target 1.90 s</div>
+  <footer>Matched by the confirmation in the browser recording.</footer>
+</main>
+</body>
+</html>

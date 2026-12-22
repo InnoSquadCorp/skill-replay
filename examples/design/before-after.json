@@ -1,0 +1,10 @@
+{
+  "title": "One brief. Two launch pages.",
+  "beforeLabel": "Hallmark",
+  "afterLabel": "Impeccable",
+  "context": "Both pages came from independent runs with GPT-6.2-Sol, the same prompt and the same starting files. Before and After set the viewing order.",
+  "action": "[data-testid=\"watch\"]",
+  "section": "#demo",
+  "sectionLabel": "Replay section",
+  "expectHash": "#demo"
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Replay · Design comparison</title>
+  <script src="gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #17151d; font: 400 28px/1.3 Inter, Arial, sans-serif; }
+    #design-film { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+    .cover { visibility: visible; }
+    .dark { background: #19171f; color: #f8f5fd; }
+    .dark::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: radial-gradient(ellipse at 79% 30%, #343044 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .masthead {
+      position: absolute;
+      inset: 0 76px auto;
+      height: 97px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #a69ab955;
+      font-size: 23px;
+    }
+    .masthead strong { font-size: 23px; letter-spacing: .12em; text-transform: uppercase; }
+    .masthead span { opacity: .82; }
+    h1, h2, p, figure { margin: 0; }
+    .cover-copy { position: absolute; left: 76px; top: 353px; }
+    .cover h1 {
+      font-size: 108px;
+      line-height: .99;
+      font-weight: 700;
+      letter-spacing: -.078em;
+    }
+    .cover h1 em { display: block; color: #ccbef7; font-style: normal; }
+    .cover p { margin-top: 35px; color: #d5cedf; font-size: 30px; }
+    .thumbs, .mobile-grid {
+      position: absolute;
+      display: grid;
+      grid-template-columns: repeat(var(--arm-count), minmax(0, 1fr));
+    }
+    .thumbs {
+      right: 76px;
+      top: 164px;
+      width: min(994px, calc(var(--arm-count) * 360px + (var(--arm-count) - 1) * 26px));
+      gap: 26px;
+      align-items: start;
+    }
+    .thumbs figure { margin-top: calc((var(--arm-count) - 1 - var(--arm)) * 68px); }
+    .thumbs img, .mobile-grid img {
+      display: block;
+      width: 100%;
+      border: 1px solid #9186a3;
+    }
+    .thumbs img { box-shadow: 0 12px 29px #0b09164d; }
+    figcaption { margin-bottom: 11px; font-size: 24px; font-weight: 700; letter-spacing: -.025em; }
+    .desktop {
+      --paper: #f2f2ee;
+      --ink: #221a2c;
+      --edge: #d5cfdc;
+      --accent: #53816a;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .desktop[data-arm="1"] { --paper: #e9e0f6; --ink: #241632; --edge: #bcacd2; --accent: #587623; }
+    .desktop[data-arm="2"] { --paper: #e9e6f4; --ink: #211936; --edge: #bbb1cf; --accent: #aa432d; }
+    .desktop .masthead { border-color: var(--edge); }
+    .desktop-copy {
+      position: absolute;
+      top: 368px;
+      left: 76px;
+      width: 383px;
+    }
+    .desktop-copy::before {
+      display: block;
+      content: "";
+      width: 64px;
+      height: 4px;
+      margin-bottom: 27px;
+      background: var(--accent);
+    }
+    .desktop h2 {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.07em;
+      overflow-wrap: anywhere;
+    }
+    .desktop p { max-width: 352px; margin-top: 20px; font-size: 35px; line-height: 1.17; letter-spacing: -.04em; }
+    .desktop-frame {
+      position: absolute;
+      top: 159px;
+      right: 76px;
+      width: 1344px;
+      height: 840px;
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      background: var(--paper);
+      box-shadow: 0 14px 38px #21193624;
+    }
+    .desktop-frame img { display: block; width: 100%; height: 100%; transform-origin: 50% 0; }
+    .mobile-copy { position: absolute; left: 76px; top: 382px; }
+    .mobile-copy h2 {
+      font-size: 78px;
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.077em;
+    }
+    .mobile-copy p { margin-top: 28px; color: #d5cedf; font-size: 28px; }
+    .mobile-grid {
+      right: 76px;
+      width: calc(var(--arm-count) * 390px + (var(--arm-count) - 1) * 37px);
+      top: 131px;
+      gap: 37px;
+    }
+    .mobile-grid figure { width: 390px; }
+  </style>
+</head>
+<body>
+  <main id="design-film" style="--arm-count: {{armCount}}"
+        data-composition-id="design-film" data-width="1920" data-height="1080" data-duration="{{duration}}" data-fps="30">
+    <section class="scene cover dark">
+      <header class="masthead"><strong>Skill Replay</strong><span>{{model}}</span></header>
+      <div class="cover-copy">
+        <h1>One prompt.<em>{{countWord}} designs.</em></h1>
+        <p>Same model and starting files.</p>
+      </div>
+      <div class="thumbs">{{phones}}</div>
+    </section>
+    {{desktopScenes}}
+    <section class="scene mobile dark">
+      <header class="masthead"><strong>Skill Replay</strong><span>{{model}}</span></header>
+      <div class="mobile-copy">
+        <h2>Which would<br>you ship?</h2>
+        <p>390 px mobile viewport</p>
+      </div>
+      <div class="mobile-grid">{{phones}}</div>
+    </section>
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    const scenes = [...document.querySelectorAll('.scene')];
+    const desktopDuration = {{desktopDuration}};
+
+    timeline.fromTo('.thumbs figure', { y: 40 }, {
+      y: 0, duration: 0.68, stagger: 0.07, ease: 'power3.out',
+    }, 0);
+
+    scenes.slice(1).forEach((scene, index) => {
+      const start = {{coverDuration}} + index * desktopDuration;
+      const wipeDuration = index === 0 || scene.classList.contains('mobile') ? 0.28 : 0.18;
+      timeline.set(scene, { autoAlpha: 1, zIndex: index + 1 }, start);
+      timeline.fromTo(scene, { clipPath: 'inset(0 0 0 100%)' }, {
+        clipPath: 'inset(0 0 0 0%)', duration: wipeDuration, ease: 'power3.inOut',
+      }, start);
+      timeline.set(scenes[index], { autoAlpha: 0 }, start + wipeDuration);
+      const image = scene.querySelector('.desktop-frame img');
+      if (image) {
+        timeline.fromTo(image, { scale: 1 }, {
+          scale: 1.065, duration: desktopDuration, ease: 'sine.inOut',
+        }, start);
+      }
+    });
+
+    timeline.set({}, {}, {{duration}});
+    window.__timelines ??= {};
+    window.__timelines['design-film'] = timeline;
+  </script>
+</body>
+</html>

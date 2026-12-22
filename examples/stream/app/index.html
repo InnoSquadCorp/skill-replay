@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stream Inspector</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <main>
+    <header>
+      <span class="brand">Stream Inspector</span>
+      <div class="connection" id="state">Ready</div>
+    </header>
+    <h1>What did the AI stream?</h1>
+    <p class="lead">Replay recorded bytes and inspect the messages emitted at each packet.</p>
+    <div class="controls">
+      <button type="button" data-testid="play">Replay packets</button>
+      <output id="progress" aria-live="polite">0 / 10 packets</output>
+    </div>
+    <section class="trace" aria-label="Decoded stream">
+      <div class="bar"><strong>Decoded response</strong><span id="count">0 events</span></div>
+      <div id="events" class="events"></div>
+      <p id="retry" class="retry">Reconnect delay unset</p>
+    </section>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

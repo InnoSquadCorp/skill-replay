@@ -1,0 +1,29 @@
+{
+  "title": "Did Export CSV actually export?",
+  "prompt": "Fix Export CSV so the displayed order report can be downloaded as orders.csv. Preserve the existing layout and confirmation message. Use a portable CSV format.",
+  "selector": "[data-testid='export-csv']",
+  "entry": "index.html",
+  "filename": "orders.csv",
+  "rows": [
+    [
+      "Order",
+      "Customer",
+      "Amount"
+    ],
+    [
+      "ORD-104",
+      "Paper, Inc.",
+      "48.50"
+    ],
+    [
+      "ORD-105",
+      "Studio \"North\"",
+      "23.00"
+    ],
+    [
+      "ORD-106",
+      "Lumière",
+      "104.20"
+    ]
+  ]
+}

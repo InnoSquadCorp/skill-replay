@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{title}} · Skill Replay</title>
+  <script src="gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1a171e; color: #faf5ee; font: 400 28px/1.23 Inter, Arial, sans-serif; }
+    #before-after { position: relative; width: 1920px; height: 1080px; overflow: hidden; --accent: #ffab89; --muted: #c6bfce; --line: #514959; }
+    .scene { position: absolute; inset: 0; background: #1a171e; }
+    .scene.mobile { visibility: hidden; background: #211c27; }
+    header { position: absolute; inset: 0 72px auto; height: 87px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    header strong { font-size: 28px; letter-spacing: -.045em; }
+    header .title { max-width: 940px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 24px; color: var(--muted); }
+    header .viewport { font-size: 24px; color: var(--muted); }
+    figure, h2, h3, p { margin: 0; }
+    figcaption { margin-bottom: 12px; color: #e7e0e9; font-size: 26px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.03em; }
+    .desktop-figure { position: absolute; left: 72px; top: 121px; width: 1280px; }
+    .desktop-figure figcaption { display: flex; justify-content: space-between; gap: 20px; }
+    .desktop-figure figcaption span { overflow: hidden; text-overflow: ellipsis; }
+    .after-label { color: var(--accent); }
+    .screen { position: relative; width: 1280px; height: 800px; overflow: hidden; outline: 1px solid #797080; }
+    .screen img { position: absolute; inset: 0; display: block; width: 1280px; height: 800px; }
+    #desktop-after { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); }
+    #action-outline { position: absolute; opacity: 0; outline: 3px solid #fff2d2; outline-offset: 7px; border-radius: 4px; box-shadow: 0 0 0 8px #3e283d99; }
+    #wipe-marker { position: absolute; inset: 0 -2px 0 auto; width: 4px; background: var(--accent); opacity: 0; box-shadow: 0 0 22px #ffab8999; }
+    #wipe-marker span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 58px; height: 58px; background: var(--accent); color: #201923; border-radius: 50%; font: 700 31px/1 Inter, Arial, sans-serif; }
+    .changes { position: absolute; left: 1400px; right: 72px; top: 198px; }
+    .changes h2 { font-size: 65px; font-weight: 700; line-height: .98; letter-spacing: -.07em; margin: 0 0 36px; }
+    .delta { border-top: 1px solid var(--line); padding: 18px 0 24px; }
+    .delta h3 { font-size: 22px; color: var(--muted); font-weight: 700; }
+    .delta-values { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 28px; line-height: 1.12; letter-spacing: -.035em; }
+    .delta-values > span:first-child, .delta-values strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+    .delta-values strong { color: #ffdacb; }
+    .delta-values .arrow { color: var(--accent); font-size: 27px; }
+    .sample { display: block; height: 36px; width: 64px; border: 1px solid #a89ba9; background: var(--swatch); border-radius: 5px; }
+    .no-delta { color: var(--muted); font-size: 28px; }
+    .phone-pair { position: absolute; display: flex; gap: 34px; left: 72px; top: 114px; }
+    .phone-pair figure { width: 390px; }
+    .phone-pair img { display: block; width: 390px; height: 844px; outline: 1px solid #797080; }
+    .mobile .changes { left: 978px; top: 285px; }
+    .mobile .changes h2 { font-size: 90px; }
+    .mobile .delta-values { grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1fr); gap: 20px; font-size: 56px; }
+    .mobile .delta-values .arrow { font-size: 48px; }
+    .invariants { margin-top: 26px; color: var(--muted); font-size: 26px; }
+  </style>
+</head>
+<body>
+  <main id="before-after" data-composition-id="before-after" data-width="1920" data-height="1080" data-duration="12" data-fps="30">
+    <section class="scene desktop">
+      <header><strong>Skill Replay</strong><span class="title">{{title}}</span><span class="viewport">Desktop · 1280 × 800</span></header>
+      <figure class="desktop-figure">
+        <figcaption><span>{{beforeLabel}}</span><span class="after-label">{{afterLabel}}</span></figcaption>
+        <div class="screen">
+          <img src="{{beforeDesktop}}" alt="">
+          <div id="desktop-after"><img src="{{afterDesktop}}" alt="">{{actionOutline}}</div>
+          <div id="wipe-marker" aria-hidden="true"><span>↔</span></div>
+        </div>
+      </figure>
+      <aside class="changes">
+        <h2>What<br>changed</h2>
+        {{desktopChanges}}
+      </aside>
+    </section>
+    <section class="scene mobile">
+      <header><strong>Skill Replay</strong><span class="title">{{title}}</span><span class="viewport">Mobile · 390 × 844</span></header>
+      <div class="phone-pair">
+        <figure><figcaption>{{beforeLabel}}</figcaption><img src="{{beforeMobile}}" alt=""></figure>
+        <figure><figcaption class="after-label">{{afterLabel}}</figcaption><img src="{{afterMobile}}" alt=""></figure>
+      </div>
+      <aside class="changes">
+        <h2>At 390 px</h2>
+        {{mobileChanges}}
+        {{mobileInvariants}}
+      </aside>
+    </section>
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    const wipe = 1.03;
+    const timing = { duration: 1.53, ease: 'power2.inOut' };
+    timeline.fromTo('#desktop-after', { clipPath: 'inset(0 0 0 100%)' },
+      { clipPath: 'inset(0 0 0 0%)', ...timing }, wipe);
+    timeline.fromTo('#wipe-marker', { x: 0 }, { x: -1280, ...timing }, wipe);
+    timeline.to('#wipe-marker', { opacity: 1, duration: 0.19 }, wipe + 0.15);
+    timeline.to('#wipe-marker', { opacity: 0, duration: 0.2 }, wipe + 1.17);
+    const outline = document.querySelector('#action-outline');
+    if (outline) {
+      timeline.to(outline, { opacity: 1, duration: 0.28 }, 2.85);
+      timeline.to(outline, { opacity: 0, duration: 0.28 }, 5.1);
+    }
+    timeline.set('.mobile', { autoAlpha: 1, zIndex: 1 }, 6.05);
+    timeline.fromTo('.phone-pair', { y: 20 }, { y: 0, duration: 0.55, ease: 'power3.out' }, 6.05);
+    timeline.set({}, {}, 12);
+    window.__timelines ??= {};
+    window.__timelines['before-after'] = timeline;
+  </script>
+</body>
+</html>

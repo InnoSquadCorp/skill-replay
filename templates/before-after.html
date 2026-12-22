@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · Skill Replay</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f8f4ed; --muted: #c3bfc9; --line: #48424e; --accent: #ffab89; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1a171e; color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+    main { width: min(100% - 36px, 1200px); margin: 0 auto; padding: 28px 0 80px; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    button, input { font: inherit; }
+    h1, h2, p, figure { margin: 0; }
+    .masthead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .masthead strong { letter-spacing: -.04em; font-size: 19px; }
+    .masthead nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; }
+    h1 { margin-top: 30px; font-size: clamp(38px, 6.5vw, 74px); font-weight: 720; letter-spacing: -.077em; line-height: 1; overflow-wrap: anywhere; }
+    h2 { font-size: clamp(28px, 4vw, 46px); letter-spacing: -.055em; line-height: 1.05; }
+    .context { margin-top: 14px; max-width: 73ch; color: var(--muted); }
+    .tools { margin: 34px 0 13px; }
+    .tools button { padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: none; cursor: pointer; }
+    .tools button[aria-pressed="true"] { background: var(--ink); color: #201c25; border-color: var(--ink); }
+    .compare { --reveal: 50%; }
+    .mobile { margin-inline: auto; max-width: 390px; }
+    figcaption { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 9px; font-weight: 650; }
+    figcaption span { overflow-wrap: anywhere; }
+    figcaption span:last-child { color: var(--accent); text-align: right; }
+    .stage { position: relative; overflow: hidden; border: 1px solid #645b6d; background: #282330; }
+    .stage img { display: block; width: 100%; }
+    .stage .after { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(100% - var(--reveal))); }
+    .divider { position: absolute; inset: 0 var(--reveal) 0 auto; width: 2px; background: var(--accent); pointer-events: none; }
+    .divider::after { content: "↔"; position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 32px; height: 32px; background: var(--accent); color: #201c25; border-radius: 50%; font-weight: 700; }
+    .adjust { display: flex; align-items: center; gap: 14px; margin: 12px 0 42px; color: var(--muted); }
+    .adjust input { flex: 1; min-width: 0; accent-color: var(--accent); cursor: ew-resize; }
+    .table { overflow: auto; margin: 15px 0 0; border-block: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 16px 13px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+    tbody tr:last-child > * { border-bottom: 0; }
+    thead { color: var(--muted); }
+    th[scope="row"] { width: 30%; font-weight: 640; }
+    .status { color: var(--muted); }
+    .status.changed { color: var(--accent); }
+    .sample { display: inline-block; width: 1em; height: 1em; vertical-align: -.13em; margin-right: .5em; background: var(--swatch); border: 1px solid #8d829b; border-radius: 3px; }
+    #film { margin-top: 42px; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; background: #151318; }
+    @media (max-width: 520px) {
+      main { width: calc(100% - 24px); }
+      .masthead { gap: 8px; }
+      .masthead nav { gap: 6px 12px; }
+      table { min-width: 540px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead"><strong>Skill Replay</strong><nav aria-label="Artifacts"><a href="#film">Watch the film</a><a href="evidence.json">Evidence JSON</a></nav></header>
+    <h1>{{title}}</h1>
+    {{context}}
+    <div class="tools" role="group" aria-label="Viewport">
+      <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <section class="compare" aria-label="Before-and-after comparison">
+      <figure data-viewport="desktop">
+        <figcaption><span>{{beforeLabel}}</span><span>{{afterLabel}}</span></figcaption>
+        <div class="stage">
+          <img src="{{beforeDesktop}}" alt="{{beforeLabel}} at 1280 × 800">
+          <img class="after" src="{{afterDesktop}}" alt="{{afterLabel}} at 1280 × 800">
+          <div class="divider" aria-hidden="true"></div>
+        </div>
+      </figure>
+      <figure class="mobile" data-viewport="mobile" hidden>
+        <figcaption><span>{{beforeLabel}}</span><span>{{afterLabel}}</span></figcaption>
+        <div class="stage">
+          <img src="{{beforeMobile}}" alt="{{beforeLabel}} at 390 × 844">
+          <img class="after" src="{{afterMobile}}" alt="{{afterLabel}} at 390 × 844">
+          <div class="divider" aria-hidden="true"></div>
+        </div>
+      </figure>
+      <div class="adjust"><label for="reveal">Reveal after</label><input type="range" id="reveal" min="0" max="100" value="50"></div>
+    </section>
+    <section aria-labelledby="checks">
+      <h2 id="checks">What changed</h2>
+      <div class="table" tabindex="0" role="region" aria-label="Before-and-after measurements">
+        <table>
+          <thead><tr><th scope="col">Check</th><th scope="col">{{beforeLabel}}</th><th scope="col">{{afterLabel}}</th><th scope="col">Result</th></tr></thead>
+          <tbody>{{checks}}</tbody>
+        </table>
+      </div>
+    </section>
+    <section id="film" aria-labelledby="film-title">
+      <h2 id="film-title">Before-and-after film</h2>
+      <video controls playsinline preload="metadata" src="before-after.mp4">
+        <a href="before-after.mp4">Download the MP4</a>
+      </video>
+    </section>
+  </main>
+  <script>
+    const options = [...document.querySelectorAll('[data-view]')];
+    const figures = [...document.querySelectorAll('[data-viewport]')];
+    const range = document.querySelector('#reveal');
+    range.addEventListener('input', () => {
+      document.querySelector('.compare').style.setProperty('--reveal', range.value + '%');
+    });
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        for (const button of options) button.setAttribute('aria-pressed', String(button === option));
+        for (const figure of figures) figure.hidden = figure.dataset.viewport !== option.dataset.view;
+      });
+    }
+  </script>
+</body>
+</html>

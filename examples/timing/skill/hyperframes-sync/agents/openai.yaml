@@ -1,0 +1,6 @@
+interface:
+  display_name: "HyperFrames Sync"
+  short_description: "Align events across paired HyperFrames clips"
+  default_prompt: "Use $hyperframes-sync to line up the recorded actions in this HyperFrames comparison."
+policy:
+  allow_implicit_invocation: true

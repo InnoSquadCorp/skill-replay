@@ -1,0 +1,21 @@
+{
+  "name": "skill-replay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn two browser outputs into a before-and-after video and a checklist of observed changes.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "skill-replay": "src/cli.mjs" },
+  "scripts": {
+    "setup:browser": "agent-browser install",
+    "demo": "node src/cli.mjs --demo",
+    "compare": "node src/cli.mjs",
+    "before-after": "node src/before-after.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "agent-browser": "0.45.0",
+    "csv-parse": "7.0.3",
+    "hyperframes": "0.9.98"
+  }
+}

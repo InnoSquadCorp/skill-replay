@@ -1,0 +1,6 @@
+interface:
+  display_name: "Skill Replay"
+  short_description: "Create a before-and-after video and change checklist"
+  default_prompt: "Use $skill-replay to compare these Before and After pages and show what changed in a video."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Schema Check"
+  short_description: "Validate agent tool calls against local schemas"
+  default_prompt: "Use $agent-schema-check to validate these recorded tool calls offline."
+policy:
+  allow_implicit_invocation: true

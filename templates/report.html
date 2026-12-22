@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · Skill Replay</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f2f4ef; color: #18271e; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(1180px, calc(100% - 44px)); margin: 0 auto; padding: 27px 0 58px; }
+    .top { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 37px; }
+    .wordmark { font-weight: 800; text-transform: uppercase; letter-spacing: .15em; color: #245237; font-size: 13px; }
+    .top nav { display: flex; flex-wrap: wrap; gap: 8px 17px; }
+    a { color: #234d33; font-weight: 650; text-underline-offset: 4px; }
+    .kind { display: inline-block; border-radius: 7px; color: #294939; background: #dfece0; padding: 4px 10px; font-size: 13px; font-weight: 650; }
+    h1 { font-size: clamp(36px, 6vw, 66px); letter-spacing: -.065em; line-height: 1.05; margin: 9px 0 24px; max-width: 900px; }
+    .design-gallery { margin: 0 0 20px; background: #e2e9e1; padding: 14px; border: 1px solid #c3d2c6; border-radius: 12px; }
+    .gallery-head, .gallery-grid figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+    .gallery-head { margin-bottom: 12px; }
+    .gallery-head button { min-height: 34px; min-width: 0; border: 1px solid #aac3b1; background: #eef3ed; }
+    .gallery-head button + button { margin-left: 5px; }
+    .gallery-head button[aria-pressed=true] { background: #234d33; color: white; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gallery-grid figure { margin: 0; padding: 10px; background: #f9faf7; border-radius: 9px; min-width: 0; }
+    .gallery-grid figcaption { margin-bottom: 7px; font-size: 14px; }
+    .gallery-grid img { margin-inline: auto; display: block; max-width: 100%; border: 1px solid #c9d7cd; border-radius: 5px; }
+    .preview-link { display: block; }
+    .three-variants main { width: min(1580px, calc(100% - 44px)); }
+    .three-variants .gallery-grid, .three-variants .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .design-gallery.mobile img { width: min(100%, 325px); }
+    .stage { background: #15241c; border-radius: 12px; padding: 15px; color: #f3f6ef; }
+    .panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 13px; }
+    .panel { min-width: 0; background: #1c3024; border: 1px solid #4a6252; border-radius: 9px; overflow: hidden; }
+    .panel header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; }
+    h2 { font-size: 19px; margin: 0; letter-spacing: -.02em; }
+    video { width: 100%; aspect-ratio: 8/5; display: block; object-fit: contain; background: #e9eee6; }
+    .badge { border-radius: 4px; font-size: 12px; font-weight: 760; text-transform: uppercase; padding: 4px 8px; }
+    .badge.pass { background: #d5f5aa; color: #203a1d; }
+    .badge.fail { background: #f2d6c3; color: #542d21; }
+    .observed { padding: 11px 14px 13px; }
+    .observed strong { display: block; margin-bottom: 7px; }
+    .small-link { color: #dbf1ce; }
+    .filenames { color: #b9ccbf; margin: 6px 0; font-size: 13px; overflow-wrap: anywhere; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; text-align: left; }
+    th, td { font-size: 13px; padding: 4px 7px; border-bottom: 1px solid #85978a66; overflow-wrap: anywhere; }
+    th { font-weight: 700; }
+    .transport { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; padding: 1px 2px 14px; }
+    button { background: #d3f5a9; border: 0; border-radius: 6px; color: #263722; min-width: 91px; min-height: 42px; font: inherit; font-weight: 740; padding: 0 12px; cursor: pointer; }
+    button.secondary { color: #e0ecdf; background: #2e4838; }
+    input[type=range] { flex: 1; min-width: 110px; accent-color: #d3f5a9; cursor: pointer; }
+    output { color: #cfdbcf; font: 13px ui-monospace, monospace; }
+    #message { color: #ffd8be; margin: 0; }
+    details { margin-top: 18px; border: 1px solid #c9d5c9; border-radius: 9px; padding: 12px 15px; }
+    .checks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .checks li { display: grid; grid-template-columns: 45px 1fr; align-items: start; gap: 9px; }
+    .checks li > span { min-width: 0; color: #d5f5aa; font-size: 12px; font-weight: 750; text-transform: uppercase; }
+    .checks li.fail > span { color: #f2d6c3; }
+    .checks strong { margin: 0; }
+    .checks small { color: #c8dbcb; overflow-wrap: anywhere; }
+    .prompt { white-space: pre-wrap; }
+    .all-checks { padding: 6px 8px; margin: 10px 0 0; border-color: #647f6f; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: 10px 0; }
+    :focus-visible { outline: 3px solid #6b9b74; outline-offset: 3px; }
+    @media (max-width: 670px) { main { width: calc(100% - 24px); padding-top: 18px; } .top { margin-bottom: 23px; } .panels, .three-variants .panels { grid-template-columns: 1fr; } }
+    @media (max-width: 670px) { .three-variants main { width: calc(100% - 24px); } .three-variants .gallery-grid { gap: 4px; } .three-variants .gallery-grid figure { padding: 4px; } .three-variants .gallery-grid figcaption { font-size: 12px; } }
+  </style>
+</head>
+<body class="{{layoutClass}}">
+<main>
+  <header class="top">
+    <span class="wordmark">Skill Replay</span>
+    <nav aria-label="Artifacts"><a href="skill-replay.mp4" download>Download MP4</a><a href="evidence.json">Evidence JSON</a></nav>
+  </header>
+  <span class="kind">{{badge}}</span>
+  <h1>{{title}}</h1>
+  {{gallery}}
+  <section class="stage" aria-label="Synchronized comparison">
+    <div class="transport">
+      <button id="play" type="button">Replay</button>
+      <button id="action" class="secondary" type="button">Jump to click</button>
+      <input id="seek" type="range" aria-label="Replay position in seconds" min="0" max="5" value="0" step="0.01">
+      <output id="clock" for="seek">0.00 / 5s</output>
+    </div>
+    <p id="message" role="status"></p>
+    <div class="panels">{{panels}}</div>
+  </section>
+  <details>
+    <summary>{{detailsTitle}}</summary>
+    <p class="prompt">{{prompt}}</p>
+    {{details}}
+  </details>
+</main>
+<script>
+const gallery = document.querySelector('.design-gallery');
+if (gallery) {
+  const buttons = [...gallery.querySelectorAll('[data-view]')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      gallery.classList.toggle('mobile', view === 'mobile');
+      for (const item of buttons) item.setAttribute('aria-pressed', String(button === item));
+      for (const shot of gallery.querySelectorAll('[data-design-preview]')) {
+        shot.src = shot.dataset[view];
+        shot.parentElement.href = shot.dataset[view];
+      }
+    });
+  }
+}
+const clips = Array.from(document.querySelectorAll('video'));
+const leader = clips[0];
+const playButton = document.querySelector('#play');
+const seek = document.querySelector('#seek');
+const clock = document.querySelector('#clock');
+const message = document.querySelector('#message');
+const limit = Number(seek.max);
+
+function goTo(seconds) {
+  for (const clip of clips) clip.currentTime = seconds;
+  seek.value = seconds;
+  clock.value = Number(seconds).toFixed(2) + ' / ' + limit + 's';
+}
+function stop() {
+  clips.forEach(clip => clip.pause());
+  playButton.textContent = 'Replay';
+}
+playButton.addEventListener('click', async () => {
+  if (!leader.paused) return stop();
+  if (leader.currentTime >= limit - .05) goTo(0);
+  message.textContent = '';
+  try {
+    await Promise.all(clips.map(clip => clip.play()));
+    playButton.textContent = 'Pause';
+  } catch {
+    stop();
+    message.textContent = 'The recordings could not be played. Open the MP4 to see the comparison.';
+  }
+});
+leader.addEventListener('timeupdate', () => {
+  const seconds = Math.min(leader.currentTime, limit);
+  if (!leader.paused) {
+    for (const follower of clips.slice(1)) {
+      if (Math.abs(follower.currentTime - seconds) > .16) follower.currentTime = seconds;
+    }
+  }
+  seek.value = seconds;
+  clock.value = seconds.toFixed(2) + ' / ' + limit + 's';
+});
+leader.addEventListener('ended', stop);
+seek.addEventListener('input', () => { stop(); goTo(Number(seek.value)); });
+document.querySelector('#action').addEventListener('click', () => { stop(); goTo(1); });
+</script>
+</body>
+</html>

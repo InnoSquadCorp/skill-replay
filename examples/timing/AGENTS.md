@@ -1,0 +1,1 @@
+Use only the input files in this workspace. If .agents/skills/hyperframes-sync/SKILL.md exists, read and apply it. The same task, layout, and source media are present in the two workspaces. A separate evaluator will render and check your output.

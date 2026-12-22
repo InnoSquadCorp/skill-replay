@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Stream Replay"
+  short_description: "Decode recorded AI streams one packet at a time"
+  default_prompt: "Use $agent-stream-replay to decode and replay this recorded SSE stream."
+policy:
+  allow_implicit_invocation: true
