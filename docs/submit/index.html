@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare your design with the plain prompt or ten recorded skills. Preview screenshots locally and nominate a public SKILL.md for the next experiment.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Compare your skill · Skill Replay</title>
+  <link rel="canonical" href="https://innosquadcorp.github.io/skill-replay/submit/">
+  <meta property="og:title" content="How does your skill compare?">
+  <meta property="og:image" content="https://innosquadcorp.github.io/skill-replay/preview.png">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="submit.css">
+  <script defer src="../results.js"></script>
+  <script defer src="brief.js"></script>
+  <script defer src="submit.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="23">Skill Replay</a>
+    <nav>
+      <a id="study" href="../compare/" data-ko="스킬 비교">Compare skills</a>
+      <button id="lang" lang="ko">KO</button>
+    </nav>
+  </header>
+  <main>
+    <h1 data-ko="내 스킬 비교하기">Compare your skill</h1>
+    <p class="intro" data-ko="같은 과제로 만든 화면을 비교하거나, 공개 스킬을 다음 실험에 제안하세요.">Compare a screenshot from the same brief or propose a skill for the next experiment.</p>
+    <div class="workspace">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="bar">
+          <h2 id="preview-title" data-ko="첫 화면">First screen</h2>
+          <div id="modes" role="group" aria-labelledby="preview-title">
+            <button type="button" data-mode="desktop" data-ko="데스크톱">Desktop</button>
+            <button type="button" data-mode="mobile" data-ko="모바일">Mobile</button>
+            <button type="button" data-mode="landscape" data-ko="가로">Landscape</button>
+          </div>
+        </div>
+        <div class="canvas" id="drop">
+          <div id="stage">
+            <img id="right" alt="">
+            <img id="left" alt="">
+            <div class="divider" aria-hidden="true"><span>↔</span></div>
+            <input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+          </div>
+        </div>
+        <div class="legend">
+          <button data-at="100"><b>A</b><span id="ref-name"></span></button>
+          <button data-at="50" data-ko="반반">Split</button>
+          <button data-at="0"><span id="sample-name"></span><b>B</b></button>
+        </div>
+        <div class="bar metadata">
+          <span id="resolution"></span>
+          <span data-ko="선을 드래그하거나 방향키로 움직이세요.">Drag the divider or use arrow keys.</span>
+        </div>
+      </section>
+      <div class="tools">
+        <section aria-labelledby="local">
+          <h2 id="local" data-ko="내 기기에서 비교">Compare locally</h2>
+          <label for="ref" data-ko="A · 비교할 디자인">A · Reference design</label>
+          <select id="ref"></select>
+          <div class="bar">
+            <label for="shot" data-ko="B · 내 화면">B · Your screenshot</label>
+            <button id="reset" hidden data-ko="예시로 복원">Reset example</button>
+          </div>
+          <input type="file" id="shot" class="file" accept="image/png,image/jpeg,image/webp" aria-describedby="size-hint">
+          <label class="upload" for="shot"><span aria-hidden="true">＋</span><span id="choose" data-ko="스크린샷 선택 또는 드롭">Choose or drop a screenshot</span></label>
+          <p id="size-hint" class="sub">PNG, JPG, WebP · 1280 × 800 / 390 × 844 / 667 × 375</p>
+          <p role="status" id="local-status"></p>
+          <p class="error" role="alert" id="local-error"></p>
+          <details>
+            <summary data-ko="아직 스크린샷이 없나요?">Need the original brief?</summary>
+            <p data-ko="내 SKILL.md를 선택하면 실험 지시문과 같은 과제에 스킬 원문을 넣어 텍스트 파일로 만듭니다. 본인이 신뢰하는 스킬만 사용하세요.">Choose your own trusted SKILL.md to include its text in a copy of the original instructions and brief.</p>
+            <input type="file" class="file" id="md" accept=".md,text/markdown">
+            <label for="md" class="upload" data-ko="SKILL.md 선택 → 과제 저장">Choose SKILL.md → Save prompt</label>
+            <p class="error" id="md-error" role="alert"></p>
+            <p role="status" id="md-status"></p>
+            <p data-ko="저장한 내용을 코딩 도구에서 검토한 뒤 자료 폴더 옆에 index.html을 생성하세요. 브라우저에서 첫 화면을 위 크기 중 하나로 캡처하세요.">Review the prompt before giving it to your coding tool. Save index.html beside the assets folder. Capture the first viewport at one of the sizes above.</p>
+            <a href="https://github.com/InnoSquadCorp/skill-replay/tree/v1.0.0/experiments/design-10/outputs/assets" target="_blank" rel="noopener noreferrer" data-ko="영상·포스터·측정 자료 ↗">Video, poster and data ↗</a>
+          </details>
+        </section>
+        <section class="request" aria-labelledby="public">
+          <h2 id="public" data-ko="다음 실험에 스킬 제안">Submit a skill</h2>
+          <p data-ko="스크린샷 없이도 신청할 수 있어요. 공개 GitHub 링크와 비교 대상 A만 초안에 담깁니다.">No screenshot needed. Only the public GitHub link and reference A go into the draft.</p>
+          <label for="url" data-ko="공개 SKILL.md 링크">Public SKILL.md link</label>
+          <input type="url" autocomplete="off" spellcheck="false" id="url" maxlength="520" placeholder="https://github.com/…/blob/main/SKILL.md" aria-describedby="url-error">
+          <p id="url-error" class="error" role="alert"></p>
+          <a class="cta" id="issue" target="_blank" rel="noopener noreferrer" aria-disabled="true" data-ko="GitHub에서 초안 확인 ↗">Review on GitHub ↗</a>
+          <p class="sub" data-ko="GitHub에서 이슈를 제출하면 공개됩니다. 관리자가 먼저 검토하며, 자동 실행하지 않습니다.">Posting the issue on GitHub makes it public. Maintainers review each request before any run.</p>
+          <a class="queue" href="https://github.com/InnoSquadCorp/skill-replay/issues?q=is%3Aissue%20in%3Atitle%20%22Skill%20request%22" data-ko="제안 목록 보기 ↗">See submitted skills ↗</a>
+        </section>
+      </div>
+    </div>
+    <noscript>Enable JavaScript for the interactive comparison or <a href="https://github.com/InnoSquadCorp/skill-replay/issues/new?template=skill.md">submit a skill directly on GitHub</a>.</noscript>
+  </main>
+  <footer><span data-ko="선택한 파일은 이 기기에서만 처리합니다.">Selected files stay on this device.</span><a href="../" data-ko="블라인드 테스트 →">Play the blind test →</a></footer>
+</body>
+</html>

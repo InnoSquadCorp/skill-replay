@@ -24,6 +24,7 @@
     "standalone": "node scripts/standalone.mjs",
     "trailer": "node launch/render.mjs",
     "check:demo": "node scripts/check-demo.mjs",
+    "check:submit": "node scripts/check-submit.mjs",
     "sample": "node src/bin.mjs sample"
   },
   "dependencies": {

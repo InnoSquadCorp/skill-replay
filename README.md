@@ -30,6 +30,12 @@ On the first run, npm may ask to install `skill-replay`. The command saves the P
 
 Use `npx skill-replay --no-open` to save the report without launching a browser. The sample needs no model key, browser installation or FFmpeg. For new recordings see [Replay your own work](#replay-your-own-work).
 
+## Compare your skill
+
+[Open the comparison](https://innosquadcorp.github.io/skill-replay/submit/?lang=en) and choose a reference from the eleven recorded designs. Drop a first-screen screenshot onto the slider. You can also select your own `SKILL.md` to download the original brief with your skill included. Both files stay in your browser.
+
+To propose a skill for a future run, paste a **public GitHub file link** and review the issue on GitHub. No screenshot is required. [Review process](https://github.com/InnoSquadCorp/skill-replay/blob/main/CONTRIBUTING.md#skill-requests) · [Submitted skills](https://github.com/InnoSquadCorp/skill-replay/issues?q=is%3Aissue%20in%3Atitle%20%22Skill%20request%22)
+
 ## Design skill experiment
 
 **Can you spot the page made without a design skill?**

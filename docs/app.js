@@ -154,7 +154,9 @@
         'Skill Replay에서 제가 고른 디자인은 {name}입니다. 같은 과제로 만든 11개 디자인 중 어떤 걸 출시하시겠어요?',
     },
   };
-  let lang = navigator.language.startsWith('ko') ? 'ko' : 'en';
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  let lang = ['ko', 'en'].includes(requestedLanguage) ? requestedLanguage :
+    (navigator.language.startsWith('ko') ? 'ko' : 'en');
   let t = words[lang];
   // Share the draw only. Picks are never put into a URL.
   const draw = /^#[0-9a]{11}$/.test(location.hash)
@@ -503,6 +505,8 @@
     $('#compare span').textContent = t.compareSkills;
     $('#compare').ariaLabel = t.compareSkills;
     $('#compare').title = t.compareSkills;
+    $('#submit-skill').href = (location.protocol === 'file:' ? site : '') + 'submit/?lang=' + lang;
+    $('#submit-skill span:last-child').textContent = lang === 'ko' ? '내 스킬 비교·제안하기' : 'Compare your skill';
     $('#pr-demo').href = (location.protocol === 'file:' ? site : '') + 'pr/?lang=' + lang;
     $('#pr-demo span:last-of-type').textContent = lang === 'ko' ? '실제 PR 전후 비교하기' : 'Compare a real pull request';
     $('#lang').textContent = lang === 'ko' ? 'EN' : 'KO';

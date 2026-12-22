@@ -16,6 +16,12 @@ npx skill-replay
 
 브라우저를 열지 않고 저장만 하려면 `npx skill-replay --no-open`을 실행하세요. 이 예시는 모델 API 키 없이 실행할 수 있고, 브라우저나 FFmpeg를 따로 설치할 필요도 없습니다.
 
+## 내 스킬 비교·제안하기
+
+[비교 페이지](https://innosquadcorp.github.io/skill-replay/submit/?lang=ko)에서 기존 디자인 11개 중 하나를 고르고 첫 화면 스크린샷을 올려 구분선을 움직여 보세요. 내 `SKILL.md`를 선택하면 원래 실험 과제에 스킬 원문을 넣은 파일도 받을 수 있습니다. 선택한 두 파일은 브라우저에서만 처리합니다.
+
+다음 실험에 스킬을 제안하려면 **공개 GitHub 파일 링크**를 넣고 GitHub에서 초안을 확인한 뒤 이슈를 제출하세요. 스크린샷은 필요 없습니다. [검토 절차](CONTRIBUTING.md#skill-requests) · [제안 목록](https://github.com/InnoSquadCorp/skill-replay/issues?q=is%3Aissue%20in%3Atitle%20%22Skill%20request%22)
+
 ## 디자인 스킬 실험
 
 **이 중 하나는 디자인 스킬 없이 만들었습니다. 구별할 수 있을까요?**
