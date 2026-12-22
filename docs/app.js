@@ -503,6 +503,8 @@
     $('#compare span').textContent = t.compareSkills;
     $('#compare').ariaLabel = t.compareSkills;
     $('#compare').title = t.compareSkills;
+    $('#pr-demo').href = (location.protocol === 'file:' ? site : '') + 'pr/?lang=' + lang;
+    $('#pr-demo span:last-of-type').textContent = lang === 'ko' ? '실제 PR 전후 비교하기' : 'Compare a real pull request';
     $('#lang').textContent = lang === 'ko' ? 'EN' : 'KO';
     $('#lang').lang = lang === 'ko' ? 'en' : 'ko';
     $('#close').ariaLabel = t.close;

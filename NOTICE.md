@@ -1,5 +1,7 @@
 # Sources and credits
 
+The public PR demo uses four unmodified screenshots, the original MP4 and measurements from [the comparison of Skill Replay PR #1](https://github.com/InnoSquadCorp/skill-replay/actions/runs/50987893785). The base is `e7203bc` and the head is `a2e78be`. Both captures use the same initial draw. The close-ups show the navigation region of those screenshots. The WebM fallback is a VP9 transcode of the original MP4.
+
 Skill Replay uses [Agent Browser](https://github.com/vercel-labs/agent-browser) for CLI recording, [HyperFrames](https://github.com/heygen-com/hyperframes) for compositions, [CSV Parse](https://csv.js.org/parse/) to compare files, [Playwright](https://playwright.dev/) for browser checks and FFmpeg for video encoding. Dependency versions and package license fields are recorded in package-lock.json. The checkout does not include their installed runtimes.
 
 The existing offline validator contains Ajv and supporting libraries. Keep the [bundled notices](skills/agent-schema-check/assets/THIRD-PARTY-NOTICES.txt) with that resource. The application and its examples are covered by [LICENSE](LICENSE) subject to the notices for third-party components.

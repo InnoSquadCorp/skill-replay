@@ -1,5 +1,21 @@
 # Skill Replay
 
+**[실제 PR 변경 전후 비교하기](https://innosquadcorp.github.io/skill-replay/pr/?lang=ko)** · [GitHub Action 적용하기](PR-REPLAY.md) · [English](README.md)
+
+PR #1에서 생성한 변경 전후 화면을 직접 비교하세요. 상단 메뉴를 가로질러 구분선을 움직이면 새 링크가 데스크톱과 모바일에 어떻게 들어갔는지 보입니다. 12초짜리 영상과 원본 측정값도 함께 볼 수 있습니다.
+
+## 한 줄로 실행하기
+
+Node.js 22.12 이상과 npm이 있으면 GitHub의 버전 태그로 실행할 수 있습니다.
+
+```sh
+npx --yes github:InnoSquadCorp/skill-replay#v1.0.0
+```
+
+현재 폴더에 `skill-replay-pr-1.html` 파일을 만들고 터미널에서 실행하면 기본 브라우저로 엽니다. 같은 이름의 파일이 있으면 새 이름으로 저장합니다. 자동 열기를 끄려면 끝에 `--no-open`을 붙이세요. 예시 보고서는 오프라인에서도 열 수 있고, 별도 브라우저 설치나 FFmpeg가 필요 없습니다.
+
+## 디자인 스킬 실험
+
 **이 중 하나는 디자인 스킬 없이 만들었습니다. 구별할 수 있을까요?**
 
 같은 모델에 같은 출시 페이지를 요청했습니다. 인기 디자인 스킬 10개의 결과에 스킬 없이 만든 페이지 하나를 섞었습니다. 이름을 가린 채 직접 고른 뒤, 실제로 버튼과 영상이 동작했는지 확인해 보세요.
@@ -12,7 +28,7 @@
 
 [디자인 스킬 10개 비교](https://innosquadcorp.github.io/skill-replay/ko/compare/)에서 스킬별로 같은 과제를 받은 대조군과 세 가지 화면 크기를 비교할 수 있습니다. 재생 버튼 위치와 원본 자료를 확인하고 그 조합으로 첫 대결을 시작하세요.
 
-[체험 사이트](https://innosquadcorp.github.io/skill-replay/)에서 설치나 로그인 없이 바로 시작하세요. 화면 오른쪽 위에서 언어를 바꿀 수 있습니다. 오프라인에서는 화면 33장이 담긴 [단일 HTML 파일](https://github.com/InnoSquadCorp/skill-replay/releases/download/v0.1.0/skill-replay.html)을 내려받아 브라우저로 여세요.
+[체험 사이트](https://innosquadcorp.github.io/skill-replay/)에서 설치나 로그인 없이 바로 시작하세요. 화면 오른쪽 위에서 언어를 바꿀 수 있습니다. 오프라인에서는 화면 33장이 담긴 [단일 HTML 파일](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.0.0/skill-replay.html)을 내려받아 브라우저로 여세요.
 
 사진을 누르면 확대됩니다. 마음에 드는 쪽을 A 또는 B로 10번 고르면 마지막에 선택한 스킬과 브라우저 검사 결과가 나타납니다. 중간에 이름을 확인하거나 전체 디자인을 살펴볼 수 있습니다. 선택은 현재 탭에만 남습니다.
 

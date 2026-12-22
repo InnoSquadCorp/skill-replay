@@ -1,5 +1,35 @@
 # Skill Replay
 
+**[Try the real PR replay](https://innosquadcorp.github.io/skill-replay/pr/)** · [Use the GitHub Action](https://github.com/InnoSquadCorp/skill-replay/blob/main/PR-REPLAY.md) · [CLI quick start](#cli-quick-start) · [한국어](https://github.com/InnoSquadCorp/skill-replay/blob/main/README.ko.md)
+
+Review two static builds with a draggable slider, a 12-second video and browser checks at desktop and mobile sizes. The [live demo](https://innosquadcorp.github.io/skill-replay/pr/) uses the actual before and after screenshots from [PR #1](https://github.com/InnoSquadCorp/skill-replay/pull/1). Drag across the navigation bar to see how the new comparison link fits.
+
+## Compare a pull request
+
+Check out the base and head into separate directories. In your GitHub Actions job, point Skill Replay at their built pages.
+
+```yaml
+- uses: InnoSquadCorp/skill-replay@v1
+  with:
+    before: base/docs
+    after: proposed/docs
+    action-selector: 'main button'
+```
+
+[Copy the complete workflow](https://github.com/InnoSquadCorp/skill-replay/blob/main/PR-REPLAY.md). The Action uploads four screenshots, `index.html`, `evidence.json` and `before-after.mp4`. A changed screenshot is an observation. It does not automatically fail the job.
+
+## CLI quick start
+
+With Node.js 22.12+ and npm, run the tagged build directly from GitHub.
+
+```sh
+npx --yes github:InnoSquadCorp/skill-replay#v1.0.0
+```
+
+This writes a self-contained `skill-replay-pr-1.html` file to your current directory. In an interactive terminal it opens the report in your default browser. Use `--no-open` to print the file URL only. Existing files are preserved. The sample needs no model key, browser installation or FFmpeg. For new recordings see [Replay your own work](#replay-your-own-work).
+
+## Design skill experiment
+
 **Can you spot the page made without a design skill?**
 
 We gave ten popular design skills the same launch-page brief, then slipped in a plain-prompt control. Pick your favorite before the names appear. Skill Replay also turns your own pair of static pages into a side-by-side video, a browser report and the evidence behind it.
@@ -12,7 +42,7 @@ We gave ten popular design skills the same launch-page brief, then slipped in a 
 
 ## Play offline
 
-Download **[skill-replay.html](https://github.com/InnoSquadCorp/skill-replay/releases/download/v0.1.0/skill-replay.html)** and open it in your browser. The single file includes all 33 captures. No installation, model account or server required.
+Download **[skill-replay.html](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.0.0/skill-replay.html)** and open it in your browser. The single file includes all 33 captures. No installation, model account or server required.
 
 - Pick A or B ten times. Click a screenshot to enlarge it and switch between desktop and mobile. Use **Undo** to revisit a choice.
 - Choose **Reveal now** to peek at the pair or play to the end. The final page shows the skill, source and browser checks. **All designs** opens all eleven results.
@@ -72,7 +102,6 @@ The CSV check covers a single click and a file up to 1 MB. The CLI compares alre
 ## Explore
 
 - [Track GitHub activity](MONITORING.md) with daily public counts and private repository traffic reports.
-- [Compare base and head on every pull request](PR-REPLAY.md) with the Skill Replay GitHub Action.
 - [Agent Skill for this CLI](skills/skill-replay/SKILL.md)
 - [Tool Call Inspector benchmark](examples/schema/README.md) and [earlier two- or three-way design runner](examples/design/README.md)
 - [Contributing and local checks](CONTRIBUTING.md) · [Sources and notices](NOTICE.md) · [MIT license](LICENSE)

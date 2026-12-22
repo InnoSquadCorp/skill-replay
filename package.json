@@ -1,8 +1,7 @@
 {
   "name": "skill-replay",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Compare two AI-generated pages in a browser, replay the changes and check what actually worked.",
+  "version": "1.0.0",
+  "description": "Replay real frontend changes with an interactive slider, desktop and mobile checks, and MP4 video.",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -23,7 +22,9 @@
     "comparisons": "node scripts/comparisons.mjs",
     "check:comparisons": "node scripts/comparisons.mjs --check && node scripts/check-comparisons.mjs",
     "standalone": "node scripts/standalone.mjs",
-    "trailer": "node launch/render.mjs"
+    "trailer": "node launch/render.mjs",
+    "check:demo": "node scripts/check-demo.mjs",
+    "sample": "node src/bin.mjs sample"
   },
   "dependencies": {
     "agent-browser": "0.45.0",
@@ -46,6 +47,29 @@
     "LICENSE",
     "SECURITY.md",
     "NOTICE.md",
-    "!src/preview.mjs"
-  ]
+    "!src/preview.mjs",
+    "docs/pr/index.html",
+    "docs/pr/demo.css",
+    "docs/pr/demo.js",
+    "docs/pr/media/*.png",
+    "docs/pr/before-after.mp4",
+    "docs/pr/before-after.webm",
+    "docs/pr/evidence.json"
+  ],
+  "homepage": "https://innosquadcorp.github.io/skill-replay/pr/",
+  "bugs": {
+    "url": "https://github.com/InnoSquadCorp/skill-replay/issues"
+  },
+  "keywords": [
+    "visual-testing",
+    "agent-skills",
+    "playwright",
+    "before-after",
+    "ui-testing",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

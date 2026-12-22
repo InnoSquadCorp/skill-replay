@@ -1,5 +1,7 @@
 # Record a pull request
 
+[Explore an actual PR](https://innosquadcorp.github.io/skill-replay/pr/) with a slider, navigation close-ups, a 12-second MP4 and the original JSON. The media comes from [the PR #1 comparison run](https://github.com/InnoSquadCorp/skill-replay/actions/runs/50987893785). This example is deliberately public. Workflows do not automatically publish other reports to Pages.
+
 Use two **already built** directories with an `index.html`, or two HTML files in separate asset directories. For a static site in `docs/`, save this as `.github/workflows/visual.yml`.
 
 ```yaml

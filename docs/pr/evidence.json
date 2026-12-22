@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "title": "Pull request preview",
+  "context": "Base and proposed builds at the same viewport.",
+  "browser": "Chromium 160.0.8195.19",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "selectors": {
+    "headline": "h1",
+    "action": "[data-action=\"pick\"]",
+    "section": ""
+  },
+  "hash": "#2801345679a",
+  "before": {
+    "entry": "index.html",
+    "entrySha256": "13956382ea021857667a6f23742a924d31dcd90dedb63459d816486421a58754",
+    "captures": {
+      "desktop": {
+        "screenshot": "media/before-desktop.png",
+        "width": 1280,
+        "height": 800,
+        "horizontalOverflowPx": 0,
+        "headline": {
+          "text": "Which one would you ship?",
+          "box": {
+            "x": 30.06,
+            "y": 79.19,
+            "width": 859.05,
+            "height": 75.59
+          },
+          "inViewport": true,
+          "fontPx": 72,
+          "fill": "rgba(0, 0, 0, 0)"
+        },
+        "action": {
+          "text": "Pick A A",
+          "box": {
+            "x": 63.98,
+            "y": 644.08,
+            "width": 566.41,
+            "height": 54
+          },
+          "inViewport": true,
+          "fontPx": 31.36,
+          "fill": "rgb(204, 250, 54)"
+        },
+        "section": null,
+        "blocked": 0,
+        "sha256": "4f7d5c3b152ed01d651bc7f87a42f34e9faeb40af7e71e43de08bb580e9ac075"
+      },
+      "mobile": {
+        "screenshot": "media/before-mobile.png",
+        "width": 390,
+        "height": 844,
+        "horizontalOverflowPx": 0,
+        "headline": {
+          "text": "Which one would you ship?",
+          "box": {
+            "x": 15.59,
+            "y": 81,
+            "width": 358.8,
+            "height": 30.53
+          },
+          "inViewport": true,
+          "fontPx": 28.275,
+          "fill": "rgba(0, 0, 0, 0)"
+        },
+        "action": {
+          "text": "Pick A",
+          "box": {
+            "x": 15.59,
+            "y": 645.03,
+            "width": 173.39,
+            "height": 46
+          },
+          "inViewport": true,
+          "fontPx": 21,
+          "fill": "rgb(204, 250, 54)"
+        },
+        "section": null,
+        "blocked": 0,
+        "sha256": "0c5b6b5c663d70f7e6f748ddb282435c23277d6e70231daaf6e612cfa8bf91e9"
+      }
+    }
+  },
+  "after": {
+    "entry": "index.html",
+    "entrySha256": "a4eeb8bb9600e28ae12bfd87aae7b6d62b9c0bab663a7f6813bf106a43c39562",
+    "captures": {
+      "desktop": {
+        "screenshot": "media/after-desktop.png",
+        "width": 1280,
+        "height": 800,
+        "horizontalOverflowPx": 0,
+        "headline": {
+          "text": "Which one would you ship?",
+          "box": {
+            "x": 30.06,
+            "y": 79.19,
+            "width": 859.05,
+            "height": 75.59
+          },
+          "inViewport": true,
+          "fontPx": 72,
+          "fill": "rgba(0, 0, 0, 0)"
+        },
+        "action": {
+          "text": "Pick A A",
+          "box": {
+            "x": 63.98,
+            "y": 644.08,
+            "width": 566.41,
+            "height": 54
+          },
+          "inViewport": true,
+          "fontPx": 31.36,
+          "fill": "rgb(204, 250, 54)"
+        },
+        "section": null,
+        "blocked": 0,
+        "sha256": "7ffa5ae0b899deca35f95a8d36fd7ff2fcfff1eb1b6bdec9ab9a4cfa4d30833d"
+      },
+      "mobile": {
+        "screenshot": "media/after-mobile.png",
+        "width": 390,
+        "height": 844,
+        "horizontalOverflowPx": 0,
+        "headline": {
+          "text": "Which one would you ship?",
+          "box": {
+            "x": 15.59,
+            "y": 81,
+            "width": 358.8,
+            "height": 30.53
+          },
+          "inViewport": true,
+          "fontPx": 28.275,
+          "fill": "rgba(0, 0, 0, 0)"
+        },
+        "action": {
+          "text": "Pick A",
+          "box": {
+            "x": 15.59,
+            "y": 645.03,
+            "width": 173.39,
+            "height": 46
+          },
+          "inViewport": true,
+          "fontPx": 21,
+          "fill": "rgb(204, 250, 54)"
+        },
+        "section": null,
+        "blocked": 0,
+        "sha256": "807231ade50ebe33271b63aa4be3ffe78c0489738de6d84684578f0dc53692dd"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "label": "Desktop headline",
+      "before": "Which one would you ship?",
+      "after": "Which one would you ship?",
+      "status": "same"
+    },
+    {
+      "id": "headline-size",
+      "label": "Mobile headline size",
+      "before": "28.275 px",
+      "after": "28.275 px",
+      "status": "same"
+    },
+    {
+      "id": "action-text",
+      "label": "Primary action label",
+      "before": "Pick A A",
+      "after": "Pick A A",
+      "status": "same"
+    },
+    {
+      "id": "action-fill",
+      "label": "Primary action fill",
+      "before": "rgb(204, 250, 54)",
+      "after": "rgb(204, 250, 54)",
+      "status": "same"
+    },
+    {
+      "id": "action-fold",
+      "label": "Mobile primary action in first viewport",
+      "before": "In view",
+      "after": "In view",
+      "status": "same"
+    },
+    {
+      "id": "overflow",
+      "label": "Mobile horizontal overflow",
+      "before": "0 px",
+      "after": "0 px",
+      "status": "same"
+    },
+    {
+      "id": "desktop-pixels",
+      "label": "desktop screenshot digest (prefix)",
+      "before": "4f7d5c3b152e",
+      "after": "7ffa5ae0b899",
+      "status": "changed"
+    },
+    {
+      "id": "mobile-pixels",
+      "label": "mobile screenshot digest (prefix)",
+      "before": "0c5b6b5c663d",
+      "after": "807231ade50e",
+      "status": "changed"
+    }
+  ]
+}

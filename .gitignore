@@ -1,5 +1,6 @@
 /node_modules/
 /out/
+/skill-replay-pr-1*.html
 .DS_Store
 .env
 .env.*

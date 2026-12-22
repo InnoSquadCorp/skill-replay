@@ -13,6 +13,9 @@ const example = join(root, 'examples/csv');
 
 const usage = [
   'Usage:',
+  '  skill-replay [--no-open]     Create a local copy of the interactive PR #1 replay',
+  '  skill-replay sample [--out report.html] [--no-open]',
+  '  skill-replay --version',
   '  skill-replay install-browser',
   '  skill-replay before-after --before <HTML or directory> --after <HTML or directory> --out <new directory> [--scenario <json>]',
   '  skill-replay --demo [--out <new directory>]',

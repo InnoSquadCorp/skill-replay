@@ -15,7 +15,7 @@ const pad = i => String(i).padStart(2, '0');
 const score = s => Object.values(s.checks).filter(Boolean).length + '/' + Object.keys(s.checks).length;
 const route = (lang, d) => (lang === 'ko' ? 'ko/' : '') + 'compare/' + (d ? d.id + '/' : '');
 const files = new Map();
-const sitemap = [home];
+const sitemap = [home, home + 'pr/'];
 
 // Describe this retained sample, not a skill's typical behavior.
 const notes = {

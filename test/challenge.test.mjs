@@ -107,6 +107,6 @@ test('both CLI modes are discoverable, invalid arguments fail before launching a
     const help = run('--help');
     assert.equal(help.status, 0, help.stderr);
     assert.match(help.stdout, /skill-replay before-after/);
-    assert.equal(run().status, 1);
+    assert.equal(run(...(args.length ? [] : ['--eval', 'missing-scenario'])).status, 1);
   }
 });
