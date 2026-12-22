@@ -10,6 +10,8 @@
 
 ## 바로 체험하기
 
+[디자인 스킬 10개 비교](https://innosquadcorp.github.io/skill-replay/ko/compare/)에서 스킬별로 같은 과제를 받은 대조군과 세 가지 화면 크기를 비교할 수 있습니다. 재생 버튼 위치와 원본 자료를 확인하고 그 조합으로 첫 대결을 시작하세요.
+
 [체험 사이트](https://innosquadcorp.github.io/skill-replay/)에서 설치나 로그인 없이 바로 시작하세요. 화면 오른쪽 위에서 언어를 바꿀 수 있습니다. 오프라인에서는 화면 33장이 담긴 [단일 HTML 파일](https://github.com/InnoSquadCorp/skill-replay/releases/download/v0.1.0/skill-replay.html)을 내려받아 브라우저로 여세요.
 
 사진을 누르면 확대됩니다. 마음에 드는 쪽을 A 또는 B로 10번 고르면 마지막에 선택한 스킬과 브라우저 검사 결과가 나타납니다. 중간에 이름을 확인하거나 전체 디자인을 살펴볼 수 있습니다. 선택은 현재 탭에만 남습니다.

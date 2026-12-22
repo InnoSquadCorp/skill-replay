@@ -39,6 +39,8 @@
       shareFailed: 'Sharing is unavailable. Save the PNG or copy your result.',
       star: 'Star on GitHub',
       compare: 'Compare your own pages',
+      compareSkills: 'Compare skills',
+      comparison: 'Compare with no skill',
       round: 'Round',
       of: 'of',
       check: 'browser checks',
@@ -109,6 +111,8 @@
       shareFailed: '공유할 수 없어요. PNG를 저장하거나 결과를 복사해 주세요.',
       star: 'GitHub에서 스타 주기',
       compare: '내 화면 직접 비교하기',
+      compareSkills: '스킬 비교',
+      comparison: '스킬 미적용 화면과 비교',
       round: '라운드',
       of: '/',
       check: '브라우저 검사 통과',
@@ -186,6 +190,7 @@
     item.repo ? 'https://github.com/' + item.repo + '/blob/' + item.revision + '/' + item.file : '';
   const repo = $('nav .github').href;
   const site = $('link[rel=canonical]').href;
+  const comparisons = () => (location.protocol === 'file:' ? site : '') + (lang === 'ko' ? 'ko/' : '') + 'compare/';
   function resultText() {
     const order = history[0].map((id) => ids.indexOf(id).toString(16)).join('');
     return t.share.replace('{name}', name(design(selected))) + '\n' + site + '#' + order;
@@ -459,6 +464,7 @@
       checks +
       '</ul><div class="source">' +
       attribution +
+      (d.repo ? '<a class="study" href="' + comparisons() + d.id + '/">' + t.comparison + ' →</a>' : '') +
       '</div></div></div>' +
       '<p class="result-note"><strong>' +
       t.outcome +
@@ -493,6 +499,10 @@
     document.title = t.question + ' · Skill Replay';
     $('#how').textContent = t.how;
     $('#all').textContent = t.all;
+    $('#compare').href = comparisons();
+    $('#compare span').textContent = t.compareSkills;
+    $('#compare').ariaLabel = t.compareSkills;
+    $('#compare').title = t.compareSkills;
     $('#lang').textContent = lang === 'ko' ? 'EN' : 'KO';
     $('#lang').lang = lang === 'ko' ? 'en' : 'ko';
     $('#close').ariaLabel = t.close;

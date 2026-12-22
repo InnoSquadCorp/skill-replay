@@ -14,6 +14,8 @@ const errors = [];
 const repo = 'https://github.com/InnoSquadCorp/skill-replay';
 const draw = '#2801345679a';
 const replay = 'https://innosquadcorp.github.io/skill-replay/' + draw;
+// Decoding two captures and encoding a new PNG can exceed the UI timeout on a busy runner.
+const waitForCard = page => page.locator('.poster img').waitFor({ state: 'visible', timeout: 15000 });
 
 async function downloadCard(page, filename) {
   const save = page.locator('.share-panel [download]');
@@ -32,7 +34,7 @@ async function pickWinner(page, id) {
     const right = await page.locator('.match .shot').nth(1).getAttribute('data-id');
     await page.keyboard.press(right === id ? 'b' : 'a');
   }
-  await page.locator('.poster img').waitFor({ state: 'visible' });
+  await waitForCard(page);
   assert.equal(await page.locator('.result-row .shot').getAttribute('data-id'), id);
 }
 
@@ -77,7 +79,7 @@ async function checkSharing() {
     };
   });
   await page.locator('#lang').click();
-  await page.locator('.poster img').waitFor({ state: 'visible' });
+  await waitForCard(page);
   assert.ok(await page.locator('[data-action=share]').isHidden());
   const ko = await downloadCard(page, file.replace('-en.', '-ko.'));
   assert.ok(!ko.equals(card));
@@ -198,7 +200,7 @@ try {
       else await click('pick');
     }
     const title = await page.locator('.head h2').innerText();
-    await page.locator('.poster img').waitFor({ state: 'visible' });
+    await waitForCard(page);
     assert.ok((await page.locator('.poster img').getAttribute('alt')).includes(title));
     assert.equal(await page.getByRole('link', { name: 'GitHub에서 스타 주기' }).getAttribute('href'), repo);
     assert.equal(await page.getByRole('link', { name: '내 화면 직접 비교하기' }).getAttribute('href'),
@@ -227,6 +229,21 @@ try {
     console.log(width + ' × ' + height + ' passed, first winner ' + title);
   }
   await checkSharing();
+  const cards = await browser.newPage({ viewport: { width: 360, height: 740 }, locale: 'ko-KR' });
+  cards.on('pageerror', e => errors.push(e.message));
+  await cards.goto(base + draw);
+  const designs = await cards.evaluate(() => globalThis.replayData.designs.map(item => item.id));
+  assert.equal(designs.length, 11);
+  for (const id of designs) {
+    await pickWinner(cards, id);
+    const preview = cards.locator('.poster img');
+    await preview.evaluate(img => img.decode());
+    assert.deepEqual(await preview.evaluate(img => [img.naturalWidth, img.naturalHeight]), [1600, 900], id);
+    assert.equal(await cards.locator('a[download]').getAttribute('download'), 'skill-replay-' + id + '-ko.png');
+    await cards.locator('[data-action=restart]').click();
+  }
+  await cards.close();
+  console.log('All eleven PNG result cards passed at 360 × 740.');
   const page = await browser.newPage({ locale: 'en-US' });
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('request', (r) => {
