@@ -6,7 +6,7 @@ We gave ten popular design skills the same launch-page brief, then slipped in a 
 
 [![Two real pages, a blind choice and a landscape check](launch/replay.gif)](launch/skill-replay.mp4)
 
-[Play offline](#play-offline) · [Watch the 12-second trailer](launch/skill-replay.mp4) · [See the experiment](experiments/design-10/README.md) · [한국어](README.ko.md)
+**[Play the blind test](https://innosquadcorp.github.io/skill-replay/)** · [Play offline](#play-offline) · [Watch the 12-second trailer](launch/skill-replay.mp4) · [See the experiment](experiments/design-10/README.md) · [한국어](README.ko.md)
 
 ## Play offline
 

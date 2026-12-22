@@ -1,6 +1,6 @@
 # One brief, eleven pages
 
-**Would you choose a design skill over a plain prompt?** Try the [blind test](../../docs/index.html) locally before reading the table. The queue starts with all eleven pages shuffled. Pick one of two pages and the winner goes to the back. The last choice after ten rounds is yours. Order can affect the outcome. There is no public ranking or vote collection.
+**Would you choose a design skill over a plain prompt?** Try the [blind test](https://innosquadcorp.github.io/skill-replay/) before reading the table. The queue starts with all eleven pages shuffled. Pick one of two pages and the winner goes to the back. The last choice after ten rounds is yours. Order can affect the outcome. There is no public ranking or vote collection.
 
 ## What happened
 
