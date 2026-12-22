@@ -1,0 +1,45 @@
+name: PR visual comparison
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Base revision
+        required: true
+        default: v0.1.0
+      head:
+        description: Proposed revision
+        required: true
+        default: main
+permissions:
+  contents: read
+concurrency:
+  group: replay-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || inputs.base }}
+          path: before
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || inputs.head }}
+          path: after
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: recorder
+          persist-credentials: false
+      - uses: ./recorder
+        with:
+          before: before/docs
+          after: after/docs
+          start-hash: '#2801345679a'
+          action-selector: '[data-action="pick"]'

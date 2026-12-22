@@ -1,0 +1,66 @@
+name: Skill Replay
+description: Compare two static builds on desktop and mobile and upload a video, a slider and JSON evidence.
+author: InnoSquad
+branding:
+  icon: play-circle
+  color: green
+inputs:
+  before:
+    required: true
+    description: Base static build directory or HTML file inside the workspace.
+  after:
+    required: true
+    description: Proposed static build directory or HTML file inside the workspace.
+  start-hash:
+    description: Optional common fragment, including the leading hash.
+    default: ''
+  action-selector:
+    description: CSS selector to check the first matching action in each viewport.
+    default: 'button, [role="button"], a[href]'
+  artifact-name:
+    description: Unique artifact name for this job.
+    default: skill-replay
+outputs:
+  artifact-url:
+    description: Download URL for users who can access this run.
+    value: ${{ steps.upload.outputs.artifact-url }}
+  directory:
+    description: Local report directory on the runner.
+    value: ${{ steps.capture.outputs.directory }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - name: Prepare the pinned recorder and capture both pages
+      id: capture
+      shell: bash
+      env:
+        SR_BEFORE: ${{ inputs.before }}
+        SR_AFTER: ${{ inputs.after }}
+        SR_HASH: ${{ inputs.start-hash }}
+        SR_ACTION: ${{ inputs.action-selector }}
+      run: |
+        set -euo pipefail
+        tool="$(mktemp -d "$RUNNER_TEMP/skill-replay-tool.XXXXXXXX")"
+        cd "$GITHUB_ACTION_PATH"
+        cp package.json package-lock.json "$tool/"
+        cp -R src templates scripts "$tool/"
+        cd "$tool"
+        npm ci --include=dev --ignore-scripts --no-audit --no-fund
+        if ! command -v ffmpeg >/dev/null; then
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+        fi
+        ./node_modules/.bin/playwright install --with-deps --only-shell chromium
+        node scripts/pr-replay.mjs
+    - name: Upload the report
+      id: upload
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.capture.outputs.directory }}
+        if-no-files-found: error
+        retention-days: 14

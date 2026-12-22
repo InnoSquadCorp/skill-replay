@@ -69,6 +69,7 @@ The CSV check covers a single click and a file up to 1 MB. The CLI compares alre
 
 ## Explore
 
+- [Compare base and head on every pull request](PR-REPLAY.md) with the Skill Replay GitHub Action.
 - [Agent Skill for this CLI](skills/skill-replay/SKILL.md)
 - [Tool Call Inspector benchmark](examples/schema/README.md) and [earlier two- or three-way design runner](examples/design/README.md)
 - [Contributing and local checks](CONTRIBUTING.md) · [Sources and notices](NOTICE.md) · [MIT license](LICENSE)
