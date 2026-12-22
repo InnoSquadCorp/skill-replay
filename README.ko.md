@@ -6,13 +6,15 @@ PR #1에서 생성한 변경 전후 화면을 직접 비교하세요. 상단 메
 
 ## 한 줄로 실행하기
 
-Node.js 22.12 이상과 npm이 있으면 GitHub의 버전 태그로 실행할 수 있습니다.
+Node.js 22.12 이상과 npm이 있으면 저장소를 복제하지 않고 [Skill Replay](https://www.npmjs.com/package/skill-replay)를 실행할 수 있습니다.
 
 ```sh
-npx --yes github:InnoSquadCorp/skill-replay#v1.0.0
+npx skill-replay
 ```
 
-현재 폴더에 `skill-replay-pr-1.html` 파일을 만들고 터미널에서 실행하면 기본 브라우저로 엽니다. 같은 이름의 파일이 있으면 새 이름으로 저장합니다. 자동 열기를 끄려면 끝에 `--no-open`을 붙이세요. 예시 보고서는 오프라인에서도 열 수 있고, 별도 브라우저 설치나 FFmpeg가 필요 없습니다.
+처음 실행할 때는 `skill-replay` 설치 여부를 물어볼 수 있습니다. 터미널에서 실행하면 현재 폴더에 `skill-replay-pr-1.html`을 만들고 기본 브라우저로 엽니다. 파일은 오프라인에서도 열 수 있고, 같은 이름의 파일이 있으면 새 이름으로 저장합니다.
+
+브라우저를 열지 않고 저장만 하려면 `npx skill-replay --no-open`을 실행하세요. 이 예시는 모델 API 키 없이 실행할 수 있고, 브라우저나 FFmpeg를 따로 설치할 필요도 없습니다.
 
 ## 디자인 스킬 실험
 

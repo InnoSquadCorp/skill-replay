@@ -20,13 +20,15 @@ Check out the base and head into separate directories. In your GitHub Actions jo
 
 ## CLI quick start
 
-With Node.js 22.12+ and npm, run the tagged build directly from GitHub.
+Run the [Skill Replay package](https://www.npmjs.com/package/skill-replay) with Node.js 22.12+ and npm. No repository checkout is required.
 
 ```sh
-npx --yes github:InnoSquadCorp/skill-replay#v1.0.0
+npx skill-replay
 ```
 
-This writes a self-contained `skill-replay-pr-1.html` file to your current directory. In an interactive terminal it opens the report in your default browser. Use `--no-open` to print the file URL only. Existing files are preserved. The sample needs no model key, browser installation or FFmpeg. For new recordings see [Replay your own work](#replay-your-own-work).
+On the first run, npm may ask to install `skill-replay`. The command saves the PR #1 replay as `skill-replay-pr-1.html` in your current directory. In an interactive terminal, it also opens the report in your default browser. The file works offline. If the filename is taken, Skill Replay picks a new one.
+
+Use `npx skill-replay --no-open` to save the report without launching a browser. The sample needs no model key, browser installation or FFmpeg. For new recordings see [Replay your own work](#replay-your-own-work).
 
 ## Design skill experiment
 
