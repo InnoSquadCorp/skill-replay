@@ -1,9 +1,10 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { run, replayDuration } from './capture.mjs';
+import { gsapFile } from './tools.mjs';
+export { gsapFile };
 
 const templateDirectory = new URL('../templates/', import.meta.url);
-export const gsapFile = new URL('../node_modules/hyperframes/dist/vendor/npm/gsap@3.15.0/dist/gsap.min.js', import.meta.url);
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const html = value => String(value).replace(/[&<>"']/g, match => escapes[match]);
 
@@ -87,9 +88,9 @@ function filmEvidence(variant, name) {
     ? rowTable(result.rows.slice(0, 4).map(row => row.slice(0, 5)))
     : '<p class="empty-file">No rows to preview</p>';
   const file = result.artifact ? name : 'Expected ' + name;
-  return '<section class="lane evidence ' + result.outcome + '"><div class="label">' + html(label) + '</div>'
+  return '<div class="lane evidence ' + result.outcome + '"><div class="label">' + html(label) + '</div>'
     + '<div class="verdict"><strong>' + state + '</strong><span>' + html(result.summary) + '</span></div>'
-    + '<div class="file"><div class="filename">' + html(file) + '</div>' + observed + '</div></section>';
+    + '<div class="file"><div class="filename">' + html(file) + '</div>' + observed + '</div></div>';
 }
 
 export async function renderFilm({ project, hyperframes, video, quality }) {
@@ -178,7 +179,6 @@ export async function createReport({ manifest, output, scratch, hyperframes }) {
     badge: html(badge),
     layoutClass,
     lanes: manifest.variants.map((variant, index) => filmPanel(variant, index + 1, action)).join(''),
-    proofTrack: manifest.variants.length + 1,
     scope: experiment ? 'Identical prompt · Identical inputs' : 'Same browser action on both sides',
     proofLabel: experiment ? 'Evidence: rendered browser output and independent checks' : 'Evidence: the downloaded file',
     proofs: manifest.variants.map(variant => filmEvidence(variant, manifest.expected?.filename)).join(''),
@@ -186,6 +186,7 @@ export async function createReport({ manifest, output, scratch, hyperframes }) {
   const project = join(scratch, 'film');
   await mkdir(project);
   await cp(join(output, 'media'), join(project, 'media'), { recursive: true });
+  await cp(gsapFile, join(project, 'gsap.min.js'));
   await writeFile(join(project, 'index.html'), film);
   await renderFilm({ project, hyperframes, video: join(output, 'skill-replay.mp4'), quality: 'standard' });
 }

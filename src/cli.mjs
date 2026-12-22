@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { captureVariant, downloadWaitMs, run, serveApps } from './capture.mjs';
+import { browser, hyperframes } from './tools.mjs';
 import { createReport } from './report.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -12,6 +13,8 @@ const example = join(root, 'examples/csv');
 
 const usage = [
   'Usage:',
+  '  skill-replay install-browser',
+  '  skill-replay before-after --before <HTML or directory> --after <HTML or directory> --out <new directory> [--scenario <json>]',
   '  skill-replay --demo [--out <new directory>]',
   '  skill-replay --eval <eval directory> --scenario <scenario.json> [--out <new directory>]',
 ].join('\n');
@@ -70,8 +73,6 @@ async function compare(options) {
       }
     }
 
-    const browser = join(root, 'node_modules/.bin/agent-browser');
-    const hyperframes = join(root, 'node_modules/.bin/hyperframes');
     const [browserVersion, renderVersion] = await Promise.all([
       run(browser, ['--version']),
       run(hyperframes, ['--version']),

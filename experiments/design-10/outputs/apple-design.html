@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Skill Replay shows two executions of the same task side by side, with a recorded comparison and independently verified results.">
+<title>Skill Replay — Same task. One skill apart.</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6f0;--ink:#201f1b;--muted:#605e55;--line:#d6d2c7;--accent:#ff6236;--rust:#a3331c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-optical-sizing:auto}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+.wrap{width:min(100% - 6rem,86rem);margin-inline:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible,video:focus-visible{outline:3px solid var(--rust);outline-offset:5px}
+a:active{opacity:.72}
+.mono{font:650 .69rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.site-header{border-bottom:1px solid var(--line)}
+.head{min-height:4.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font-size:1.13rem;font-weight:790;letter-spacing:-.04em}
+.mark{display:inline-flex;gap:3px;align-items:center;justify-content:center;width:29px;height:29px;background:var(--ink);border-radius:6px}
+.mark::before,.mark::after{content:"";width:7px;height:12px;background:#fff7e9;clip-path:polygon(0 0,100% 50%,0 100%)}
+.mark::after{background:var(--accent)}
+.navlink{display:inline-flex;align-items:center;min-height:44px;gap:.65rem}
+.navlink:hover,.textlink:hover{text-decoration:underline;text-underline-offset:.25em}
+.hero{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:clamp(2rem,4.7vw,5rem);padding-block:clamp(3rem,5.3vw,5.25rem)}
+.eyebrow{display:flex;align-items:center;gap:.65rem;color:var(--rust);margin:0 0 1.25rem}
+.eyebrow::before{content:"";width:.58rem;height:.58rem;background:var(--accent);border:1px solid var(--rust);border-radius:50%}
+h1{font-size:clamp(3rem,5.65vw,6rem);font-weight:800;letter-spacing:-.081em;line-height:.98;margin:0}
+h1 span{display:block;color:var(--rust)}
+.intro{max-width:36ch;margin:1.4rem 0 1.6rem;color:var(--muted);font-size:clamp(1rem,1.32vw,1.19rem);line-height:1.58}
+.actions{display:flex;align-items:center;gap:.85rem 1rem;flex-wrap:wrap}
+.watch{display:inline-flex;align-items:center;min-height:3.35rem;gap:.68rem;padding:.75rem 1.12rem;background:var(--accent);border:1px solid #de4c25;color:var(--ink);font-size:.92rem;font-weight:780;border-radius:7px;box-shadow:0 2px 0 #c04c2d}
+.watch:hover{background:#ff794f}
+.watch:active{text-decoration:underline;transform:translateY(1px);box-shadow:none}
+.play{width:.68rem;height:.78rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.runtime{color:var(--muted);white-space:nowrap}
+.demo{scroll-margin-top:1rem;min-width:0}
+.player{margin:0;background:#23231f;color:#f8f5ed;border:1px solid #383831;border-radius:13px;overflow:hidden;box-shadow:0 16px 32px #30291d20,0 3px 7px #30291d14}
+.player-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.85rem 1rem}
+.record{display:inline-flex;align-items:center;gap:.56rem}
+.record::before{content:"";width:.47rem;height:.47rem;background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px #ff62362c}
+.player-head span:last-child{color:#ddd7ca}
+video{display:block;width:100%;aspect-ratio:16/9;background:#151513;object-fit:contain}
+.lanes{display:grid;grid-template-columns:1fr 1fr;margin:0;color:#f3ede0;background:#23231f}
+.lanes span{padding:.73rem 1rem}
+.lanes span+span{border-left:1px solid #58564d}
+.lanes b{color:#ff9574;margin-right:.45em}
+.caption{margin:.8rem 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
+.evidence{scroll-margin-top:1rem;border-top:1px solid var(--line);background:#efede4;padding-block:2.2rem 2.75rem}
+.evidence-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(2rem,4.7vw,5rem)}
+.kicker{margin:0 0 .65rem;color:var(--rust)}
+h2{margin:0;font-size:clamp(2.1rem,3.45vw,3.6rem);letter-spacing:-.065em;line-height:1.03}
+.context{max-width:43ch;color:var(--muted);font-size:.96rem;line-height:1.6;margin:.85rem 0 0}
+.results{min-width:0}
+.metrics-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;margin:0 0 .7rem;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:1px solid #ccc7ba;border-radius:8px;overflow:hidden;background:#faf8f2}
+.metric{padding:1rem clamp(.7rem,2vw,1.55rem) 1.15rem;min-width:0}
+.metric+.metric{border-left:1px solid #ccc7ba;background:#fbe7dc}
+dt{color:#4d4a42}
+dd{margin:.25rem 0 .65rem;font-size:clamp(2rem,4.65vw,4.2rem);line-height:1;font-weight:775;letter-spacing:-.075em;font-variant-numeric:tabular-nums;white-space:nowrap}
+dd small{font-size:.33em;letter-spacing:0;margin-left:.24em}
+.metric+.metric dd{color:var(--rust)}
+.track{height:4px;background:#dfdacf;border-radius:3px}
+.track i{display:block;width:100%;height:100%;background:#454239;border-radius:3px}
+.metric+.metric .track{background:#e7cdc0}
+.metric+.metric .track i{width:2.9124%;min-width:3px;background:var(--rust)}
+.note{margin:.75rem 0 0;color:var(--muted);font-size:.86rem;line-height:1.55}
+footer{border-top:1px solid var(--line);padding-block:1.35rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
+.textlink{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:60rem){.wrap{width:calc(100% - 3rem)}.hero,.evidence-grid{gap:2rem}}
+@media(max-width:49rem){.hero,.evidence-grid{grid-template-columns:minmax(0,1fr)}.hero{padding-block:2.6rem 2.1rem}.demo{max-width:42rem;width:100%}h1{font-size:clamp(3rem,9.8vw,5.1rem)}.evidence-grid{gap:1.35rem}}
+@media(max-width:30rem){.wrap{width:calc(100% - 2rem)}.head{min-height:3.75rem}.hero{gap:1.65rem}.intro{margin:1rem 0 1.2rem}.player-head,.lanes span{padding-inline:.65rem}.lanes span{letter-spacing:.045em}.evidence{padding-block:1.8rem 2rem}}
+@media(prefers-reduced-motion:reduce){.watch:active{transform:none}}
+</style>
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Skill Replay</a>
+    <nav aria-label="Page sections"><a class="mono navlink" href="#evidence" data-testid="evidence-link">Evidence <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="headline">
+    <div>
+      <p class="mono eyebrow">Side-by-side comparisons for Agent Skills</p>
+      <h1 id="headline">Same task.<span>One skill apart.</span></h1>
+      <p class="intro">Show what your Agent Skill changes. Skill Replay records two runs with the same model, starting files, and prompt. Only one run gets the skill. Watch them side by side, then inspect the independently verified results.</p>
+      <div class="actions">
+        <a class="watch" href="#demo" data-testid="watch"><span class="play" aria-hidden="true"></span>Watch the comparison</a>
+        <span class="mono runtime">12 seconds</span>
+      </div>
+    </div>
+    <section id="demo" class="demo" aria-labelledby="demo-label">
+      <figure class="player">
+        <div class="player-head mono"><span class="record" id="demo-label">Recorded comparison</span><span>GPT-6.2-Sol</span></div>
+        <video controls playsinline preload="none" poster="assets/demo-poster.png" aria-label="Twelve-second side-by-side comparison of the recorded tool-call validator task" aria-describedby="demo-caption">
+          <source src="assets/demo.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="assets/demo.mp4">Open the comparison video</a>.
+        </video>
+        <figcaption class="lanes mono"><span><b>01</b> Without skill</span><span><b>02</b> With skill</span></figcaption>
+      </figure>
+      <p class="caption" id="demo-caption">Task: implement a validator for recorded tool calls.</p>
+    </section>
+  </section>
+  <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap evidence-grid">
+      <div>
+        <p class="mono kicker">The evidence / 01</p>
+        <h2 id="evidence-title">Both passed.<br>Timing differed.</h2>
+        <p class="context">Both implementations passed <strong>30/30 correctness checks</strong>. Each batch processed 100,000 synthetic calls and matched all 100,000 expected decisions.</p>
+      </div>
+      <div class="results">
+        <p class="mono metrics-head"><span>Median validation time</span><span>Lower is better</span></p>
+        <dl class="metrics">
+          <div class="metric"><dt class="mono">Without skill</dt><dd>920.2<small>ms</small></dd><div class="track" aria-hidden="true"><i></i></div></div>
+          <div class="metric"><dt class="mono">With skill</dt><dd>26.8<small>ms</small></dd><div class="track" aria-hidden="true"><i></i></div></div>
+        </dl>
+        <p class="note">Five runs per implementation in the same browser. The skill supplied an Ajv validator as a reusable local resource. These timings apply to this task and local benchmark.</p>
+        <a class="mono textlink" href="assets/benchmark.json">View benchmark data <span aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot"><span class="mono">Skill Replay</span><a class="mono textlink" href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

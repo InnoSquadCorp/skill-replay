@@ -1,0 +1,101 @@
+[
+  {
+    "id": "baseline",
+    "generatedAt": "2026-12-22T02:21:32.770012+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "56f708a0990b76c58ca3701b6d69799c2e30cdd9de881035183f0109b5b80b83",
+    "htmlSha256": "8b8f8e7d353452b76238d790aaf889a860c9f6d54bfd1db7c0e79d40fc168ea5"
+  },
+  {
+    "id": "frontend-design",
+    "generatedAt": "2026-12-22T02:21:39.879142+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "0b435ef1b4586482daf34c63b09c2e315e9643d229511628da52af77531787b1",
+    "htmlSha256": "99172148c98409fa8340ce20cfa43393411f98c373e059f100909732ede19590"
+  },
+  {
+    "id": "design-taste-frontend",
+    "generatedAt": "2026-12-22T02:21:47.958170+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "83ffdffad6df4fd2bd7502587055437b537e73c4c5f721b5cb98dddb43c9e57e",
+    "htmlSha256": "4693368ba0eaf29b55878fe2bb7f40339f7800ac85c58966f346ee8e05a11f7d"
+  },
+  {
+    "id": "emil-design-eng",
+    "generatedAt": "2026-12-22T02:22:48.358629+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "565666ecd03f950fbabf68eb449d81418471999a0ead8cf855e87d4b93ecc191",
+    "htmlSha256": "21c7fd936a85bf95a924f1da797d37b3a51eb354ea900db585fb0facb4b61042"
+  },
+  {
+    "id": "ui-ux-pro-max",
+    "generatedAt": "2026-12-22T02:22:53.132279+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "7020a00970af5619c244d5f478a5ca5a269d449f0cdcfd8489ea0967ba250adb",
+    "htmlSha256": "d630c56b97f02ebe4c730ba6796aadeadcb596f0a1ff25fd76fb1297bf2d5cc9"
+  },
+  {
+    "id": "impeccable",
+    "generatedAt": "2026-12-22T02:23:47.229513+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "50d7f18213e17cd38c072a643d3e7bfa0ca952284b250823645f931cf7d18917",
+    "htmlSha256": "2780f0c37bfcce4a4c8edb58406b0d79db5f65f1467e7ff8dc9d7e6e98c39f4e"
+  },
+  {
+    "id": "high-end-visual-design",
+    "generatedAt": "2026-12-22T02:24:00.757949+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "c158cf570b01c6c13af457b78dd7db78bc1ccb3ab0bd4966acf5ac2f98f1eb07",
+    "htmlSha256": "e9645ae809e04e6984ebcb4d009f371a99f37c6dafafaf4f4458bd3fd4609816"
+  },
+  {
+    "id": "minimalist-ui",
+    "generatedAt": "2026-12-22T02:24:46.370013+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "3cf508236e17fcd0d0b1218ecc6314fd2e3240ee73c60a05da3880fb03862327",
+    "htmlSha256": "f11d99c366884a5547d58a9db0f8c8142081ff3785b041eb8d1de56f5c0ece1c"
+  },
+  {
+    "id": "industrial-brutalist-ui",
+    "generatedAt": "2026-12-22T02:24:55.323134+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "77987b47955273c7c51c0f7f8c850027ba9b5d48ff9920364eba8cb791e22116",
+    "htmlSha256": "9a157d429456d981dfffd554fd178ac6373565349d7a3e1527d91cc7fa6cb0fb"
+  },
+  {
+    "id": "apple-design",
+    "generatedAt": "2026-12-22T02:25:50.734711+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "0fa1a9fb1703268c2eb9c49dcb0a764a47ccf37e5c4d6413ea973dc03196d344",
+    "htmlSha256": "8d6a32eea753870bd7fce5265ba64be648834cec47df9594ff9b4ca940024b64"
+  },
+  {
+    "id": "hallmark",
+    "generatedAt": "2026-12-22T02:25:52.339774+00:00",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "cli": "codex-cli 0.179.0",
+    "inputSha256": "fb649f52a9bc7ad9e8a36eed9112a9c09f548a7466b160975df18cf40b84c8aa",
+    "htmlSha256": "4db8366704a626242d2a3c999a86c5af5f6f589740f9a43c9af44fd148a7c21c"
+  }
+]

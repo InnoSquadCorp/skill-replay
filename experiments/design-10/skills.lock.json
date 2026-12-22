@@ -1,0 +1,112 @@
+[
+  {
+    "id": "frontend-design",
+    "label": "Anthropic Frontend Design",
+    "repo": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "file": "skills/frontend-design/SKILL.md",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+    "classic": false,
+    "installs": "1.3M",
+    "repoStars": 210602
+  },
+  {
+    "id": "design-taste-frontend",
+    "label": "Taste Skill",
+    "repo": "Leonxlnx/taste-skill",
+    "revision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+    "file": "skills/taste-skill/SKILL.md",
+    "sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78",
+    "classic": false,
+    "installs": "925.2K",
+    "repoStars": 132098
+  },
+  {
+    "id": "emil-design-eng",
+    "label": "Emil Design Engineering",
+    "repo": "emilkowalski/skills",
+    "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "file": "skills/emil-design-eng/SKILL.md",
+    "sha256": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8",
+    "classic": false,
+    "installs": "555.2K",
+    "repoStars": 67223
+  },
+  {
+    "id": "ui-ux-pro-max",
+    "label": "UI UX Pro Max",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "revision": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+    "file": ".claude/skills/ui-ux-pro-max/SKILL.md",
+    "sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+    "classic": false,
+    "installs": "527.6K",
+    "repoStars": 166500
+  },
+  {
+    "id": "impeccable",
+    "label": "Impeccable",
+    "repo": "pbakaus/impeccable",
+    "revision": "c65dbb6b6fa75df118629698b53190564d2e7843",
+    "file": ".agents/skills/impeccable/SKILL.md",
+    "sha256": "13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b",
+    "classic": false,
+    "installs": "504.6K",
+    "repoStars": 129313
+  },
+  {
+    "id": "high-end-visual-design",
+    "label": "High-End Visual Design",
+    "repo": "Leonxlnx/taste-skill",
+    "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+    "file": "skills/soft-skill/SKILL.md",
+    "sha256": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973",
+    "classic": true,
+    "installs": "459.0K",
+    "repoStars": 132098
+  },
+  {
+    "id": "minimalist-ui",
+    "label": "Minimalist UI",
+    "repo": "Leonxlnx/taste-skill",
+    "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+    "file": "skills/minimalist-skill/SKILL.md",
+    "sha256": "5746722f8f0e70154790123247efc3f4711c301cbfc1bf2400d5c6d7ab042f99",
+    "classic": true,
+    "installs": "425.2K",
+    "repoStars": 132098
+  },
+  {
+    "id": "industrial-brutalist-ui",
+    "label": "Industrial Brutalist UI",
+    "repo": "Leonxlnx/taste-skill",
+    "revision": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2",
+    "file": "skills/brutalist-skill/SKILL.md",
+    "sha256": "8b96e9a6fedd905066f6acd3fdbf157dd5510074fbefde331e26a7132fe1b99b",
+    "classic": true,
+    "installs": "397.0K",
+    "repoStars": 132098
+  },
+  {
+    "id": "apple-design",
+    "label": "Apple Design",
+    "repo": "emilkowalski/skills",
+    "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "file": "skills/apple-design/SKILL.md",
+    "sha256": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1",
+    "classic": false,
+    "installs": "395.2K",
+    "repoStars": 67223
+  },
+  {
+    "id": "hallmark",
+    "label": "Hallmark",
+    "repo": "Nutlope/hallmark",
+    "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "file": "skills/hallmark/SKILL.md",
+    "sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+    "classic": false,
+    "installs": null,
+    "repoStars": 71924
+  }
+]

@@ -3,19 +3,16 @@ import { createHash } from 'node:crypto';
 import { lstat, mkdir, mkdtemp, readFile, rename, rm, rmdir, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { browser, hyperframes } from './tools.mjs';
 import { parseArgs } from 'node:util';
 import { run, serveApps, withLocalBrowser } from './capture.mjs';
 import { createBeforeAfterReport } from './before-after-report.mjs';
 
-const project = fileURLToPath(new URL('../', import.meta.url));
-const browser = join(project, 'node_modules/.bin/agent-browser');
-const hyperframes = join(project, 'node_modules/.bin/hyperframes');
 const viewports = {
   desktop: { width: 1280, height: 800 },
   mobile: { width: 390, height: 844 },
 };
-const usage = 'npm run before-after -- --before <HTML or directory> --after <HTML or directory> --out <new directory> [--scenario <json>]';
+const usage = 'skill-replay before-after --before <HTML or directory> --after <HTML or directory> --out <new directory> [--scenario <json>]';
 
 function scenario(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {

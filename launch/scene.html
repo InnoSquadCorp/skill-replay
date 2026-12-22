@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Replay · Launch film</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:white;display:grid;min-height:100dvh;place-content:center;font:600 16px system-ui}
+main{width:min(100vw,158vh)}canvas{display:block;width:100%;background:white}nav{display:flex;padding:12px;gap:14px;align-items:center}button{padding:8px 16px;background:#ccfa36;border:none;border-radius:5px;font:inherit;cursor:pointer}input{width:100%;min-width:40px;accent-color:#ccfa36}output{font-variant-numeric:tabular-nums;min-width:54px}
+</style>
+<main>
+<canvas width="1920" height="1080" aria-label="Ten design skills, one hidden baseline. All eleven pages passed the mobile portrait checks. None fit the full watch button in the landscape viewport."></canvas>
+<nav><button>Play</button><input type="range" min="0" max="12" value="0" step="0.01" aria-label="Time"><output>0.0 s</output></nav>
+</main>
+<script>
+const images = ['../docs/shots/design-taste-frontend-desktop.png','../docs/shots/industrial-brutalist-ui-desktop.png',
+  '../docs/shots/design-taste-frontend-mobile.png','../docs/shots/industrial-brutalist-ui-mobile.png',
+  '../docs/shots/frontend-design-mobile.png','../docs/shots/frontend-design-landscape.png',
+  '../docs/shots/industrial-brutalist-ui-landscape.png'];
+const canvas=document.querySelector('canvas'), g=canvas.getContext('2d'), bar=document.querySelector('input');
+const play=document.querySelector('button'), output=document.querySelector('output');
+const ink='#090909',lime='#ccfa36',paper='#fff';
+const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>1-(1-clamp(x))**4;
+const frames=images.map(src=>{const i=new Image(); i.src=src; return i});
+function box(x,y,w,h,color,r=0,stroke=false) {
+  g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();
+  if(stroke){g.lineWidth=3;g.strokeStyle=ink;g.stroke()}
+}
+function line(copy,x,y,size,color=ink,weight=750,spacing=-.048){
+  g.fillStyle=color;g.font=weight+' '+size+'px "Helvetica Neue", Arial, sans-serif';
+  g.letterSpacing=spacing*size+'px';g.fillText(copy,x,y);
+}
+function shot(n,x,y,w){
+  const img=frames[n], h=img.height*w/img.width;
+  g.save();g.beginPath();g.roundRect(x,y,w,h,15);g.clip();
+  g.drawImage(img,x,y,w,h);g.restore();box(x,y,w,h,'transparent',15,true);
+}
+function brand(){
+  g.fillStyle=ink;
+  for(const x of [75,104]){
+    g.beginPath();g.moveTo(x,50);g.lineTo(x+26,68);g.lineTo(x,86);g.closePath();g.fill();
+  }
+  line('Skill Replay',146,86,49,ink,800);
+}
+function draw(time){
+  const t=Math.max(0,Math.min(12,time));
+  box(0,0,1920,1080,paper);
+  if(t<3.3){
+    brand();
+    line('10 design skills + 1 hidden baseline',1153,86,42,ink,600,-.02);
+    line('Which one would you ship?',68,254,132);
+    for(let i=0;i<2;i++){
+      const x=75+i*900,y=313+52*(1-ease(t/.52-i*.2));
+      shot(i,x,y,870);
+      const invert=i===1&&t>=2.38;
+      box(x,y+567,870,108,invert?ink:lime,13,true);
+      line('Pick '+'AB'[i],x+34,y+641,58,invert?lime:ink);
+      line('↗',x+788,y+641,54,invert?lime:ink);
+    }
+    if(t>1.45){
+      g.translate(1870-445*ease((t-1.45)/.88),1045-116*ease((t-1.45)/.88));
+      const scale=1-.18*Math.sin(Math.PI*clamp((t-2.31)/.32));g.scale(scale,scale);
+      g.beginPath();g.moveTo(0,0);g.lineTo(13,76);g.lineTo(31,58);g.lineTo(49,91);g.lineTo(66,82);g.lineTo(48,51);g.lineTo(76,47);g.closePath();
+      g.fillStyle=paper;g.fill();g.strokeStyle=ink;g.lineWidth=5;g.stroke();g.resetTransform();
+    }
+  }else if(t<6.35){
+    const p=t-3.3;brand();line('390 × 844',1610,86,44,ink,600);
+    line('All 11 passed',70,432,115);line('in portrait.',70,552,115);
+    box(75,637,512*ease(p/.62),84,lime);
+    if(p>.24)line('6 checks per page',96,695,48,ink,680,-.025);
+    for(let i=0;i<3;i++)shot(i+2,797+355*i,190+94*(1-ease((p-.08*i)/.5)),332);
+    line('All 11 watch buttons fit.',75,976,45,ink,500,-.023);
+  }else if(t<9.85){
+    const p=t-6.35;brand();line('667 × 375',1610,86,44,ink,600);
+    line('Then we tried landscape.',70,241,119);
+    for(let i=0;i<2;i++){
+      const x=75+i*900;shot(i+5,x,299,870);
+      box(x,783,870*ease(p/.6),10,'#ff522d');
+      line(i?'Below the screen':'Partly visible',x,871,47,ink,600,-.02);
+    }
+    line('0 of 11 showed the full watch button.',71,1009,82);
+  }else{
+    box(0,0,1920,1080,lime);brand();
+    const y=52*(1-ease((t-9.85)/.42));
+    line('Pick blind.',64,445+y,219);line('See the evidence.',64,678+y,202);
+    box(75,813,1250,115,ink,12);line('github.com/InnoSquadCorp/skill-replay',113,890,59,paper,620,-.02);
+  }
+  bar.value=t;output.value=t.toFixed(1)+' s';
+}
+let start,request;
+function pause(){cancelAnimationFrame(request);request=null;play.textContent=+bar.value>=12?'Replay':'Play'}
+function tick(now){const t=(now-start)/1000;draw(t);if(t>=12)pause();else request=requestAnimationFrame(tick)}
+function toggle(){if(request){pause();return}start=performance.now()-(+bar.value>=12?0:+bar.value)*1000;play.textContent='Pause';request=requestAnimationFrame(tick)}
+play.onclick=toggle;bar.oninput=()=>{pause();draw(+bar.value)};
+document.onvisibilitychange=()=>{if(document.hidden)pause()};
+window.ready=Promise.all(frames.map(img=>img.decode())).then(()=>{draw(0);window.draw=draw;});
+</script>
+</html>

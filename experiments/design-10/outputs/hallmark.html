@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Skill Replay puts two agent runs side by side so you can watch what changed and inspect the verified result.">
+<title>Skill Replay — Show what the skill changed</title>
+<style>
+/* Editorial direction: a screening room above a benchmark sheet. */
+/* The recording carries the comparison; the numbers stay tied to the experiment. */
+:root {
+  --paper:#f6f4eb;
+  --sheet:#fffdf6;
+  --ink:#191c24;
+  --muted:#50545f;
+  --line:#d2cfc3;
+  --accent:#223ec9;
+  --accent-deep:#192da0;
+  --wash:#e7eaff;
+  --rail:#cdd4fa;
+  --player:#151822;
+  --player-text:#f6f4eb;
+  --player-muted:#bfc5d6;
+  --player-line:#3e4454;
+  --sans:Arial, Helvetica, sans-serif;
+  --display:Georgia, "Times New Roman", serif;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; overflow-x:clip; }
+body { background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans); }
+a { color:inherit; }
+a:focus-visible, video:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+.wrap { width:min(1240px, calc(100% - 96px)); margin-inline:auto; }
+.mast { border-bottom:1px solid var(--line); }
+.mast .wrap { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.wordmark { display:inline-flex; align-items:center; gap:10px; font-size:20px; font-weight:750; letter-spacing:-.045em; white-space:nowrap; }
+.mark { width:32px; height:32px; display:grid; place-items:center; background:var(--accent); color:var(--sheet); border-radius:5px; }
+.mast a, .footer a { font-size:14px; text-decoration-thickness:1px; text-underline-offset:4px; }
+.mast a:hover, .footer a:hover { color:var(--accent); }
+.hero { padding-block:78px 85px; display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.32fr); gap:clamp(28px,5vw,75px); align-items:center; }
+h1,h2 { font-family:var(--display); font-weight:400; line-height:.98; letter-spacing:-.063em; margin:0; overflow-wrap:break-word; min-width:0; }
+h1 { font-size:clamp(58px,6.55vw,101px); }
+.intro p { font-size:18px; line-height:1.5; color:var(--muted); max-width:32ch; margin:25px 0 28px; }
+.watch { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:12px 19px; background:var(--accent); color:var(--sheet); border-radius:5px; text-decoration:none; font-size:15px; font-weight:700; }
+.watch:hover { background:var(--accent-deep); }
+#demo,#evidence { scroll-margin-top:20px; }
+.screen { min-width:0; margin:0; padding:12px; background:var(--player); color:var(--player-text); border-radius:8px; }
+.screen-head { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border:1px solid var(--player-line); border-bottom:0; font-size:13px; }
+.screen-head span { padding:8px 10px; }
+.screen-head span+span { border-left:1px solid var(--player-line); }
+video { display:block; width:100%; aspect-ratio:16/9; background:var(--player); object-fit:contain; }
+video:focus-visible { outline-color:var(--rail); outline-offset:-3px; }
+figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 14px; padding:10px 1px 0; font-size:13px; color:var(--player-muted); }
+.evidence-band { background:var(--wash); border-block:1px solid var(--rail); padding-block:54px 62px; }
+.evidence-head { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.32fr); gap:clamp(28px,5vw,75px); align-items:end; margin-bottom:27px; }
+h2 { font-size:clamp(44px,5vw,70px); }
+.evidence-head p { margin:0; max-width:52ch; color:var(--muted); }
+.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; border:1px solid var(--rail); background:var(--sheet); }
+.result { min-width:0; padding:22px clamp(16px,2.5vw,36px) 24px; }
+.result+.result { border-left:1px solid var(--rail); }
+dt { color:var(--muted); font-size:14px; }
+dd { margin:5px 0 15px; font-family:var(--display); font-size:clamp(43px,6.5vw,90px); letter-spacing:-.07em; font-variant-numeric:lining-nums tabular-nums; line-height:1; white-space:nowrap; }
+dd span { font-size:.38em; letter-spacing:-.025em; }
+.result.skill dd { color:var(--accent); }
+.track { height:5px; background:var(--wash); }
+.track::before { content:""; display:block; width:100%; height:100%; background:var(--ink); }
+.skill .track::before { width:2.9124%; background:var(--accent); }
+.notes { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.32fr); gap:clamp(28px,5vw,75px); margin-top:25px; }
+.notes p { margin:0; max-width:65ch; color:var(--muted); }
+.notes strong { color:var(--ink); }
+.footer .wrap { min-height:90px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+@media (max-width:800px) {
+  .wrap { width:calc(100% - 48px); }
+  .hero, .evidence-head, .notes { grid-template-columns:minmax(0,1fr); }
+  .hero { padding-block:43px 44px; gap:29px; }
+  .evidence-head,.notes { gap:12px; }
+  h1 { font-size:clamp(54px,10vw,78px); }
+  .intro p { margin-block:18px 21px; }
+}
+@media (max-width:420px) {
+  .wrap { width:calc(100% - 36px); }
+  .mast .wrap { min-height:62px; }
+  .wordmark { font-size:18px; gap:8px; }
+  .screen { padding:8px; }
+  .screen-head span { padding-inline:7px; }
+  .evidence-band { padding-block:39px 44px; }
+  .result { padding-inline:12px; }
+  dd { font-size:39px; }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <span class="wordmark">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="18" viewBox="0 0 20 18" fill="none">
+          <rect x="1" y="3" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 3v12M4 7h3m-3 4h3m6-4h3m-3 4h3" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </span>
+      Skill Replay
+    </span>
+    <nav aria-label="On this page"><a data-testid="evidence-link" href="#evidence">Benchmark evidence</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="intro">
+      <h1 id="headline">Show what the skill changed.</h1>
+      <p>Compare two agent runs side by side and inspect the independently verified result.</p>
+      <a class="watch" data-testid="watch" href="#demo">
+        <svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path d="M1 1l11 6-11 6z" fill="currentColor"/></svg>
+        Watch the comparison
+      </a>
+    </div>
+    <section id="demo" aria-label="Recorded comparison">
+      <figure class="screen">
+        <div class="screen-head"><span>Without the target skill</span><span>With the target skill</span></div>
+        <video controls playsinline preload="metadata" poster="assets/demo-poster.png" aria-label="Side-by-side browser replay of the recorded tool-call validator experiment">
+          <source src="assets/demo.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <figcaption><span>Recorded tool-call validator</span><span>GPT-6.2-Sol · 12 seconds</span></figcaption>
+      </figure>
+    </section>
+  </section>
+  <section id="evidence" class="evidence-band" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <div class="evidence-head">
+        <h2 id="evidence-title">Same task.<br>Different times.</h2>
+        <p>Both runs used the same model, starting files, and prompt. Only one had access to the target skill, which supplied a reusable local Ajv validator.</p>
+      </div>
+      <dl class="results" aria-label="Median browser validation times">
+        <div class="result">
+          <dt>Without the target skill</dt>
+          <dd>920.2 <span>ms</span></dd>
+          <div class="track" aria-hidden="true"></div>
+        </div>
+        <div class="result skill">
+          <dt>With the target skill</dt>
+          <dd>26.8 <span>ms</span></dd>
+          <div class="track" aria-hidden="true"></div>
+        </div>
+      </dl>
+      <div class="notes">
+        <p><strong>30/30 correctness checks</strong><br>Passed by both implementations.</p>
+        <p>Medians of five runs per implementation in the same browser. Every batch matched all 100,000 expected decisions on synthetic calls. These timings describe this task and local benchmark.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span class="wordmark">Skill Replay</span>
+    <a href="assets/benchmark.json">View benchmark data (JSON)</a>
+  </div>
+</footer>
+</body>
+</html>

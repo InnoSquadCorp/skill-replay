@@ -1,63 +1,71 @@
 # Skill Replay
 
-Turn two versions of a page into a before-and-after video with a checklist of the changes. The browser captures both pages at the same desktop and mobile viewports.
+**Can you spot the page made without a design skill?**
 
-## Compare two versions
+We gave ten popular design skills the same launch-page brief, then slipped in a plain-prompt control. Pick your favorite before the names appear. Skill Replay also turns your own pair of static pages into a side-by-side video, a browser report and the evidence behind it.
 
-Install Node.js 22+ and FFmpeg with the H.264 encoder. Then run:
+[![Two real pages, a blind choice and a landscape check](launch/replay.gif)](launch/skill-replay.mp4)
 
-    npm ci
-    npm run setup:browser
-    npm run before-after -- --before ./before --after ./after --out ./out/review
+[Play offline](#play-offline) · [Watch the 12-second trailer](launch/skill-replay.mp4) · [See the experiment](experiments/design-10/README.md) · [한국어](README.ko.md)
 
-Use a directory containing `index.html` or a direct path to a static HTML file for each version. Open `out/review/index.html` for the reveal slider, viewport switcher, and measurements. The same folder contains `before-after.mp4` and `evidence.json`.
+## Play offline
 
-Use [the example scenario](examples/design/before-after.json) as a starting point for `--scenario`. It identifies the main action and a section to compare, and tests the action's expected anchor destination. The tool records observed changes and click results for the supplied pages.
+Download or clone the repository, then open **[docs/index.html](docs/index.html)** in your browser from the extracted folder. No installation, model account or server required. GitHub's file viewer shows source code.
 
-## Replay a CSV export
+- Pick A or B ten times. Click a screenshot to enlarge it and switch between desktop and mobile. Use **Undo** to revisit a choice.
+- Choose **Reveal now** to peek at the pair or play to the end. The final page shows the skill, source and browser checks. **All designs** opens all eleven results.
+- Picks stay in memory. The page has no analytics, remote leaderboard or automatic sharing. Copying a result puts text on your clipboard.
 
-Skill Replay takes a pair of static HTML apps in the Agent Skills evaluation layout. It records both apps with [Agent Browser](https://github.com/vercel-labs/agent-browser), independently checks the downloaded CSV, and renders the comparison with [HyperFrames](https://github.com/heygen-com/hyperframes). The HTML replay includes the recorded outputs, the expected file, and the captured evidence.
+Prefer one file? With Node.js 22.12+ run `node scripts/standalone.mjs` from the checkout. Open `out/skill-replay.html` or share that file.
 
-## Try the fixture
+## All eleven passed. Then we tried landscape.
 
-Install Node.js 22+ and FFmpeg with the H.264 encoder. Then run:
+Every page passed six checks at 1280 × 800 and 390 × 844. At **667 × 375**, two showed part of the watch button and nine put it entirely below the first screen. The link still worked on every page once scrolled into view.
 
-    npm ci
-    npm run setup:browser
-    npm run demo
+| Browser check | Desktop | Portrait | Short landscape |
+| --- | ---: | ---: | ---: |
+| Entire watch button visible and center clickable | 11/11 | 11/11 | 0/11 |
+| Watch link reached the demo | 11/11 | 11/11 | 11/11 |
+| Video played with native controls | 11/11 | 11/11 | 11/11 |
 
-Open [out/demo/index.html](out/demo/index.html) after the command completes. Press **Replay** to play both recordings and **Jump to click** to see the export action. The same folder has the 12-second MP4, the evidence JSON, and the captured CSV.
+This is one model output per condition using each skill's entrypoint text. Short landscape was an extra diagnostic. Your pick is a personal preference. [Read the method, limitations and source revisions](experiments/design-10/README.md) or inspect the [raw measurements](docs/evidence.json).
 
-Both fixtures show the same confirmation. One intentionally omits the download and the other writes the file. This fixture verifies recording and grading. A paired model run is needed to measure how a skill affects a model's output.
+## Replay your own work
 
-## Replay your own evaluation
+Use Node.js 22.12+ and FFmpeg with the libx264 encoder. From the repository root, run the following commands. The first browser setup and render can require downloads.
 
-Run both configurations with the same task and browser environment. Keep the prompt, model, starting files, tools, and available time fixed. Add the skill in one configuration. Keep results from both runs, including when both pass or both fail.
+```sh
+npm ci
+npm run setup:browser
+npm run before-after -- \
+  --before experiments/design-10/outputs/hallmark.html \
+  --after experiments/design-10/outputs/impeccable.html \
+  --scenario examples/design/before-after.json \
+  --out out/my-first-replay
+```
 
-Provide built static HTML from each run:
+Open `out/my-first-replay/index.html` for a draggable comparison and the measurements. The same folder contains `before-after.mp4` and `evidence.json`. [Watch that exact pair](launch/hallmark-impeccable.mp4).
 
-    eval-0/
-      without_skill/outputs/index.html
-      with_skill/outputs/index.html
+Replace the two paths with your own static HTML files or directories containing `index.html`. Omit the scenario for a general comparison, or edit [the example](examples/design/before-after.json) to check a specific action, section and anchor. Use a new output directory each time. Review the inputs first and keep private files outside their directories. See [safe use](SECURITY.md).
 
-This follows the output layout in the [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills). Keep each app's JS, CSS, fonts, and images under its outputs directory. The runner serves the apps on loopback in separate browser sessions.
+### Did “Exported” actually produce a file?
 
-Copy [the scenario](examples/csv/scenario.json), then set the title, prompt, relative HTML entry, export button selector, expected filename, and CSV rows. List the header as the first row. Supply expected data from the task or fixture so the check is independent of the generated code.
+```sh
+npm run demo
+```
 
-    npm run compare -- --eval ./eval-0 --scenario ./scenario.json --out ./out/my-replay
+[Watch the CSV demo](launch/csv-demo.mp4). The two hand-written fixtures show the same success message. Only one downloads the right CSV. Open `out/demo/index.html`, jump to the click and inspect the actual rows. This fixture tests the recorder. It does not measure model performance.
 
-Use a fresh output directory for each replay. This version exercises one click and verifies a CSV of up to 1 MB. The HTML report and its media directory can be shared together. The MP4 is self-contained.
+For your own pair, follow the [Agent Skills evaluation layout](https://agentskills.io/skill-creation/evaluating-skills) with `without_skill/outputs/index.html` and `with_skill/outputs/index.html` under one case directory. Supply expected rows independently of the generated app.
 
-## A measured Agent Skill example
+```sh
+npm run compare -- --eval ./eval-0 --scenario examples/csv/scenario.json --out out/export
+```
 
-The [Tool Call Inspector example](examples/schema/README.md) compares two actual Codex outputs. It records browser batch-validation times and preserves the separate correctness results. The [Agent Schema Check skill](skills/agent-schema-check/SKILL.md) supplies a bundled offline validator.
+The CSV check covers a single click and a file up to 1 MB. The CLI compares already-built pages. It never needs model credentials. Model generation in the research example is optional and separate.
 
-## Compare a published design skill
+## Explore
 
-The [Hallmark example](examples/design/README.md) records two designs from one prompt and adds paired desktop and mobile screenshots to the replay.
-
-## Agent Skill
-
-The [skill directory](skills/skill-replay/SKILL.md) describes how to prepare a fair pair and interpret the report. Run the CLI from this repository with the installed dependencies. A [CSV export verification skill](examples/csv/skill/csv-download-check/SKILL.md) is included as a sample treatment.
-
-    npm test
+- [Agent Skill for this CLI](skills/skill-replay/SKILL.md)
+- [Tool Call Inspector benchmark](examples/schema/README.md) and [earlier two- or three-way design runner](examples/design/README.md)
+- [Contributing and local checks](CONTRIBUTING.md) · [Sources and notices](NOTICE.md) · [MIT license](LICENSE)

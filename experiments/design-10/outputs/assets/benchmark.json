@@ -1,0 +1,98 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "hardware": {
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "workload": "100,000 synthetic nested plan calls per fresh page",
+  "measurements": {
+    "without": [
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 939.1999999880792,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 997,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 890.4000000059605,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 889.9000000059605,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 920.2000000178814,
+        "size": 100000,
+        "valid": 85714
+      }
+    ],
+    "with": [
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 31.900000005960464,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 28.799999982118607,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 24.19999998807907,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 26.80000001192093,
+        "size": 100000,
+        "valid": 85714
+      },
+      {
+        "invalid": 14286,
+        "mismatches": 0,
+        "ms": 25.400000005960464,
+        "size": 100000,
+        "valid": 85714
+      }
+    ]
+  },
+  "medianMs": {
+    "without": 920.2000000178814,
+    "with": 26.80000001192093
+  },
+  "ratio": 34.335820880916664,
+  "inputPromptSha256": "1437afd8c62e607f647fd39f4355341306d8263aef92475eafe058dc473a47fe",
+  "outputSha256": {
+    "without": "b44026a363f47150a7d82fb6a6177509d721c4ea5db52ed029d472427a699dcd",
+    "with": "f8defd9e55022d2e6573d0c8f21f79165333332014a5f101d7e014e7a23a65a6"
+  },
+  "tools": {
+    "browser": "agent-browser 0.45.0",
+    "hyperframes": "0.9.98"
+  }
+}
