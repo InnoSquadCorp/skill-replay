@@ -56,7 +56,7 @@ We gave ten popular design skills the same launch-page brief, then slipped in a 
 
 ## Play offline
 
-Download **[skill-replay.html](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.0.0/skill-replay.html)** and open it in your browser. The single file includes all 33 captures. No installation, model account or server required.
+Download **[skill-replay.html](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.1.0/skill-replay.html)** and open it in your browser. The single file includes all 33 captures. No installation, model account or server required.
 
 - Pick A or B ten times. Click a screenshot to enlarge it and switch between desktop and mobile. Use **Undo** to revisit a choice.
 - Choose **Reveal now** to peek at the pair or play to the end. The final page shows the skill, source and browser checks. **All designs** opens all eleven results.
@@ -64,6 +64,12 @@ Download **[skill-replay.html](https://github.com/InnoSquadCorp/skill-replay/rel
 - The link encodes only the initial order. Round-by-round choices and later shuffles stay in the tab. There is no analytics, remote leaderboard or automatic posting.
 
 You can also open **[docs/index.html](docs/index.html)** from a local checkout. Its card uses the Skill Replay mark in place of screenshots because browsers can restrict exporting images from local files. To build the full offline edition yourself, run `node scripts/standalone.mjs` with Node.js 22.12+ and open `out/skill-replay.html`.
+
+### Language and press materials
+
+The [offline PR replay](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.1.0/skill-replay-pr-1.html) and blind test start in your browser language (Korean or English). Use the language button to save your choice in this browser. Reopen the same file in the same profile. Browsers that restrict local storage may forget the setting. A link with `?lang=en` or `?lang=ko` overrides your preference for that visit.
+
+The [press kit](https://innosquadcorp.github.io/skill-replay/kits/) and [community kit](https://innosquadcorp.github.io/skill-replay/kits/communities.html) start in English. Switch to **한국어** for Korean drafts, sharing notes and screenshots. [Download either kit](https://github.com/InnoSquadCorp/skill-replay/releases/tag/v1.1.0) as a self-contained HTML file or a ZIP with editable Markdown and media.
 
 ## All eleven passed. Then we tried landscape.
 

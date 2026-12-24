@@ -1,6 +1,6 @@
 {
   "name": "skill-replay",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Replay real frontend changes with an interactive slider, desktop and mobile checks, and MP4 video.",
   "type": "module",
   "engines": {
@@ -22,6 +22,8 @@
     "comparisons": "node scripts/comparisons.mjs",
     "check:comparisons": "node scripts/comparisons.mjs --check && node scripts/check-comparisons.mjs",
     "standalone": "node scripts/standalone.mjs",
+    "kits": "node scripts/build-kits.mjs",
+    "check:language": "node scripts/check-language.mjs",
     "trailer": "node launch/render.mjs",
     "check:demo": "node scripts/check-demo.mjs",
     "check:submit": "node scripts/check-submit.mjs",
@@ -50,6 +52,7 @@
     "SECURITY.md",
     "NOTICE.md",
     "!src/preview.mjs",
+    "docs/language.js",
     "docs/pr/index.html",
     "docs/pr/demo.css",
     "docs/pr/demo.js",

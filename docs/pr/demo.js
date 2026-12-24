@@ -7,8 +7,8 @@
   const film = $('#film');
   const video = $('video');
   const translations = all('[data-ko]').map(el => [el, el.textContent]);
-  const requested = new URLSearchParams(location.search).get('lang');
-  let ko = requested ? requested === 'ko' : navigator.language.startsWith('ko');
+  const language = globalThis.SkillReplayLanguage(location.protocol === 'file:' ? 'pr' : 'demo');
+  let ko = language.current === 'ko';
   function split(value) {
     slider.value = value;
     stage.style.setProperty('--split', value + '%');
@@ -48,7 +48,7 @@
   slider.oninput = () => split(Number(slider.value));
   for (const button of all('[data-position]')) button.onclick = () => split(Number(button.dataset.position));
   for (const button of all('[data-view]')) button.onclick = () => showScreen(button.dataset.view);
-  $('#lang').onclick = () => { ko = !ko; translate(); };
+  $('#lang').onclick = () => { ko = language.toggle() === 'ko'; translate(); };
   $('#watch').onclick = () => {
     film.showModal();
     video.play().catch(() => { /* Native controls and the download remain available. */ });

@@ -15,8 +15,8 @@
   const fields = all('[data-ko]').map(el => [el,el.textContent]);
   const params = new URLSearchParams(location.search);
   const letters = ['A','B','C'];
-  const lang = params.get('lang');
-  let ko = ['en','ko'].includes(lang) ? lang === 'ko' : navigator.language.startsWith('ko');
+  const language = globalThis.SkillReplayLanguage();
+  let ko = language.current === 'ko';
   const t = (en,kr) => ko ? kr : en;
   const skillName = s => s.skill === 'baseline' ? t('Plain prompt','스킬 없음') : s.label;
   const modelName = s => modelNames[s.model] || s.model;
@@ -199,7 +199,7 @@
   }
 
   buttons.forEach(btn=>btn.onclick=()=>{mode=btn.dataset.size;draw();});
-  $('#lang').onclick=()=>{ko=!ko;translate();};
+  $('#lang').onclick=()=>{ko = language.toggle() === 'ko';translate();};
   $('#reveal').onclick=()=>show();
   $('#next').onclick=()=>{
     if (index+1===rounds.length) begin();

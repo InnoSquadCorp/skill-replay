@@ -90,6 +90,9 @@ async function checkSharing() {
   await page.locator('[data-action=undo]').click();
   assert.equal(await page.locator('.poster').count(), 0);
   await page.goto(base + '?again' + new URL(replay).hash);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
+  await page.locator('#lang').click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   assert.deepEqual(await page.locator('.match .shot').evaluateAll(els => els.map(el => el.dataset.id)),
     ['design-taste-frontend', 'industrial-brutalist-ui']);
   await pickWinner(page, 'baseline');

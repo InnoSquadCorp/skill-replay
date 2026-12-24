@@ -8,11 +8,12 @@ const source = new URL('../docs/pr/', import.meta.url);
 const read = (file, encoding) => readFile(new URL(file, source), encoding);
 
 export async function offlineReport() {
-  const [page, style, script] = await Promise.all(
-    ['index.html', 'demo.css', 'demo.js'].map(file => read(file, 'utf8')),
+  const [page, style, script, language] = await Promise.all(
+    ['index.html', 'demo.css', 'demo.js', '../language.js'].map(file => read(file, 'utf8')),
   );
   let html = page
     .replace('<link rel="stylesheet" href="demo.css">', () => '<style>' + style + '</style>')
+    .replace('<script src="../language.js"></script>', () => '<script>' + language + '</script>')
     .replace('<script src="demo.js"></script>', () => '<script>' + script + '</script>');
   const assets = [
     ['media/before-desktop.png', 'image/png'], ['media/after-desktop.png', 'image/png'],

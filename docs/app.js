@@ -154,9 +154,8 @@
         'Skill Replay에서 제가 고른 디자인은 {name}입니다. 같은 과제로 만든 11개 디자인 중 어떤 걸 출시하시겠어요?',
     },
   };
-  const requestedLanguage = new URLSearchParams(location.search).get('lang');
-  let lang = ['ko', 'en'].includes(requestedLanguage) ? requestedLanguage :
-    (navigator.language.startsWith('ko') ? 'ko' : 'en');
+  const language = globalThis.SkillReplayLanguage();
+  let lang = language.current;
   let t = words[lang];
   // Share the draw only. Picks are never put into a URL.
   const draw = /^#[0-9a]{11}$/.test(location.hash)
@@ -542,7 +541,7 @@
   }
   $('#all').onclick = openGallery;
   $('#lang').onclick = () => {
-    lang = lang === 'ko' ? 'en' : 'ko';
+    lang = language.toggle();
     t = words[lang];
     render();
   };

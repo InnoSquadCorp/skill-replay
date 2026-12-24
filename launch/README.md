@@ -6,6 +6,14 @@ The silent 12-second trailer uses a white field, black type and the lime selecti
 
 Open [the editable scene](scene.html) with the repository layout intact. Run **node launch/render.mjs out/launch-kit** after Playwright Chromium and FFmpeg are installed. Use a new directory. The renderer exports the same timed canvas to a standalone HTML preview, a 1920 × 1080 H.264 movie at 30 fps, and a poster frame.
 
+## Bilingual kits
+
+Open the [press kit](https://innosquadcorp.github.io/skill-replay/kits/) or [community kit](https://innosquadcorp.github.io/skill-replay/kits/communities.html). Both start in English and include Korean copy for every channel. Switch languages without leaving the current channel. The original experiment captures and videos keep their original content.
+
+Run `npm run kits` with Node.js 22.12+ and the `zip` command to build both standalone HTML files and their ZIPs in a fresh `out/kits/` directory. To choose another destination, use `npm run kits -- out/another-kit`. The ZIPs include offline HTML, both languages as Markdown and the media files. Source copy and media live under `docs/kits/`.
+
+Run `npm run check:language` with Playwright Chromium and `unzip` installed to test the copy buttons, media downloads and language preferences across browser restarts.
+
 ## Suggested launch copy
 
 I gave the same landing page brief to 10 design skills and slipped in a page made with just the prompt.

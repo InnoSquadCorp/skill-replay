@@ -42,13 +42,19 @@ npx skill-replay
 
 [디자인 스킬 10개 비교](https://innosquadcorp.github.io/skill-replay/ko/compare/)에서 스킬별로 같은 과제를 받은 대조군과 세 가지 화면 크기를 비교할 수 있습니다. 재생 버튼 위치와 원본 자료를 확인하고 그 조합으로 첫 대결을 시작하세요.
 
-[체험 사이트](https://innosquadcorp.github.io/skill-replay/)에서 설치나 로그인 없이 바로 시작하세요. 화면 오른쪽 위에서 언어를 바꿀 수 있습니다. 오프라인에서는 화면 33장이 담긴 [단일 HTML 파일](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.0.0/skill-replay.html)을 내려받아 브라우저로 여세요.
+[체험 사이트](https://innosquadcorp.github.io/skill-replay/)에서 설치나 로그인 없이 바로 시작하세요. 화면 오른쪽 위에서 언어를 바꿀 수 있습니다. 오프라인에서는 화면 33장이 담긴 [단일 HTML 파일](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.1.0/skill-replay.html)을 내려받아 브라우저로 여세요.
 
 사진을 누르면 확대됩니다. 마음에 드는 쪽을 A 또는 B로 10번 고르면 마지막에 선택한 스킬과 브라우저 검사 결과가 나타납니다. 중간에 이름을 확인하거나 전체 디자인을 살펴볼 수 있습니다. 선택은 현재 탭에만 남습니다.
 
 - **PNG 저장**으로 선택한 디자인의 데스크톱과 모바일 화면을 담은 1600 × 900 카드를 내려받습니다. 저장소의 `docs/index.html`을 직접 열면 브라우저의 로컬 이미지 제한을 고려해 카드에 로고가 들어갑니다.
 - **결과 복사**로 선택한 이름과 같은 대진으로 시작하는 링크를 복사합니다. 링크에는 최초 순서만 담습니다. 중간에 섞은 순서와 각 라운드의 선택은 공유하지 않습니다.
 - 파일 공유를 지원하는 브라우저에서는 **공유**를 눌러 카드와 링크를 보낼 앱을 직접 선택할 수 있습니다.
+
+### 언어 설정과 홍보 자료
+
+[오프라인 PR 비교](https://github.com/InnoSquadCorp/skill-replay/releases/download/v1.1.0/skill-replay-pr-1.html)와 블라인드 테스트는 처음에 브라우저 언어에 따라 한국어나 영어로 열립니다. 언어 버튼을 누르면 같은 브라우저 프로필에서 같은 파일을 다시 열 때 선택을 기억합니다. 브라우저가 로컬 저장을 막으면 설정이 유지되지 않을 수 있습니다. 주소에 `?lang=en` 또는 `?lang=ko`가 있으면 해당 방문에서 지정한 언어가 우선합니다.
+
+[채널별 홍보 원고](https://innosquadcorp.github.io/skill-replay/kits/)와 [커뮤니티 등록 자료](https://innosquadcorp.github.io/skill-replay/kits/communities.html)는 영어로 시작합니다. **한국어**를 누르면 원고, 안내와 화면 캡처가 함께 바뀝니다. [다운로드](https://github.com/InnoSquadCorp/skill-replay/releases/tag/v1.1.0)에서 단일 HTML이나 편집 가능한 Markdown과 미디어를 담은 ZIP을 선택하세요.
 
 ## 모두 통과했던 페이지를 작은 가로 화면으로 바꾸면
 

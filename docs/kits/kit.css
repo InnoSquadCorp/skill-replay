@@ -1,0 +1,118 @@
+:root {
+  --ink: #161714;
+  --dim: #575c52;
+  --line: #d7dad2;
+  --lime: #ccfa36;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
+  color: var(--ink);
+  background: white;
+}
+* { box-sizing: border-box }
+body { margin: auto; padding: 0 clamp(16px, 3vw, 52px) 64px; max-width: 1560px }
+button, a { font: inherit; color: inherit; cursor: pointer }
+button { background: none; border: 0; text-align: left }
+a { text-underline-offset: 3px; overflow-wrap: anywhere }
+a:hover { text-decoration-thickness: 2px }
+button:hover { background: #f0f2eb }
+button:focus-visible, a:focus-visible { outline: 3px solid #2544cf; outline-offset: 2px }
+header, .strip, .mast, .toolbar, .asset, .brand, .targets {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+header { border-bottom: 2px solid; padding: 18px 0; font-size: 14px; font-weight: 650; gap: 22px }
+.brand { font-weight: 820; letter-spacing: -.055em; font-size: 27px; gap: 10px; margin-right: auto }
+.brand svg { width: 32px }
+#lang, .copy, .save {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid; border-radius: 6px; font-size: 14px; font-weight: 650;
+  text-decoration: none; white-space: nowrap; padding: 7px 15px;
+}
+#lang { min-width: 84px }
+.strip { color: var(--dim); font-size: 13px; padding-top: 12px; flex-wrap: wrap; gap: 6px }
+.strip strong { color: var(--ink); font-size: 14px }
+.layout { display: grid; grid-template-columns: minmax(196px, 18%) minmax(0, 1fr); gap: clamp(24px, 3.5vw, 60px); margin-top: 30px }
+nav { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow: auto }
+nav select { display: none }
+nav button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 10px; border-radius: 6px; font-weight: 630; letter-spacing: -.025em; line-height: 1.3 }
+nav button[aria-current=true] { background: var(--ink); color: white }
+nav button[aria-current=true] span { color: var(--lime) }
+nav span, .tag, .length { font: 12px/1.4 ui-monospace, SFMono-Regular, monospace; color: var(--dim) }
+nav button:first-child { border: 1px solid; margin-bottom: 15px }
+main, .layout, .cols > * { min-width: 0 }
+main:focus { outline: none }
+h1, h2, h3, p, figure { margin: 0 }
+h1 { font-size: clamp(36px, 3.9vw, 62px); letter-spacing: -.06em; line-height: 1.14; text-wrap: balance }
+h2 { font-size: clamp(20px, 1.65vw, 27px); letter-spacing: -.034em; line-height: 1.38; margin: 16px 0 8px; text-wrap: balance }
+h1, h2, p, li { word-break: keep-all; overflow-wrap: anywhere }
+.cols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(275px, 1fr); gap: clamp(20px, 2.65vw, 44px); align-items: start }
+.intro { color: var(--dim); line-height: 1.65; max-width: 75ch; margin-bottom: 22px }
+.mast { align-items: flex-end; flex-wrap: wrap; gap: 8px }
+.tag { border: 1px solid; border-radius: 4px; padding: 5px 9px; color: var(--ink); font-weight: 600 }
+.entry { border-top: 1px solid; padding: 15px 0 26px }
+.toolbar { margin-bottom: 14px; font-weight: 650; letter-spacing: -.018em }
+.length { display: inline-block; margin-left: 10px }
+.copy { background: var(--lime); min-width: 78px }
+.copy:hover, .save:hover, #lang:hover { background: var(--ink); color: white }
+pre { font: inherit; font-size: 17px; letter-spacing: -.01em; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 }
+aside { border-top: 1px solid; padding-top: 18px; font-size: 14px }
+aside p { color: var(--dim); margin: 7px 0 14px }
+aside h3 { font-size: 17px }
+footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px }
+.targets { justify-content: flex-start; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 18px }
+figure { margin-top: 12px; border-top: 1px solid var(--line) }
+.asset { font-size: 14px; font-weight: 620; padding: 14px 0 12px; gap: 8px; overflow-wrap: anywhere }
+.save { font-size: 13px; padding: 6px 10px }
+figure img, figure video { display: block; border: 1px solid var(--line); border-radius: 5px; width: 100%; max-height: 400px; object-fit: contain; background: #f7f8f4 }
+article { max-width: 940px }
+article h1 { font-size: clamp(30px, 3.2vw, 48px) }
+article h2 { margin-top: 28px; border-top: 1px solid; padding-top: 18px }
+article ul { padding-left: 20px }
+article li { margin-bottom: 9px }
+.table { overflow-x: auto; margin: 22px 0 }
+table { border-collapse: collapse; min-width: 620px; width: 100%; text-align: left; font-size: 15px }
+td, th { padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { background: var(--lime) }
+#note { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; padding: 12px 20px; border-radius: 8px; max-width: 90vw; width: max-content }
+#note:empty { display: none }
+@media (max-width: 1010px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 19px; margin-top: 15px }
+  nav { display: flex; overflow-x: auto; gap: 4px; position: static; padding: 4px 0 8px; border-bottom: 1px solid var(--line) }
+  nav button { width: max-content; white-space: nowrap; flex-shrink: 0; font-size: 14px; padding: 10px }
+  nav button:first-child { margin: 0 }
+  .cols { grid-template-columns: minmax(0, 1.35fr) minmax(252px, 1fr) }
+}
+@media (max-width: 720px) {
+  header { padding: 12px 0; gap: 12px; font-size: 13px }
+  .brand { font-size: 21px; gap: 6px }
+  .brand svg { width: 23px }
+  #lang { padding: 7px 9px; font-size: 13px; min-width: 68px }
+  .strip { font-size: 12px }
+  .cols { grid-template-columns: 100%; gap: 0 }
+  pre { font-size: 16px }
+  .length { display: none }
+  h1 { font-size: 32px }
+  .tag { padding: 4px 6px }
+  h2 { margin-top: 10px }
+  .intro { font-size: 15px; margin-bottom: 17px }
+  nav { padding: 0; border: 0 }
+  nav button { display: none }
+  nav select {
+    display: block; width: 100%; font: inherit; font-weight: 650; padding: 10px 36px 10px 14px;
+    color: white; background: var(--ink); border: 0; border-radius: 6px;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--lime) 50%), linear-gradient(135deg, var(--lime) 50%, transparent 50%);
+    background-position: right 19px center, right 13px center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+}
+@media (max-width: 382px) {
+  header { gap: 8px }
+  .brand { font-size: 19px }
+}
+@media (max-width: 358px) {
+  header { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px }
+  .brand { grid-column: 1/3 }
+  #lang { grid-row: 1; grid-column: 3 }
+  #demo { justify-self: start; grid-column: 1/3 }
+  header a:last-of-type { justify-self: end }
+}

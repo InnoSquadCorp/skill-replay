@@ -5,8 +5,8 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const designs = globalThis.replayData.designs;
   const sizes = { desktop: [1280, 800], mobile: [390, 844], landscape: [667, 375] };
-  const lang = new URLSearchParams(location.search).get('lang');
-  let ko = lang ? lang === 'ko' : navigator.language.startsWith('ko');
+  const language = globalThis.SkillReplayLanguage();
+  let ko = language.current === 'ko';
   const tr = (en, kr) => ko ? kr : en;
   const strings = all('[data-ko]').map(el => [el, el.textContent]);
   const images = new Map();
@@ -253,7 +253,7 @@
   };
   ref.onchange = () => { draw(); draft(); };
   url.oninput = draft;
-  $('#lang').onclick = () => { ko = !ko; translate(); };
+  $('#lang').onclick = () => { ko = language.toggle() === 'ko'; translate(); };
   $('#split').oninput = e => position(Number(e.target.value));
   all('[data-at]').forEach(b => { b.onclick = () => position(Number(b.dataset.at)); });
   all('[data-mode]').forEach(b => { b.onclick = () => { mode = b.dataset.mode; draw(); }; });
